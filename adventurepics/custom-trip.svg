@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Custom trip illustration">
+  <!-- 客製行程卡封面：山海、自訂路線、終點標記、小團體、許願星星（配色沿用全站） -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde4b5"/>
+      <stop offset="1" stop-color="#fff6e4"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fbfd3"/>
+      <stop offset="1" stop-color="#4f9bb5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="360" fill="url(#sky)"/>
+
+  <!-- 太陽 -->
+  <g transform="translate(372 86)">
+    <g stroke="#f2a51f" stroke-width="6" stroke-linecap="round">
+      <line x1="0" y1="-62" x2="0" y2="-48"/>
+      <line x1="44" y1="-44" x2="34" y2="-34"/>
+      <line x1="62" y1="0" x2="48" y2="0"/>
+      <line x1="-44" y1="-44" x2="-34" y2="-34"/>
+      <line x1="-62" y1="0" x2="-48" y2="0"/>
+      <line x1="44" y1="44" x2="34" y2="34"/>
+      <line x1="-44" y1="44" x2="-34" y2="34"/>
+    </g>
+    <circle r="36" fill="#f5b335"/>
+  </g>
+
+  <!-- 雲 -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="96" cy="70" rx="38" ry="13"/>
+    <ellipse cx="118" cy="60" rx="24" ry="14"/>
+    <ellipse cx="250" cy="44" rx="28" ry="9"/>
+  </g>
+
+  <!-- 遠山 -->
+  <path d="M0 230 L70 150 L120 192 L190 104 L262 186 L320 140 L400 210 L480 160 L480 300 L0 300 Z" fill="#a9c98a"/>
+  <path d="M190 104 L172 126 L186 122 L196 132 L208 120 Z" fill="#ffffff" opacity="0.85"/>
+
+  <!-- 近山 -->
+  <path d="M0 270 L60 214 L118 246 L200 168 L290 250 L360 206 L480 268 L480 320 L0 320 Z" fill="#5f8f3e"/>
+
+  <!-- 海 -->
+  <path d="M0 300 C60 290 120 306 180 298 C260 288 340 308 480 296 L480 360 L0 360 Z" fill="url(#sea)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M40 326 q12 -7 24 0 t24 0"/>
+    <path d="M300 334 q12 -7 24 0 t24 0"/>
+    <path d="M396 318 q10 -6 20 0 t20 0"/>
+  </g>
+
+  <!-- 自訂路線（虛線）：從海邊一路到山頂 -->
+  <path d="M96 296 C130 280 112 262 150 252 C196 240 168 214 200 196 C214 188 206 180 200 172"
+        fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/>
+
+  <!-- 終點標記 -->
+  <g transform="translate(200 120)">
+    <path d="M0 50 C-6 36 -24 22 -24 0 A24 24 0 0 1 24 0 C24 22 6 36 0 50 Z" fill="#d9541e"/>
+    <circle r="9" fill="#ffffff"/>
+  </g>
+
+  <!-- 許願星星 -->
+  <g fill="#f2a51f">
+    <path d="M262 92 l5 11 12 2 -9 8 2 12 -10 -6 -10 6 2 -12 -9 -8 12 -2 Z"/>
+    <path d="M300 136 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 Z"/>
+    <path d="M138 118 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 Z"/>
+  </g>
+
+  <!-- 小團體（包團）：起點的三個人 -->
+  <g transform="translate(58 254)">
+    <g>
+      <circle cx="0" cy="0" r="8" fill="#6e2607"/>
+      <path d="M-11 34 L-11 20 A11 11 0 0 1 11 20 L11 34 Z" fill="#e08e00"/>
+    </g>
+    <g transform="translate(24 4)">
+      <circle cx="0" cy="0" r="8" fill="#6e2607"/>
+      <path d="M-11 34 L-11 20 A11 11 0 0 1 11 20 L11 34 Z" fill="#b3390c"/>
+    </g>
+    <g transform="translate(48 0)">
+      <circle cx="0" cy="0" r="8" fill="#6e2607"/>
+      <path d="M-11 34 L-11 20 A11 11 0 0 1 11 20 L11 34 Z" fill="#f5b335"/>
+    </g>
+  </g>
+</svg>
