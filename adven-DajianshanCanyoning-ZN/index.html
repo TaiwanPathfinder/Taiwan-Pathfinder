@@ -14,8 +14,10 @@
     <link rel="stylesheet" href="/oneAdventurePage.css?v=2">
     <link rel="stylesheet" href="/headandfoot.css?v=2">
     <link rel="stylesheet" href="/longdongTest.css?v=2">
+    <link rel="stylesheet" href="/longdongPrivateGroup.css?v=2">
     <link rel="stylesheet" href="/dajianshanCanyoning.css?v=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/tpfBooking.css?v=0319c">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
     <script>
@@ -75,15 +77,15 @@
                 <p>這是一趟結合探索與技術入門的戶外活動：運用繩索技術通過多段瀑布與濕滑地形。重點不只是刺激體驗，而是在專業引導下，培養安全意識、行進技巧，以及在溪谷環境中的自信與判斷能力。</p>
                 <div class="dsNoticeWrap"><span class="dsNotice">初學者等級・需不怕高、具基本體能</span></div>
                 <div class="advenIntroTextButton">
-                    <!-- 價格由 CSV「原價」帶入，讀取失敗時維持隱藏 -->
-                    <div class="buttonPrice" id="heroPrice" hidden>
+                    <div class="buttonPrice" id="heroPrice">
                         <h3>價格</h3>
-                        <p class="csvPrice"></p>
+                        <p>即將公布</p>
                     </div>
                     <div class="buttonBook">
                     <a href="#booking-form">立即報名</a>
                     </div>
                 </div>
+                <a class="ldPrivateHeroLink" href="#private-group">可包團・日期自選&nbsp;→</a>
             </div>
             <!-- 相簿：照片清單在 /adventurepics/dajianshan/manifest.json；清單是空的就顯示下面的佔位 -->
             <div class="adventureHeadGallery isPlaceholder" id="dsGallery">
@@ -235,16 +237,18 @@
                     </div>
                     <div class="ldMeetCard">
                         <h3>選項 B — 台北接駁</h3>
-                        <p>上午 07:30 南港車站集合，每人加收 NT$300，請於報名表的付款頁勾選。</p>
+                        <p>上午 07:30 南港車站集合，需另外加價，報名時請在第 1 步選擇「台北接駁」。</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2. 費用包含 -->
             <div class="tab-content">
-                <div class="ldPriceExtra" id="includedPrice" hidden>
-                    <p><span class="ldIcon ldIconPrice ldIconInline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9h7a2 2 0 012 2v7l-9 9a1.5 1.5 0 01-2 0L3 14a1.5 1.5 0 010-2z"/><circle cx="16" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span> <strong>價格：</strong><span class="csvPrice"></span>／人</p>
-                    <p><span class="ldIcon ldIconPrice ldIconInline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span> 報名時於表單查看費用。</p>
+                <div class="ldSubHeading">價格</div>
+                <div class="ldNotesList"><p>2027 年價格將於開放報名時公布。</p></div>
+                <div class="ldPriceExtra">
+                    <p>若您有折扣碼，請於報名時填寫，系統會即時算出金額。</p>
+                    <p>付款方式：銀行匯款（需台灣帳戶）或 PayPal。</p>
                 </div>
 
                 <div class="ldIncludesList">
@@ -338,9 +342,53 @@
         <div class="adventureDetail">
             <div class="bookingFormInner" id="booking-form">
                 <h2>立即報名</h2>
-                <p class="ldRegisterNote">請選擇想參加的場次，點擊後會在新分頁開啟該場次的報名表單。收到「報名確認 Email」後才代表正式完成報名，送出表單並完成繳費後請務必查看信箱（含垃圾郵件夾）。</p>
-                <div class="sessionPickGrid" id="sessionPickGrid">
-                    <p class="sessionPickLoading">場次載入中...</p>
+                <div id="tpfBooking">
+                    <p class="tpfLead" id="tpfLead">以下場次報名尚未開始，開放後即可在這裡線上報名。</p>
+                    <div class="tpfGrid" id="tpfGrid">
+                        <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
+                    </div>
+                    <p class="tpfHelp">找不到合適的日期？可以<a href="#private-group">包團、日期自選</a>，或 LINE <a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a> 詢問。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 包團方案 -->
+        <div class="adventureDetail" id="private-group">
+            <div class="ldPrivateCard">
+                <div class="ldPrivateHead">
+                    <span class="ldIcon ldIconPrice">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg>
+                    </span>
+                    <h2>包團體驗</h2>
+                    <p class="ldPrivatePrice">費用請 LINE 詢問</p>
+                    <p class="ldPrivateSub">日期自選・細節請私訊詢問</p>
+                </div>
+
+                <div class="ldPrivateFor"><strong>適合對象</strong>家人朋友、情侶、公司小團、行程固定的旅客</div>
+
+                <div class="ldPrivateCols">
+                    <div>
+                        <div class="ldSubHeading">方案說明</div>
+                        <div class="ldNotesList">
+                            <p>包團方案不適用其他優惠</p>
+                            <p>集合時間參考本頁上述時間，但仍可討論調整</p>
+                            <p>費用與可預約日期請 LINE 詢問</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="ldSubHeading">預約流程</div>
+                        <div class="ldNotesList">
+                            <p>最晚於出發日 7 天前提出申請</p>
+                            <p>須全額付款</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="ldPrivateCancel"><strong>取消規定：</strong>天氣取消與個人因素取消規定同一般活動，詳見<a href="#" onclick="tpfOpenRefund(event)">「退費政策」分頁</a>。</p>
+
+                <div class="ldPrivateCtaWrap">
+                    <a class="ldPrivateCta" href="https://forms.fillout.com/t/oZt4SQ3jBMus" target="_blank" rel="noopener">預約包團</a>
+                    <p class="ldPrivateContact">想先問日期？LINE <a href="https://line.me/R/ti/p/@254yakyj" target="_blank" rel="noopener">@254yakyj</a> 或 Email <a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
                 </div>
             </div>
         </div>
@@ -479,158 +527,34 @@
   window.addEventListener("resize", syncStickyOffset);
 </script>
 <script>
-(function(){
-    var grid = document.getElementById('sessionPickGrid');
-    var CSV_URL = 'https://docs.google.com/spreadsheets/d/1VvRRgURxwP4ka_it5MCn96JD6XzbjKS6CGEnWYE_afU/export?format=csv&gid=0';
-    var ACTIVITY_TYPE = '大尖山瀑布群溪降體驗';
-    // CSV 該場次沒有「報名表單連結」時才用這個備援表單
-    var FALLBACK_FORM = 'https://forms.fillout.com/t/fhKHpjfVG7us';
-    var LINE_URL = 'https://lin.ee/D1jlWHsF';
-    var WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
-
-    var STATUS_TAG_CLASS = { '報名中': 'statusTag-open', '已成團': 'statusTag-confirmed', '即將額滿': 'statusTag-almost-full' };
-    var STATUS_TAG_ICON = { '已成團': '✓ ' };
-
-    function statusTagHtml(tag){
-        if (!tag) return '';
-        var cls = STATUS_TAG_CLASS[tag] || 'statusTag-open';
-        var icon = STATUS_TAG_ICON[tag] || '';
-        return '<span class="statusTag ' + cls + '">' + icon + esc(tag) + '</span>';
-    }
-
-    function esc(s){
-        return String(s == null ? '' : s)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
-
-    // 簡單但正確處理引號內逗號/換行的 CSV parser
-    function parseCSV(text){
-        var rows = [], row = [], field = '', inQuotes = false;
-        for (var i = 0; i < text.length; i++){
-            var c = text[i];
-            if (inQuotes){
-                if (c === '"'){
-                    if (text[i+1] === '"'){ field += '"'; i++; }
-                    else { inQuotes = false; }
-                } else {
-                    field += c;
-                }
-            } else {
-                if (c === '"'){ inQuotes = true; }
-                else if (c === ','){ row.push(field); field = ''; }
-                else if (c === '\r'){ /* skip */ }
-                else if (c === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
-                else { field += c; }
-            }
-        }
-        if (field.length || row.length){ row.push(field); rows.push(row); }
-        return rows;
-    }
-
-    function pad2(n){ return n < 10 ? '0' + n : '' + n; }
-
-    function fmtDateWeekday(dstr){
-        var d = new Date(dstr + 'T00:00:00');
-        if (isNaN(d.getTime())) return dstr;
-        return d.getFullYear() + '/' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + '（' + WEEKDAYS[d.getDay()] + '）';
-    }
-
-    function toMMDDYYYY(dstr){
-        var parts = (dstr || '').split('-');
-        if (parts.length !== 3) return '';
-        return parts[1] + '/' + parts[2] + '/' + parts[0];
-    }
-
-    function withSessionDateParam(url, dstr){
-        if (!url) return '';
-        var sep = url.indexOf('?') >= 0 ? '&' : '?';
-        return url + sep + 'session_date_param=' + toMMDDYYYY(dstr);
-    }
-
-    // 一律顯示「原價」單一數字
-    function priceRowHtml(current){
-        return '<span class="sessionPickNew">' + esc((current || '').trim()) + '</span>';
-    }
-
-    function cardHtml(r){
-        var href = esc(withSessionDateParam(r.formLink || FALLBACK_FORM, r.date));
-        return '<a class="sessionPickCard" href="' + href + '" target="_blank" rel="noopener">' +
-            '<span class="sessionPickDate">' + esc(fmtDateWeekday(r.date)) + '</span>' +
-            statusTagHtml(r.statusTag) +
-            '<span class="sessionPickPriceRow">' + priceRowHtml(r.currentPrice) + '</span>' +
-            '<span class="sessionPickCta">立即報名 ↗</span>' +
-            '</a>';
-    }
-
-    function showFallback(){
-        grid.className = 'sessionPickFallback';
-        grid.innerHTML = '目前沒有開放報名的場次，請洽 <a href="' + LINE_URL + '" target="_blank" rel="noopener">LINE 客服 →</a><br>想安排自己的日期？<a href="/ContactZN/">預約客製化行程</a>';
-    }
-
-    // Hero 價格徽章＋「費用包含」價格列，讀「原價」
-    function showPrice(price){
-        price = (price || '').trim();
-        if (!price) return;
-        document.querySelectorAll('.csvPrice').forEach(function(el){ el.textContent = price; });
-        document.getElementById('heroPrice').hidden = false;
-        document.getElementById('includedPrice').hidden = false;
-    }
-
-    fetch(CSV_URL)
-        .then(function(res){
-            if (!res.ok) throw new Error('CSV fetch failed: ' + res.status);
-            return res.text();
-        })
-        .then(function(text){
-            var rows = parseCSV(text);
-            if (!rows.length) throw new Error('Empty CSV');
-
-            var header = rows[0];
-            var iType = header.indexOf('活動類型');
-            var iDate = header.indexOf('場次日期');
-            var iStatus = header.indexOf('最終狀態（自動）');
-            var iForm = header.indexOf('報名表單連結');
-            var iPrice = header.indexOf('原價');
-            var iStatusTag = header.indexOf('報名狀態標籤');
-            if (iType < 0 || iDate < 0 || iStatus < 0 || iPrice < 0){
-                throw new Error('CSV missing expected columns');
-            }
-
-            var today = new Date();
-            today.setHours(0, 0, 0, 0);
-
-            var mine = rows.slice(1).filter(function(r){ return r.length > iStatus && r[iType] === ACTIVITY_TYPE; });
-
-            var upcoming = mine
-                .filter(function(r){ return r[iStatus] === '開放中'; })
-                .map(function(r){
-                    var d = new Date(r[iDate] + 'T00:00:00');
-                    return {
-                        date: r[iDate],
-                        dateObj: d,
-                        currentPrice: r[iPrice],
-                        formLink: iForm >= 0 ? r[iForm] : '',
-                        statusTag: iStatusTag >= 0 ? r[iStatusTag] : ''
-                    };
-                })
-                .filter(function(r){ return !isNaN(r.dateObj.getTime()) && r.dateObj.getTime() > today.getTime(); })
-                .sort(function(a, b){ return a.dateObj - b.dateObj; });
-
-            // 價格徽章：最近一場開放場次的原價；沒有開放場次時，用本活動最後一列的原價
-            showPrice(upcoming.length ? upcoming[0].currentPrice : (mine.length ? mine[mine.length - 1][iPrice] : ''));
-
-            if (!upcoming.length) throw new Error('No upcoming open sessions for this activity');
-
-            grid.innerHTML = upcoming.map(cardHtml).join('');
-        })
-        .catch(function(){
-            showFallback();
-        });
-})();
+  /* 2027 報名系統（Apps Script）：報名彈窗設定 */
+  window.TPF_BOOKING = {
+    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
+    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
+    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
+    BASE_PRICE: 5000,
+    ACTIVITY: '大尖山瀑布群溪降體驗',
+    TITLE: '大尖山瀑布群溪降體驗',
+    LINE_ID: '@254yakyj',
+    LINE_URL: 'https://lin.ee/D1jlWHsF',
+    REFUND_ANCHOR: '#ldTabs',
+    SHOE: '溯溪鞋',
+    LANG: 'zh',
+    DURATION: '約 5–6 小時',
+    HERO_NOTE: '',
+    MEET: { time: '08:00', place: '汐止 彌勒山天道清修院附近', note: '距離最近的公車站需步行約 20–25 分鐘，建議騎機車或開車前往。' }
+  };
+  if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
 </script>
+<script src="/tpfBooking.js?v=0319c"></script>
 <script src="/marquee.js" defer></script>
+<script>
+  // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤
+  function tpfOpenRefund(e) {
+    e.preventDefault();
+    if (typeof showTab === 'function') showTab(5);
+    var t = document.querySelector('.tab-buttons'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
 </body>
 </html>

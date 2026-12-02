@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Adventures｜Taiwan Pathfinder</title>
+    <meta name="description" content="Every guided adventure from Taiwan Pathfinder in one place: rock climbing, hiking, canyoning, technical climbing courses, custom trips and permit booking. Filter by type or open sessions.">
+    <link rel="alternate" hreflang="en" href="https://www.taiwanpathfinder.com/adventure/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.taiwanpathfinder.com/adventureZN/">
+    <link rel="alternate" hreflang="x-default" href="https://www.taiwanpathfinder.com/adventure/">
+    <link rel="stylesheet" href="/headandfoot.css?v=2">
+    <link rel="stylesheet" href="/adventureCatalog.css?v=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-JDR9E7XZP0');
+    </script>   
+</head>
+<body>
+    <div class="Wrap">
+        <div class="StickyTop">
+        <div class="Header">
+            <div class="headertext">
+                <a class="headertexta" href="/">Home</a>
+                <a class="newopen" href="/openForBooking/">Now Open for Booking</a>
+                <a class="headertexta" href="/aboutus/">About us</a>
+                <a href="/"><img width="1768" height="838" class="logo" src="/logo.png" alt="logo"></a>
+                <a class="headertextanow" >Adventures</a>
+                <a class="headertexta" href="/Contact/">Contact us</a>
+                <a class="headertextalan" href="/adventureZN/">繁體中文</a>
+            </div>
+            <div class="smartphoneheader">
+                <img width="1768" height="838" class="logo" src="/logo.png" alt="logo">
+                <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    選單
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <li><a class="dropdown-item" href="/">Home</a></li>
+                    <li><a class="dropdown-item" href="/openForBooking/" >Now Open for Booking</a></li>
+                    <li><a class="dropdown-item" href="/aboutus/">About us</a></li>
+                    <li><a class="dropdown-item" href="/adventure/">Adventures</a></li>
+                    <li><a class="dropdown-item" href="/Contact/">Contact us</a></li>
+                    <li><a class="dropdown-item" href="/adventureZN/">繁體中文</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div class="marqueeBar" id="marqueeBar">
+            <div class="marqueeTrack" id="marqueeTrack">
+                <span class="marqueeItem">Loading upcoming sessions...</span>
+            </div>
+        </div>
+        <script>document.body.style.paddingTop = document.getElementById('marqueeBar').offsetHeight + 'px';</script>
+        </div>
+        <div class="acPage">
+            <div class="acIntro">
+                <h1>All Adventures</h1>
+                <p>Every trip we guide, in one place. Filter by type, or show only what has sessions open now.</p>
+            </div>
+
+            <!-- 篩選：類別／只看有場次 -->
+            <div class="acFilters">
+                <div class="acFilterRow" role="group" aria-label="Type">
+                    <span class="acFilterLabel" aria-hidden="true">Type</span>
+                    <button type="button" class="acChip acCatBtn is-active" data-value="all" aria-pressed="true">All</button>
+                    <button type="button" class="acChip acCatBtn" data-value="climbing" aria-pressed="false">Climbing</button>
+                    <button type="button" class="acChip acCatBtn" data-value="hiking" aria-pressed="false">Hiking</button>
+                    <button type="button" class="acChip acCatBtn" data-value="canyoning" aria-pressed="false">Canyoning</button>
+                    <button type="button" class="acChip acCatBtn" data-value="technical" aria-pressed="false">Technical Courses</button>
+                    <button type="button" class="acChip acCatBtn" data-value="custom" aria-pressed="false">Custom & Booking</button>
+                </div>
+                <div class="acFilterRow">
+                    <button type="button" class="acChip acToggle" id="acOnlyOpen" aria-pressed="false"><span class="acSwitch" aria-hidden="true"></span>Only show open sessions</button>
+                    <span class="acCount" id="acCount" aria-live="polite"></span>
+                </div>
+            </div>
+
+            <div class="acLayout">
+                <!-- 分類錨點：桌機左側固定、手機改成頂部橫向標籤列；目前所在分類會高亮 -->
+                <nav class="acNav" aria-label="Activity categories">
+                    <a href="#section1">Climbing Guide</a>
+                    <a href="#section2">Hiking Guide</a>
+                    <a href="#section3">River Trekking Guide</a>
+                    <a href="#section4">Technical Guide</a>
+                    <a href="#section5">Custom Trips, Booking & Private Groups</a>
+                </nav>
+                <div>
+                    <!-- 卡片由 adventureCatalog.js 依 adventureCatalogData.js 產生 -->
+                    <div id="acSections"></div>
+                    <div class="acEmpty" id="acEmpty" hidden>
+                        <p>No activities match these filters right now. Want to go on your own dates? <a href="/Contact/">Plan a custom trip</a>.</p>
+                        <button type="button" class="acChip" id="acReset">Clear filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Footer">
+            <div class="info">
+                <div class="infologo">
+                    <img loading="lazy" width="529" height="807" src="/logo_nontext.png" alt="logo" class="infologoimg">
+                </div>
+                <div class="infoleft">
+                    <h3 class="infoh3">顧客資訊</h3>
+                    <h3 class="infoh3">Customer Information</h3>
+                    <div class="infolefta">
+                        <a href="/FooterRefundPolicy/" class="infoa">Refund Policy 退費機制</a>
+                        <a href="/FooterTermsConditions/" class="infoa">Terms & Conditions 條款細則</a>
+                        <a href="/FooterPrivacyPolicy/" class="infoa">Privacy Policy 隱私政策</a>
+                    </div>
+                </div>
+                <div class="inforight">
+                    <h3 class="infoh3">台灣引路人有限公司</h3>
+                    <h3 class="infoh3">Taiwan Pathfinder</h3>
+                    <p class="infop">Unified Business Number 統一編號:62250946</p>
+                    <p class="infop">LINE Customer Service Line客服:<a href="https://lin.ee/D1jlWHsF">@254yakyj</a></p>
+                    <p class="infop">Address 地址:新北市三芝區楓林三街11號</p>
+                    <p class="infop">Email 客服信箱:</p>
+                    <p class="infop"><a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="icon">
+                <a href="https://www.facebook.com/profile.php?id=61562608929140" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/fb.png" alt="Facebook"></a>
+                <a href="https://www.instagram.com/pathfinderintaiwan" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/ig.png" alt="Instagram"></a>
+                <a href="https://lin.ee/D1jlWHsF" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/line.png" alt="Line"></a>
+                <a href="mailto:pathfinderintaiwan@gmail.com" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/email.png" alt="Email"></a>
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.CATALOG_CONFIG = {
+        lang: 'en',
+        text: {
+            cats: { climbing: 'Climbing Guide', hiking: 'Hiking Guide', canyoning: 'River Trekking Guide', technical: 'Technical Guide', custom: 'Custom Trips, Booking & Private Groups' },
+            subs: { beginner: 'Beginner Hiking', alpine: 'Alpine Hiking' },
+            levels: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' },
+            askDates: 'Ask for dates',
+            nextPrefix: 'Next session: ',
+            learnMore: 'Learn more',
+            noPhoto: 'Photos coming soon',
+            count: '{n} activities'
+        }
+    };
+</script>
+<script src="/adventureCatalogData-booking-test.js?v=3"></script>
+<script src="/adventureCatalog-booking-test.js?v=2"></script>
+<script src="/marquee.js" defer></script>
+</body>
+</html>

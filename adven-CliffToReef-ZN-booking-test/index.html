@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliff to Reef 龍洞一日垂降與攀岩探險｜Taiwan Pathfinder</title>
+    <link rel="stylesheet" href="/oneAdventurePage.css?v=2">
+    <link rel="stylesheet" href="/headandfoot.css?v=2">
+    <link rel="stylesheet" href="/longdongTest.css?v=2">
+    <link rel="stylesheet" href="/longdongPrivateGroup.css?v=2">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/tpfBooking.css?v=0319c">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-JDR9E7XZP0');
+    </script>
+</head>
+
+<body>
+    <div class="Wrap">
+        <div class="StickyTop">
+        <div class="Header">
+            <div class="headertext">
+                <a class="headertexta" href="/homeZN/">首頁</a>
+                <a class="newopen" href="/openForBookingZN/">立即報名</a>
+                <a class="headertexta" href="/aboutusZN/">關於我們</a>
+                <a href="/homeZN/"><img width="1768" height="838" class="logo" src="/logo.png" alt="logo"></a>
+                <a class="headertextanow" href="/adventureZN/">活動體驗</a>
+                <a class="headertexta" href="/ContactZN/">聯絡我們</a>
+                <a class="headertexta" href="/CollaborateZN/">企業合作</a>
+                <a class="headertextalan" href="/adven-CliffToReef/">English</a>
+            </div>
+            <div class="smartphoneheader">
+                <img width="1768" height="838" class="logo" src="/logo.png" alt="logo">
+                <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    選單
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <li><a class="dropdown-item" href="/homeZN/">首頁</a></li>
+                    <li><a class="dropdown-item" href="/openForBookingZN/" >立即報名</a></li>
+                    <li><a class="dropdown-item" href="/aboutusZN/">關於我們</a></li>
+                    <li><a class="dropdown-item" href="/adventureZN/">活動體驗</a></li>
+                    <li><a class="dropdown-item" href="/ContactZN/">聯絡我們</a></li>
+                    <li><a class="dropdown-item" href="/CollaborateZN/">企業合作</a></li>
+                    <li><a class="dropdown-item" href="/adven-CliffToReef/">English</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div class="marqueeBar" id="marqueeBar">
+            <div class="marqueeTrack" id="marqueeTrack">
+                <span class="marqueeItem">近期開放場次載入中...</span>
+            </div>
+        </div>
+        <script>document.body.style.paddingTop = document.getElementById('marqueeBar').offsetHeight + 'px';</script>
+        </div>
+
+        <!-- 主視覺：左文右圖 -->
+        <div class="adventureHead">
+            <div class="adventureHeadText">
+                <h1>「Cliff to Reef」－龍洞一日垂降與攀岩探險</h1>
+                <p><strong>6 小時冒險（包含攀岩與垂降）</strong></p>
+                <p>與一般的龍洞攀岩體驗不同，「Cliff to Reef」讓你能親自參與多種不同的活動 —— 包含垂降、橫渡以及攀岩，體驗真正充滿挑戰的一日冒險。</p>
+                <div class="advenIntroTextButton">
+                    <div class="buttonPrice">
+                        <h3>價格</h3>
+                        <p>即將公布</p>
+                    </div>
+                    <div class="buttonBook">
+                    <a href="#booking-form">立即報名</a>
+                    </div>
+                </div>
+                <a class="ldPrivateHeroLink" href="#private-group">可包團・日期自選&nbsp;→</a>
+            </div>
+            <div class="adventureHeadGallery">
+                <div class="main-image">
+                    <img width="1920" height="1440" id="current" src="/adventurepics/CliffToReef/Cliff01.jpg" alt="main image">
+                    <button class="arrow left" onclick="prevImage()">&#10094;</button>
+                    <button class="arrow right" onclick="nextImage()">&#10095;</button>
+                </div>
+                <div class="thumbnails" id="thumbnailContainer">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/CliffToReef/Cliff01.jpg" alt="thumb1" onclick="changeImage(0)">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/CliffToReef/Cliff02.jpg" alt="thumb2" onclick="changeImage(1)">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/CliffToReef/Cliff03.jpg" alt="thumb3" onclick="changeImage(2)">
+                    <img loading="lazy" width="1440" height="1920" src="/adventurepics/CliffToReef/Cliff04.jpg" alt="thumb4" onclick="changeImage(3)">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/CliffToReef/Cliff05.jpg" alt="thumb5" onclick="changeImage(4)">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/CliffToReef/Cliff06.jpg" alt="thumb6" onclick="changeImage(5)">
+                    <img loading="lazy" width="1980" height="2474" src="/adventurepics/CliffToReef/Cliff07.JPG" alt="thumb7" onclick="changeImage(6)">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/CliffToReef/Cliff08.JPG" alt="thumb8" onclick="changeImage(7)">
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Introduction -->
+        <div class="adventureIntroduction">
+            <div class="advenIntroText">
+                <h2>活動介紹</h2>
+                <div class="advenIntroTextButton">
+                    <div class="buttonTime">
+                        <h3>時長</h3>
+                        <p>約 6 小時</p>
+                    </div>
+                    <div class="buttonDifficulty">
+                        <h3>難度</h3>
+                        <p>中階</p>
+                    </div>
+                </div>
+                <p class="advenIntroTextp">最刺激的探險，挑戰最棒的龍洞攀岩體驗－「懸崖到海岸」！同時體驗懸崖垂降、橫渡與攀岩，真正實現「高空挑戰」的一日探險。</p>
+                <p class="advenIntroTextp">「懸崖到海岸」的體驗將從龍洞頂端展開，以刺激的懸崖垂降直達海邊岩石平台，像電影般的開場瞬間點燃冒險感。接著，你將挑戰精心挑選的攀岩路線，從初學者適合的簡單路線到更具技術性的選擇應有盡有，背景則是壯闊的太平洋海景。</p>
+                <p class="advenIntroTextp">不論你是為了挑戰自我、欣賞景色，還是想體驗前所未有的多元戶外活動，這次的冒險都將成為你難忘的回憶。</p>
+
+                <h2>活動亮點</h2>
+                <div class="ldHighlightCardGrid">
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8H3z"/></svg>
+                        </span>
+                        <p>從龍洞頂端懸崖垂降，直達海邊岩石平台</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2"/></svg>
+                        </span>
+                        <p>一天內體驗垂降、橫渡與攀岩三種活動</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+                        </span>
+                        <p>攀岩路線從初學者適合的簡單路線到更具技術性的選擇都有</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="13.2 10.8 15 8 12.2 9.8 10 12.5 13.2 10.8" fill="currentColor" stroke="none"/></svg>
+                        </span>
+                        <p>壯闊的太平洋海景就在你身後</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a2 2 0 012-2h8a2 2 0 012 2v11a2 2 0 01-2 2H8a2 2 0 01-2-2V8z"/><path d="M9 6V5a3 3 0 016 0v1"/><path d="M9 12h6"/></svg>
+                        </span>
+                        <p>專業嚮導全程帶領，嚮導比例不超過 1:6</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+                        </span>
+                        <p>全套攀岩裝備（岩盔、吊帶、岩鞋）與活動保險由我們提供</p>
+                    </div>
+                </div>
+
+                <div class="ldSafetyBlock">
+                    <h2 class="ldSafetyBlockTitle">為什麼你可以放心參加</h2>
+                    <div class="ldStatBadgeRow">
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">1:6</span>
+                            <span class="ldStatBadgeLabel">嚮導比例</span>
+                        </div>
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">200萬</span>
+                            <span class="ldStatBadgeLabel">意外保障<br><small>另有醫療給付 20萬</small></span>
+                        </div>
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M12 9.5v6M9 12.5h6"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">專業</span>
+                            <span class="ldStatBadgeLabel">嚮導急救訓練</span>
+                        </div>
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">免自備</span>
+                            <span class="ldStatBadgeLabel">裝備由我們準備</span>
+                        </div>
+                    </div>
+                    <p class="ldPriceNote">完整安全保證內容請見下方「安全保證」分頁籤</p>
+
+                    <div class="ldFaqList">
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                和「龍洞新手攀岩體驗」有什麼不同？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>「Cliff to Reef」除了攀岩，還有懸崖垂降與橫渡，難度為中階，是一整天的冒險；「龍洞新手攀岩體驗」以攀岩為主，適合完全新手。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                需要攀岩經驗嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>不需要攀岩經驗，只要不怕高即可。嚮導會在現場教學並全程確保。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                需要自備裝備嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>不需要。攀岩裝備（岩盔、吊帶、岩鞋）由我們提供；若有自用攀岩鞋建議攜帶，穿起來會更合腳。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                可以從台北出發嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>可以加購南港車站往返接駁（需另外加價）。11–5 月上午 8:00、6–10 月上午 10:00 在南港車站集合。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                天氣不好會怎麼辦？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>我們會綜合評估，最遲於出發日前 3 日公告是否出團；如取消出團，扣除活動費用 5% 行政手續費後退費。詳見下方「退費政策」。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                有保險嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>每位參加者皆有特定活動險：NT$200萬意外身故及失能保險金，NT$20萬實支實付傷害醫療保險金。</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分頁籤 -->
+        <div class="adventureDetail" id="ldTabs">
+            <div class="tab-buttons">
+                <button class="active" onclick="showTab(0)">集合地點</button>
+                <button onclick="showTab(1)">費用包含</button>
+                <button onclick="showTab(2)">安全保證</button>
+                <button onclick="showTab(3)">時程表</button>
+                <button onclick="showTab(4)">行前須知</button>
+                <button onclick="showTab(5)">退費政策</button>
+            </div>
+
+            <div class="tab-content active">
+                <div class="ldMeetGrid">
+                    <div class="ldMeetCard">
+                        <h3>選項 A — 直接在龍洞集合</h3>
+                        <p>11–5月 上午 9:00 ｜ 6–10月 上午 11:00，龍洞灣岬步道停車場（西靈巖寺）或其他龍洞停車場。確切地點會在活動前三天提供。</p>
+                    </div>
+                    <div class="ldMeetCard">
+                        <h3>選項 B — 從台北往返接駁</h3>
+                        <p>11–5月 上午 8:00 ｜ 6–10月 上午 10:00，南港車站集合。接駁需另外加價。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldSubHeading">價格</div>
+                <div class="ldNotesList"><p>2027 年價格將於開放報名時公布。</p></div>
+                <div class="ldPriceExtra">
+                    <p>若您有折扣碼，請於報名時填寫，系統會即時算出金額。</p>
+                    <p>付款方式：銀行匯款（需台灣帳戶）或 PayPal。</p>
+                </div>
+
+                <div class="ldIncludesList">
+                    <h4>費用包含</h4>
+                    <ul>
+                        <li>攀岩裝備（岩盔、吊帶、岩鞋）</li>
+                        <li>專業嚮導與中英語服務</li>
+                        <li>特定活動險</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldSafetyGrid">
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>嚮導與參加者比例不超過 1:6，確保活動品質與安全標準。</p>
+                        </div>
+                    </div>
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>嚮導皆具備急救與事故處理能力。</p>
+                        </div>
+                    </div>
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>每位參加者皆有特定活動險：NT$200萬意外身故及失能保險金，NT$20萬實支實付傷害醫療保險金。</p>
+                        </div>
+                    </div>
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>我們提供全套裝備，並請配合嚮導指示確保活動安全。</p>
+                        </div>
+                    </div>
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>出發前三天會提供完整行前通知，包含天氣建議與最後提醒。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldSubHeading">行程安排 — 11月至5月</div>
+                <div class="ldTimeline">
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">08:00</div><div class="ldTimelineDesc">南港車站集合</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">08:40</div><div class="ldTimelineDesc">7-11 採買</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">09:00</div><div class="ldTimelineDesc">西靈巖寺集合</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">09:00–14:30</div><div class="ldTimelineDesc">直接垂降至岩場＋攀岩活動</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">15:00</div><div class="ldTimelineDesc">返回停車場上車／西靈巖寺解散</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">16:00</div><div class="ldTimelineDesc">南港車站解散</div></div>
+                </div>
+
+                <div class="ldSubHeading">行程安排 — 6月至10月</div>
+                <div class="ldTimeline">
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">10:00</div><div class="ldTimelineDesc">南港車站集合</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">10:40</div><div class="ldTimelineDesc">7-11 採買</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">11:00</div><div class="ldTimelineDesc">西靈巖寺集合</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">11:00–16:30</div><div class="ldTimelineDesc">直接垂降至岩場＋攀岩活動</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">17:00</div><div class="ldTimelineDesc">返回停車場上車／西靈巖寺解散</div></div><div class="ldTimelineRow"><div class="ldTimelineTime">18:00</div><div class="ldTimelineDesc">南港車站解散</div></div>
+                </div>
+                <p class="ldPriceNote">※ 時間僅供參考，可能依天氣、交通與隊伍狀況調整，建議不要在當日晚上另外安排行程。實際集合時間依報名通知為準。</p>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldSubHeading">注意事項</div>
+                <div class="ldNotesList">
+                    <p>請穿著舒適透氣的戶外服裝，並攜帶防風或防雨外套，以應對海邊多變的天氣。</p>
+                    <p>建議準備約 2 公升飲用水、午餐，以及防曬用品（防曬乳、帽子、太陽眼鏡等）。</p>
+                    <p>若有自用攀岩鞋建議攜帶，穿起來會更合腳；我們也提供攀岩鞋，但尺寸可能無法完全符合。</p>
+                    <p>所有必要的攀岩裝備（吊帶、岩盔等）及活動保險皆由我們提供，讓您輕鬆無後顧之憂。</p>
+                    <p>若有任何特殊需求或健康狀況，請在報名時提前告知，我們才能為您提供更妥善的安排。</p>
+                    <p>為了讓您能安心準備，出發前三天我們會提供完整行前通知，包含天氣建議與最後提醒。</p>
+                </div>
+                <div class="ldSubHeading">攜帶物品</div>
+                <div class="ldNotesList">
+                    <p>午餐</p>
+                    <p>保暖衣物及防風外套</p>
+                    <p>雨衣</p>
+                    <p>防曬用品（防曬乳、太陽眼鏡、帽子）</p>
+                    <p>請穿好走的運動鞋</p>
+                </div>
+                <div class="ldSubHeading">天氣與穿著</div>
+                <div class="ldNotesList">
+                    <p>龍洞位於東北角海岸，天氣變化快速，風大時體感會更冷。建議洋蔥式穿搭：排汗內層＋保暖中層＋防風外套，並請攜帶雨衣（風大不易撐傘）。海邊即使陰天紫外線仍強，請記得做好防曬。</p>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldSubHeading">【因天氣取消或改期】</div>
+                <div class="ldNotesList">
+                    <p>不可抗因素：若遇活動目的地陸上颱風警報、地震、寒流、豪雨特報（定義請參照中央氣象署）、道路封閉或管理單位限制等不可抗因素，致使無法出團，將扣除活動費用 5% 行政手續費後退費。</p>
+                    <p>天氣預報不佳：如陰雨綿綿、冷氣團來襲等可能影響活動品質，將由我方綜合評估，最遲於出發日前 3 日公告是否出團。如評估後取消出團，將扣除活動費用 5% 行政手續費後退費。</p>
+                </div>
+
+                <div class="ldSubHeading">【個人因素取消】</div>
+                <div class="ldNotesList">
+                    <p>出發前 14 天取消：扣除活動費用 5% 行政手續費後退費。</p>
+                    <p>出發前 8–13 天取消：扣除 20% 必要支出後退費。</p>
+                    <p>出發前 3–7 天取消：扣除 30% 必要支出後退費。</p>
+                    <p>出發前 2 天內取消：不退費。</p>
+                </div>
+
+                <div class="ldSubHeading">【成團人數規定】</div>
+                <div class="ldNotesList">
+                    <p>若未達成團人數而確定不出團，參加者可選擇免費延期，或扣除活動費用 5% 行政手續費後退費。</p>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- 立即報名：選擇場次 -->
+        <div class="adventureDetail">
+            <div class="bookingFormInner" id="booking-form">
+                <h2>立即報名</h2>
+                <div id="tpfBooking">
+                    <p class="tpfLead" id="tpfLead">以下場次報名尚未開始，開放後即可在這裡線上報名。</p>
+                    <div class="tpfGrid" id="tpfGrid">
+                        <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
+                    </div>
+                    <p class="tpfHelp">找不到合適的日期？可以<a href="#private-group">包團、日期自選</a>，或 LINE <a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a> 詢問。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 包團方案 -->
+        <div class="adventureDetail" id="private-group">
+            <div class="ldPrivateCard">
+                <div class="ldPrivateHead">
+                    <span class="ldIcon ldIconPrice">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg>
+                    </span>
+                    <h2>包團體驗</h2>
+                    <p class="ldPrivatePrice">費用請 LINE 詢問</p>
+                    <p class="ldPrivateSub">日期自選・細節請私訊詢問</p>
+                </div>
+
+                <div class="ldPrivateFor"><strong>適合對象</strong>家人朋友、情侶、公司小團、行程固定的旅客</div>
+
+                <div class="ldPrivateCols">
+                    <div>
+                        <div class="ldSubHeading">方案說明</div>
+                        <div class="ldNotesList">
+                            <p>包團方案不適用其他優惠</p>
+                            <p>集合時間參考本頁上述時間，但仍可討論調整</p>
+                            <p>費用與可預約日期請 LINE 詢問</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="ldSubHeading">預約流程</div>
+                        <div class="ldNotesList">
+                            <p>最晚於出發日 7 天前提出申請</p>
+                            <p>須全額付款</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="ldPrivateCancel"><strong>取消規定：</strong>天氣取消與個人因素取消規定同一般活動，詳見<a href="#" onclick="tpfOpenRefund(event)">「退費政策」分頁</a>。</p>
+
+                <div class="ldPrivateCtaWrap">
+                    <a class="ldPrivateCta" href="https://forms.fillout.com/t/oZt4SQ3jBMus" target="_blank" rel="noopener">預約包團</a>
+                    <p class="ldPrivateContact">想先問日期？LINE <a href="https://line.me/R/ti/p/@254yakyj" target="_blank" rel="noopener">@254yakyj</a> 或 Email <a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="Footer">
+            <div class="info">
+                <div class="infologo">
+                    <img loading="lazy" width="529" height="807" src="/logo_nontext.png" alt="logo" class="infologoimg">
+                </div>
+                <div class="infoleft">
+                    <h3 class="infoh3">顧客資訊</h3>
+                    <h3 class="infoh3">Customer Information</h3>
+                    <div class="infolefta">
+                        <a href="/FooterRefundPolicy/" class="infoa">Refund Policy 退費機制</a>
+                        <a href="/FooterTermsConditions/" class="infoa">Terms & Conditions 條款細則</a>
+                        <a href="/FooterPrivacyPolicy/" class="infoa">Privacy Policy 隱私政策</a>
+                    </div>
+                </div>
+                <div class="inforight">
+                    <h3 class="infoh3">台灣引路人有限公司</h3>
+                    <h3 class="infoh3">Taiwan Pathfinder</h3>
+                    <p class="infop">Unified Business Number 統一編號:62250946</p>
+                    <p class="infop">LINE Customer Service Line客服:<a href="https://lin.ee/D1jlWHsF">@254yakyj</a></p>
+                    <p class="infop">Address 地址:新北市三芝區楓林三街11號</p>
+                    <p class="infop">Email 客服信箱:</p>
+                    <p class="infop"><a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="icon">
+                <a href="https://www.facebook.com/profile.php?id=61562608929140" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/fb.png" alt="Facebook"></a>
+                <a href="https://www.instagram.com/pathfinderintaiwan" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/ig.png" alt="Instagram"></a>
+                <a href="https://lin.ee/D1jlWHsF" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/line.png" alt="Line"></a>
+                <a href="mailto:pathfinderintaiwan@gmail.com" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/email.png" alt="Email"></a>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // 照片輪播
+    const images = [
+	    "/adventurepics/CliffToReef/Cliff01.jpg",
+	    "/adventurepics/CliffToReef/Cliff02.jpg",
+	    "/adventurepics/CliffToReef/Cliff03.jpg",
+	    "/adventurepics/CliffToReef/Cliff04.jpg",
+	    "/adventurepics/CliffToReef/Cliff05.jpg",
+	    "/adventurepics/CliffToReef/Cliff06.jpg",
+	    "/adventurepics/CliffToReef/Cliff07.JPG",
+	    "/adventurepics/CliffToReef/Cliff08.JPG"
+		];
+
+		let currentIndex = 0;
+		const currentImage = document.getElementById("current");
+		const thumbs = document.querySelectorAll(".thumbnails img");
+		const thumbnailContainer = document.getElementById("thumbnailContainer");
+		let timer;
+
+    // 切換大圖
+    function changeImage(index) {
+      currentIndex = index;
+      currentImage.src = images[currentIndex];
+
+      // 更新縮圖樣式
+      thumbs.forEach(img => img.classList.remove("active"));
+      thumbs[currentIndex].classList.add("active");
+
+      resetTimer();
+    }
+
+    // 上一張
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      changeImage(currentIndex);
+    }
+
+    // 下一張
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      changeImage(currentIndex);
+    }
+
+    // 自動播放
+    function autoPlay() {
+      nextImage();
+    }
+
+    // 重置計時器
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(autoPlay, 3000);
+    }
+
+    // 初始狀態
+    changeImage(0);
+    timer = setInterval(autoPlay, 3000);
+</script>
+<script>
+  // 分頁籤切換
+  function showTab(index) {
+    const buttons = document.querySelectorAll(".tab-buttons button");
+    const contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach((btn, i) => {
+      btn.classList.toggle("active", i === index);
+    });
+
+    contents.forEach((content, i) => {
+      content.classList.toggle("active", i === index);
+    });
+  }
+
+  // FAQ 手風琴（活動介紹 - 為什麼你可以放心參加）
+  function toggleFaq(btn) {
+    const item = btn.closest(".ldFaqItem");
+    const open = item.classList.toggle("open");
+    btn.querySelector(".ldFaqArrow").textContent = open ? "－" : "＋";
+  }
+
+  // 包團卡「詳見退費政策分頁」：切到退費政策分頁（第 6 個）並捲到分頁籤區塊
+  function openRefundTab(e) {
+    e.preventDefault();
+    showTab(5);
+    document.getElementById("ldTabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // 錨點跳轉（#private-group 等）的 scroll-margin-top：依 fixed 導覽列＋跑馬燈實際高度設定
+  function syncStickyOffset() {
+    const top = document.querySelector(".StickyTop");
+    if (top) document.documentElement.style.setProperty("--ldStickyOffset", (top.offsetHeight + 12) + "px");
+  }
+  syncStickyOffset();
+  window.addEventListener("load", syncStickyOffset);
+  window.addEventListener("resize", syncStickyOffset);
+</script>
+<script>
+  /* 2027 報名系統（Apps Script）：報名彈窗設定 */
+  window.TPF_BOOKING = {
+    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
+    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
+    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
+    BASE_PRICE: 5000,
+    ACTIVITY: '龍洞攀岩垂降冒險',
+    TITLE: '龍洞攀岩垂降冒險',
+    LINE_ID: '@254yakyj',
+    LINE_URL: 'https://lin.ee/D1jlWHsF',
+    REFUND_ANCHOR: '#ldTabs',
+    LANG: 'zh',
+    DURATION: '約 6 小時',
+    HERO_NOTE: '',
+    MEET: { time: '09:00', place: '龍洞灣岬步道停車場（西靈巖寺）或其他龍洞停車場', note: '' }
+  };
+  if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
+</script>
+<script src="/tpfBooking.js?v=0319c"></script>
+<script src="/marquee.js" defer></script>
+<script>
+  // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤
+  function tpfOpenRefund(e) {
+    e.preventDefault();
+    if (typeof showTab === 'function') showTab(5);
+    var t = document.querySelector('.tab-buttons'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traditional Climbing Workshop｜Taiwan Pathfinder</title>
+    <link rel="stylesheet" href="/oneAdventurePage.css?v=2">
+    <link rel="stylesheet" href="/headandfoot.css?v=2">
+    <link rel="stylesheet" href="/longdongTest.css?v=2">
+    <link rel="stylesheet" href="/longdongPrivateGroup.css?v=2">
+    <link rel="stylesheet" href="/tradWorkshop.css?v=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/tpfBooking.css?v=0319c">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-JDR9E7XZP0');
+    </script>
+</head>
+
+<body>
+    <div class="Wrap">
+        <div class="StickyTop">
+        <div class="Header">
+            <div class="headertext">
+                <a class="headertexta" href="/">Home</a>
+                <a class="newopen" href="/openForBooking/">Now Open for Booking</a>
+                <a class="headertexta" href="/aboutus/">About us</a>
+                <a href="/"><img width="1768" height="838" class="logo" src="/logo.png" alt="logo"></a>
+                <a class="headertextanow" href="/adventure/">Adventures</a>
+                <a class="headertexta" href="/Contact/">Contact us</a>
+                <a class="headertextalan" href="/adven-TradWorkshop-ZN/">繁體中文</a>
+            </div>
+            <div class="smartphoneheader">
+                <img width="1768" height="838" class="logo" src="/logo.png" alt="logo">
+                <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    Menu
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <li><a class="dropdown-item" href="/">Home</a></li>
+                    <li><a class="dropdown-item" href="/openForBooking/" >Now Open for Booking</a></li>
+                    <li><a class="dropdown-item" href="/aboutus/">About us</a></li>
+                    <li><a class="dropdown-item" href="/adventure/">Adventures</a></li>
+                    <li><a class="dropdown-item" href="/Contact/">Contact us</a></li>
+                    <li><a class="dropdown-item" href="/adven-TradWorkshop-ZN/">繁體中文</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div class="marqueeBar" id="marqueeBar">
+            <div class="marqueeTrack" id="marqueeTrack">
+                <span class="marqueeItem">Loading upcoming sessions...</span>
+            </div>
+        </div>
+        <script>document.body.style.paddingTop = document.getElementById('marqueeBar').offsetHeight + 'px';</script>
+        </div>
+
+        <!-- Hero: text left, gallery right -->
+        <div class="adventureHead">
+            <div class="adventureHeadText">
+                <h1>Traditional Climbing Workshop</h1>
+                <p><strong>Learn to Protect Yourself on Natural Rock</strong></p>
+                <p>Most climbing outings clip you into bolts that are already there. Trad climbing is different — you read the rock, choose where to place your own protection, and decide how to move. This hands-on workshop shows you how it works, with the gear in your hands.</p>
+                <div class="advenIntroTextButton">
+                    <div class="buttonPrice" id="heroPrice">
+                        <h3>Price</h3>
+                        <p>Coming soon</p>
+                    </div>
+                    <div class="buttonBook">
+                    <a href="#booking-form">Book Now</a>
+                    </div>
+                </div>
+                <a class="ldPrivateHeroLink" href="#private-group">Private groups on your own date&nbsp;→</a>
+                <p class="tradCreditNote">Fully creditable toward our single-pitch trad climbing course</p>
+            </div>
+            <div class="adventureHeadGallery">
+                <!-- Main image -->
+                <div class="main-image">
+                    <img width="1440" height="1920" id="current" src="/adventurepics/TradWorkshop/傳攀工作坊1.jpg" alt="main image">
+                <!-- Prev/next arrows -->
+                    <button class="arrow left" onclick="prevImage()">&#10094;</button>
+                    <button class="arrow right" onclick="nextImage()">&#10095;</button>
+                </div>
+                <!-- Thumbnails -->
+                <div class="thumbnails" id="thumbnailContainer">
+                    <img loading="lazy" width="1440" height="1920" src="/adventurepics/TradWorkshop/傳攀工作坊1.jpg" alt="thumb1" onclick="changeImage(0)">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/TradWorkshop/傳攀工作坊2.jpg" alt="thumb2" onclick="changeImage(1)">
+                    <img loading="lazy" width="1440" height="1920" src="/adventurepics/TradWorkshop/傳攀工作坊3.jpg?v=2" alt="thumb3" onclick="changeImage(2)">
+                    <img loading="lazy" width="1440" height="1920" src="/adventurepics/TradWorkshop/傳攀工作坊4.jpg" alt="thumb4" onclick="changeImage(3)">
+                    <img loading="lazy" width="1108" height="1478" src="/adventurepics/TradWorkshop/傳攀工作坊5.jpg" alt="thumb5" onclick="changeImage(4)">
+                    <img loading="lazy" width="2814" height="3752" src="/adventurepics/TradWorkshop/傳攀工作坊6.jpg" alt="thumb6" onclick="changeImage(5)">
+                    <img loading="lazy" width="3000" height="4000" src="/adventurepics/TradWorkshop/傳攀工作坊7.jpg" alt="thumb7" onclick="changeImage(6)">
+                    <img loading="lazy" width="1920" height="1440" src="/adventurepics/TradWorkshop/傳攀工作坊8.JPG?v=2" alt="thumb8" onclick="changeImage(7)">
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Introduction: badge pills + copy -->
+        <div class="adventureIntroduction">
+            <div class="advenIntroText">
+                <h2>Activity Introduction</h2>
+                <div class="advenIntroTextButton">
+                    <div class="buttonTime">
+                        <h3>Duration</h3>
+                        <p>1 day, about 6 hours</p>
+                    </div>
+                    <div class="buttonDifficulty">
+                        <h3>Difficulty</h3>
+                        <p>Beginner — climbers who already know lead belaying are preferred</p>
+                    </div>
+                </div>
+                <p class="advenIntroTextp">An experiential workshop to help you understand the spirit of trad climbing, handle the gear yourself, and learn what to prepare as a beginner and how to maintain it.</p>
+
+                <h2>What Makes This Different</h2>
+                <div class="tradCompare">
+                    <div class="tradCompareCol">
+                        <h3>Typical climbing outing</h3>
+                        <ul>
+                            <li>Follow fixed bolts</li>
+                            <li>Focus on movement and grade</li>
+                            <li>Gear is placed for you</li>
+                        </ul>
+                    </div>
+                    <div class="tradCompareCol tradCompareThis">
+                        <h3>This workshop</h3>
+                        <ul>
+                            <li>Choose and place your own protection</li>
+                            <li>Focus on reading rock, gear and risk</li>
+                            <li>You handle every piece of gear and learn why it holds</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="tradCompareNote">A different way of climbing — slower, more thoughtful, and a lot more self-reliant.</p>
+
+                <h2>Highlights</h2>
+                <div class="ldHighlightCardGrid">
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4"/><path d="M3 8l4-4 4 4"/><path d="M17 4v16"/><path d="M13 16l4 4 4-4"/></svg>
+                        </span>
+                        <p><strong>Trad vs. Sport Climbing</strong>Understand the spirit and differences of both styles, and experience the charm of trad climbing.</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v5"/></svg>
+                        </span>
+                        <p><strong>Complete Gear Introduction</strong>Cams, nuts, alpine quickdraws, tips on choosing trad gear, and maintenance know-how.</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3"/><path d="M19 21V3"/><path d="M9 10h6l-1.5 6h-3z"/><path d="M12 10V5"/></svg>
+                        </span>
+                        <p><strong>Protection Placement Practice</strong>Learn how to choose cracks, place gear and check it, in a safe environment.</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c2-4 6-5 7-9s4-6 7-8"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="4" r="1.5"/></svg>
+                        </span>
+                        <p><strong>Mock Lead Climbing</strong>Safely simulate the feeling of placing protection while leading.</p>
+                    </div>
+                </div>
+
+                <h2>Who Can Join</h2>
+                <ul class="tradCheckList">
+                    <li>Curious about trad climbing techniques</li>
+                    <li>Climbers who want to take a trad course and are preparing to invest in related gear</li>
+                    <li>Anyone who wants to experience the freedom of climbing on natural rock</li>
+                    <li>Climbers who already know lead belaying are preferred</li>
+                </ul>
+
+                <div class="ldSafetyBlock">
+                    <h2 class="ldSafetyBlockTitle">Why You Can Join With Confidence</h2>
+                    <div class="ldStatBadgeRow">
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">1:6</span>
+                            <span class="ldStatBadgeLabel">Guide Ratio</span>
+                        </div>
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">NT$2M</span>
+                            <span class="ldStatBadgeLabel">Accident Coverage<br><small>Plus NT$200K medical coverage</small></span>
+                        </div>
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M12 9.5v6M9 12.5h6"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">Trained</span>
+                            <span class="ldStatBadgeLabel">Guides<br><small>First aid &amp; incident management</small></span>
+                        </div>
+                        <div class="ldStatBadge">
+                            <span class="ldIcon ldIconSafety">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+                            </span>
+                            <span class="ldStatBadgeNum">Group Gear</span>
+                            <span class="ldStatBadgeLabel">Provided<br><small>Cams, nuts, rope, alpine quickdraws</small></span>
+                        </div>
+                    </div>
+                    <p class="ldPriceNote">For full safety details, see the "Safety" tab below</p>
+
+                    <div class="ldFaqList">
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                Do I need trad climbing experience?
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>No — it's an introduction. Knowing lead belaying makes the day smoother.</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                Do I need my own gear?
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>Please bring your own personal gear (harness, helmet, belay device, climbing shoes). We provide the shared trad gear, and rental gear is available, though sizes may not fit everyone perfectly.</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                Is the fee credited toward a course?
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>Yes. The workshop fee can be fully credited toward our single-pitch traditional climbing course.</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                Is it dangerous?
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>Guides are trained in first aid and incident management, the guide ratio is no more than 1:6, and every participant is insured.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="adventureDetail" id="ldTabs">
+            <div class="tab-buttons">
+                <button class="active" onclick="showTab(0)">Meeting Point</button>
+                <button onclick="showTab(1)">What's Included</button>
+                <button onclick="showTab(2)">Safety</button>
+                <button onclick="showTab(3)">Itinerary</button>
+                <button onclick="showTab(4)">Before You Go</button>
+                <button onclick="showTab(5)">Cancellation Policy</button>
+            </div>
+
+            <!-- 1. Meeting Point -->
+            <div class="tab-content active">
+                <div class="ldMeetGrid">
+                    <div class="ldMeetCard">
+                        <h3>Option A — Meet at Longdong</h3>
+                        <p>Meet at 9:00 AM at Hemei Elementary School or another designated Longdong parking area. The exact location is sent in the confirmation email three days before.</p>
+                    </div>
+                    <div class="ldMeetCard">
+                        <h3>Option B — Pickup from Taipei</h3>
+                        <p>Meet at 8:00 AM at Nangang Station. An additional fee applies. Choose "Transport by car from Taipei" in step 1 when you book.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. What's Included -->
+            <div class="tab-content">
+                <div class="ldSubHeading">Price</div>
+                <div class="ldNotesList"><p>2027 prices will be announced when booking opens.</p></div>
+                <div class="ldPriceExtra">
+                    <p>Have a discount code? Enter it when you book and the price updates instantly.</p>
+                    <p>Payment: bank transfer (Taiwan account) or PayPal.</p>
+                    <p>Fully creditable toward the single-pitch trad climbing course</p>
+                </div>
+
+                <div class="ldIncludesList">
+                    <h4>What's Included</h4>
+                    <ul>
+                        <li>Administrative fee</li>
+                        <li>Instructor fee</li>
+                        <li>Shared trad gear (cams, nuts, rope, alpine quickdraws)</li>
+                        <li>Insurance</li>
+                    </ul>
+                </div>
+
+                <div class="ldIncludesList tradExcludesList">
+                    <h4>Not Included</h4>
+                    <ul>
+                        <li>Transportation</li>
+                        <li>Meals</li>
+                        <li>Personal climbing gear (harness, helmet, belay device, climbing shoes)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Safety -->
+            <div class="tab-content">
+                <div class="ldSafetyGrid">
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>Insurance for every participant: NT$2,000,000 accidental death and disability, NT$200,000 medical expenses.</p>
+                        </div>
+                    </div>
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>Guides trained in first aid and incident management.</p>
+                        </div>
+                    </div>
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>Guide-to-participant ratio of no more than 1:6.</p>
+                        </div>
+                    </div>
+                    <div class="ldSafetyItem">
+                        <div class="ldSafetyIcon">✓</div>
+                        <div class="ldSafetyText">
+                            <p>All shared safety gear is provided; please follow your guide's instructions at all times.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Itinerary -->
+            <div class="tab-content">
+                <div class="ldSubHeading">Schedule</div>
+                <div class="ldTimeline">
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">09:00</div><div class="ldTimelineDesc">Meet up</div></div>
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">09:00–09:30</div><div class="ldTimelineDesc">Briefing and preparation</div></div>
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">09:30–15:30</div><div class="ldTimelineDesc">Travel to the crag and workshop</div></div>
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">15:30–16:00</div><div class="ldTimelineDesc">Return to meeting point</div></div>
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">16:00</div><div class="ldTimelineDesc">Recap and dismissal</div></div>
+                </div>
+                <p class="ldPriceNote">Times are approximate and may shift with weather, traffic and group conditions. We recommend not planning anything else that evening.</p>
+            </div>
+
+            <!-- 5. Before You Go -->
+            <div class="tab-content">
+                <div class="ldSubHeading">Things to Know</div>
+                <div class="ldNotesList">
+                    <p>Wear comfortable, breathable outdoor clothing; bring a windproof or waterproof jacket.</p>
+                    <p>Bring about 2 liters of water, lunch, and sun protection.</p>
+                    <p>Bring your own personal gear (helmet, harness, climbing shoes, belay device). Rental gear is available, but sizes may not fit perfectly.</p>
+                    <p>Tell us about any special needs or health conditions when you register.</p>
+                    <p>A detailed briefing, including weather suggestions, is sent three days before departure.</p>
+                </div>
+            </div>
+
+            <!-- 6. Cancellation Policy -->
+            <div class="tab-content">
+                <div class="ldSubHeading">Weather-Related Cancellations or Rescheduling</div>
+                <div class="ldNotesList">
+                    <p>Force majeure: If the trip cannot proceed due to a land typhoon warning, earthquake, cold wave, heavy rain advisory (as defined by Taiwan's Central Weather Administration), road closures, or restrictions from authorities, you'll be refunded minus a 5% administrative fee.</p>
+                    <p>Poor forecasts: For conditions like persistent rain or a cold front that could affect the experience, we'll make a call and announce it no later than 3 days before departure. If we cancel, you'll be refunded minus a 5% administrative fee.</p>
+                </div>
+
+                <div class="ldSubHeading">Cancellations for Personal Reasons</div>
+                <div class="ldNotesList">
+                    <p>14+ days before departure: Refund minus a 5% administrative fee.</p>
+                    <p>8–13 days before departure: Refund minus 20% of necessary costs.</p>
+                    <p>3–7 days before departure: Refund minus 30% of necessary costs.</p>
+                    <p>Within 2 days of departure: No refund.</p>
+                </div>
+
+                <div class="ldSubHeading">Minimum Group Size</div>
+                <div class="ldNotesList">
+                    <p>If the trip is canceled due to not meeting the minimum group size, you can choose a free reschedule or a refund minus a 5% administrative fee.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Now: session picker -->
+        <div class="adventureDetail">
+            <div class="bookingFormInner" id="booking-form">
+                <h2>Book Now</h2>
+                <div id="tpfBooking">
+                    <p class="tpfLead" id="tpfLead">Registration for these dates has not opened yet. Once it opens, you can book online right here.</p>
+                    <div class="tpfGrid" id="tpfGrid">
+                        <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
+                    </div>
+                    <p class="tpfHelp">Can't find a date that works? <a href="#private-group">Book a private group</a> on your own date, or message us on LINE <a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 包團方案 -->
+        <div class="adventureDetail" id="private-group">
+            <div class="ldPrivateCard">
+                <div class="ldPrivateHead">
+                    <span class="ldIcon ldIconPrice">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg>
+                    </span>
+                    <h2>Private Group</h2>
+                    <p class="ldPrivatePrice">Message us for the price</p>
+                    <p class="ldPrivateSub">Pick your own date・Message us for details</p>
+                </div>
+
+                <div class="ldPrivateFor"><strong>Great for</strong> families, friends, couples, small company teams, travelers on a fixed schedule</div>
+
+                <div class="ldPrivateCols">
+                    <div>
+                        <div class="ldSubHeading">Details</div>
+                        <div class="ldNotesList">
+                            <p>Other discounts do not apply to private groups</p>
+                            <p>Meeting times are based on the schedule above, but can be adjusted on request</p>
+                            <p>Message us on LINE for the price and available dates</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="ldSubHeading">How to Book</div>
+                        <div class="ldNotesList">
+                            <p>Request at least 7 days before your date</p>
+                            <p>Full payment required</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="ldPrivateCancel"><strong>Cancellation:</strong> Same weather and personal cancellation rules as our regular sessions. See the <a href="#" onclick="tpfOpenRefund(event)">Cancellation Policy tab</a>.</p>
+
+                <div class="ldPrivateCtaWrap">
+                    <a class="ldPrivateCta" href="https://forms.fillout.com/t/oZt4SQ3jBMus" target="_blank" rel="noopener">Book a Private Group</a>
+                    <p class="ldPrivateContact">Questions about dates? LINE <a href="https://line.me/R/ti/p/@254yakyj" target="_blank" rel="noopener">@254yakyj</a> or email <a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="Footer">
+            <div class="info">
+                <div class="infologo">
+                    <img loading="lazy" width="529" height="807" src="/logo_nontext.png" alt="logo" class="infologoimg">
+                </div>
+                <div class="infoleft">
+                    <h3 class="infoh3">顧客資訊</h3>
+                    <h3 class="infoh3">Customer Information</h3>
+                    <div class="infolefta">
+                        <a href="/FooterRefundPolicy/" class="infoa">Refund Policy 退費機制</a>
+                        <a href="/FooterTermsConditions/" class="infoa">Terms & Conditions 條款細則</a>
+                        <a href="/FooterPrivacyPolicy/" class="infoa">Privacy Policy 隱私政策</a>
+                    </div>
+                </div>
+                <div class="inforight">
+                    <h3 class="infoh3">台灣引路人有限公司</h3>
+                    <h3 class="infoh3">Taiwan Pathfinder</h3>
+                    <p class="infop">Unified Business Number 統一編號:62250946</p>
+                    <p class="infop">LINE Customer Service Line客服:<a href="https://lin.ee/D1jlWHsF">@254yakyj</a></p>
+                    <p class="infop">Address 地址:新北市三芝區楓林三街11號</p>
+                    <p class="infop">Email 客服信箱:</p>
+                    <p class="infop"><a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="icon">
+                <a href="https://www.facebook.com/profile.php?id=61562608929140" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/fb.png" alt="Facebook"></a>
+                <a href="https://www.instagram.com/pathfinderintaiwan" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/ig.png" alt="Instagram"></a>
+                <a href="https://lin.ee/D1jlWHsF" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/line.png" alt="Line"></a>
+                <a href="mailto:pathfinderintaiwan@gmail.com" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/email.png" alt="Email"></a>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Photo carousel
+    const images = [
+        "/adventurepics/TradWorkshop/傳攀工作坊1.jpg",
+        "/adventurepics/TradWorkshop/傳攀工作坊2.jpg",
+        "/adventurepics/TradWorkshop/傳攀工作坊3.jpg?v=2",
+        "/adventurepics/TradWorkshop/傳攀工作坊4.jpg",
+        "/adventurepics/TradWorkshop/傳攀工作坊5.jpg",
+        "/adventurepics/TradWorkshop/傳攀工作坊6.jpg",
+        "/adventurepics/TradWorkshop/傳攀工作坊7.jpg",
+        "/adventurepics/TradWorkshop/傳攀工作坊8.JPG?v=2"
+    ];
+
+    let currentIndex = 0;
+    const currentImage = document.getElementById("current");
+    const thumbs = document.querySelectorAll(".thumbnails img");
+    const thumbnailContainer = document.getElementById("thumbnailContainer");
+    let timer;
+
+    // Switch main image
+    function changeImage(index) {
+      currentIndex = index;
+      currentImage.src = images[currentIndex];
+
+      // Update thumbnail highlight
+      thumbs.forEach(img => img.classList.remove("active"));
+      thumbs[currentIndex].classList.add("active");
+
+      resetTimer();
+    }
+
+    // Previous
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      changeImage(currentIndex);
+    }
+
+    // Next
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      changeImage(currentIndex);
+    }
+
+    // Autoplay
+    function autoPlay() {
+      nextImage();
+    }
+
+    // Reset timer
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(autoPlay, 3000);
+    }
+
+    // Initial state
+    changeImage(0);
+    timer = setInterval(autoPlay, 3000);
+</script>
+<script>
+  // Tab switching
+  function showTab(index) {
+    const buttons = document.querySelectorAll(".tab-buttons button");
+    const contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach((btn, i) => {
+      btn.classList.toggle("active", i === index);
+    });
+
+    contents.forEach((content, i) => {
+      content.classList.toggle("active", i === index);
+    });
+  }
+
+  // FAQ accordion (Why You Can Join With Confidence)
+  function toggleFaq(btn) {
+    const item = btn.closest(".ldFaqItem");
+    const open = item.classList.toggle("open");
+    btn.querySelector(".ldFaqArrow").textContent = open ? "－" : "＋";
+  }
+
+  // scroll-margin-top for anchor jumps (#booking-form etc.), from the fixed nav + marquee's real height
+  function syncStickyOffset() {
+    const top = document.querySelector(".StickyTop");
+    if (top) document.documentElement.style.setProperty("--ldStickyOffset", (top.offsetHeight + 12) + "px");
+  }
+  syncStickyOffset();
+  window.addEventListener("load", syncStickyOffset);
+  window.addEventListener("resize", syncStickyOffset);
+</script>
+<script>
+  /* 2027 報名系統（Apps Script）：報名彈窗設定 */
+  window.TPF_BOOKING = {
+    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
+    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
+    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
+    BASE_PRICE: 3500,
+    ACTIVITY: '傳攀工作坊',
+    TITLE: 'Traditional Climbing Workshop',
+    LINE_ID: '@254yakyj',
+    LINE_URL: 'https://lin.ee/D1jlWHsF',
+    REFUND_ANCHOR: '#ldTabs',
+    LANG: 'en',
+    DURATION: 'About 6 hours (09:00–16:00)',
+    HERO_NOTE: '',
+    MEET: { time: '09:00', place: 'Hemei Elementary School or another designated Longdong parking lot', note: '' }
+  };
+  if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
+</script>
+<script src="/tpfBookingEN.js?v=0319c"></script>
+<script src="/marquee.js" defer></script>
+<script>
+  // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤
+  function tpfOpenRefund(e) {
+    e.preventDefault();
+    if (typeof showTab === 'function') showTab(5);
+    var t = document.querySelector('.tab-buttons'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>

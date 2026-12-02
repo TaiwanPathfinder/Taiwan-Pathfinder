@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社群攀岩日｜Taiwan Pathfinder</title>
+    <meta name="description" content="Taiwan Pathfinder 社群攀岩日：在室內岩館一起攀岩、聊天、認識新朋友。免費參加（岩館入場費自付），一個人也歡迎。">
+    <link rel="stylesheet" href="/oneAdventurePage.css?v=2">
+    <link rel="stylesheet" href="/headandfoot.css?v=2">
+    <link rel="stylesheet" href="/longdongTest.css?v=2">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/tpfBooking.css?v=0319c">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-JDR9E7XZP0');
+    </script>
+<style>
+  /* 社群日報名區（沿用 tpfBooking.css 的場次卡；表單樣式只在這頁） */
+  .cdForm{background:#fff;border:1px solid rgba(179,57,12,.18);border-radius:16px;padding:20px 18px 14px;margin:18px auto 0;max-width:720px;text-align:left}
+  .cdForm h3{color:#b3390c;font-size:19px;margin:0 0 4px}
+  .cdForm .cdSel{font-weight:bold;color:#8a2b08;margin:0 0 6px}
+  .cdForm label.q{display:block;font-weight:bold;margin:14px 0 6px}
+  .cdForm label.q .req{color:#c0392b;margin-left:2px}
+  .cdForm .hint{font-size:13.5px;color:#777;margin:-2px 0 6px}
+  .cdForm input[type=text],.cdForm input[type=email],.cdForm input[type=tel],.cdForm input[type=number],.cdForm textarea{width:100%;padding:11px 12px;border:1px solid #d9c9a8;border-radius:10px;font:inherit;background:#fff}
+  .cdForm textarea{min-height:84px;resize:vertical}
+  .cdForm .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .cdForm .opts label{display:flex;align-items:center;gap:8px;border:1px solid #d9c9a8;border-radius:10px;padding:9px 14px;background:#fff;cursor:pointer;flex:1 1 140px;margin:0}
+  .cdForm .opts label:has(input:checked){border-color:#b3390c;background:#fff4ec}
+  .cdForm .opts input{accent-color:#b3390c;margin:0}
+  .cdForm .notice{background:#fff1d6;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0 0}
+  .cdForm .err{color:#c0392b;font-size:14px;margin:8px 0 0}
+  .cdForm .small{font-size:13.5px;color:#777;text-align:center;margin:0}
+  .cdForm .hp{position:absolute;left:-9999px}
+  .cdForm .tpfBtn{width:100%;margin:18px 0 8px}
+  .cdDone{text-align:center;padding:26px 18px}
+  .cdDone .big{font-size:44px;line-height:1}
+  .cdTag{display:inline-block}
+</style>
+</head>
+
+<body>
+    <div class="Wrap">
+        <div class="StickyTop">
+        <div class="Header">
+            <div class="headertext">
+                <a class="headertexta" href="/homeZN/">首頁</a>
+                <a class="newopen" href="/openForBookingZN/">立即報名</a>
+                <a class="headertexta" href="/aboutusZN/">關於我們</a>
+                <a href="/homeZN/"><img width="1768" height="838" class="logo" src="/logo.png" alt="logo"></a>
+                <a class="headertextanow" href="/adventureZN/">活動體驗</a>
+                <a class="headertexta" href="/ContactZN/">聯絡我們</a>
+                <a class="headertexta" href="/CollaborateZN/">企業合作</a>
+                <a class="headertextalan" href="/adven-CommunityDay-booking-test/">English</a>
+            </div>
+            <div class="smartphoneheader">
+                <img width="1768" height="838" class="logo" src="/logo.png" alt="logo">
+                <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    選單
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <li><a class="dropdown-item" href="/homeZN/">首頁</a></li>
+                    <li><a class="dropdown-item" href="/openForBookingZN/" >立即報名</a></li>
+                    <li><a class="dropdown-item" href="/aboutusZN/">關於我們</a></li>
+                    <li><a class="dropdown-item" href="/adventureZN/">活動體驗</a></li>
+                    <li><a class="dropdown-item" href="/ContactZN/">聯絡我們</a></li>
+                    <li><a class="dropdown-item" href="/CollaborateZN/">企業合作</a></li>
+                    <li><a class="dropdown-item" href="/adven-CommunityDay-booking-test/">English</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div class="marqueeBar" id="marqueeBar">
+            <div class="marqueeTrack" id="marqueeTrack">
+                <span class="marqueeItem">近期開放場次載入中...</span>
+            </div>
+        </div>
+        <script>document.body.style.paddingTop = document.getElementById('marqueeBar').offsetHeight + 'px';</script>
+        </div>
+
+        <!-- 主視覺：左文右圖 -->
+        <div class="adventureHead">
+            <div class="adventureHeadText">
+                <h1>社群攀岩日</h1>
+                <p><strong>在室內岩館一起攀岩、聊天、認識新朋友</strong></p>
+                <p>這是一場在室內岩館舉辦的攀岩聚會。Taiwan Pathfinder 不收取任何費用，我們只是相約一起攀岩、聊天、認識新朋友。活動對所有人開放，不限定是否參加過 Taiwan Pathfinder 的活動，一個人來也很歡迎。</p>
+                <div class="advenIntroTextButton">
+                    <div class="buttonPrice">
+                        <h3>費用</h3>
+                        <p>免費</p>
+                    </div>
+                    <div class="buttonBook">
+                    <a href="#booking-form">立即報名</a>
+                    </div>
+                </div>
+                <p class="tpfHeroPriceNote">岩館入場費自付・每月一場・晚到也沒關係</p>
+            </div>
+            <div class="adventureHeadGallery">
+                <div class="main-image">
+                    <img width="858" height="1063" id="current" src="/adventurepics/CommunityDay/cd1.jpg" alt="main image">
+                    <button class="arrow left" onclick="prevImage()">&#10094;</button>
+                    <button class="arrow right" onclick="nextImage()">&#10095;</button>
+                </div>
+                <div class="thumbnails" id="thumbnailContainer">
+                    <img loading="lazy" width="858" height="1063" src="/adventurepics/CommunityDay/cd1.jpg" alt="thumb1" onclick="changeImage(0)">
+                    <img loading="lazy" width="1054" height="1400" src="/adventurepics/CommunityDay/cd2.jpg" alt="thumb2" onclick="changeImage(1)">
+                    <img loading="lazy" width="1050" height="1400" src="/adventurepics/CommunityDay/cd3.jpg" alt="thumb3" onclick="changeImage(2)">
+                    <img loading="lazy" width="720" height="1280" src="/adventurepics/CommunityDay/cd4.jpg" alt="thumb4" onclick="changeImage(3)">
+                    <img loading="lazy" width="787" height="1400" src="/adventurepics/CommunityDay/cd5.jpg" alt="thumb5" onclick="changeImage(4)">
+                    <img loading="lazy" width="823" height="1400" src="/adventurepics/CommunityDay/cd6.jpg" alt="thumb6" onclick="changeImage(5)">
+                    <img loading="lazy" width="787" height="1400" src="/adventurepics/CommunityDay/cd7.jpg" alt="thumb7" onclick="changeImage(6)">
+                    <img loading="lazy" width="787" height="1400" src="/adventurepics/CommunityDay/cd8.jpg" alt="thumb8" onclick="changeImage(7)">
+                    <img loading="lazy" width="800" height="1400" src="/adventurepics/CommunityDay/cd9.jpg" alt="thumb9" onclick="changeImage(8)">
+                    <img loading="lazy" width="1108" height="1477" src="/adventurepics/CommunityDay/cd10.jpg" alt="thumb10" onclick="changeImage(9)">
+                    <img loading="lazy" width="1108" height="1477" src="/adventurepics/CommunityDay/cd11.jpg" alt="thumb11" onclick="changeImage(10)">
+                </div>
+            </div>
+        </div>
+
+        <div class="adventureIntroduction">
+            <div class="advenIntroText">
+                <h2>活動介紹</h2>
+                <div class="advenIntroTextButton">
+                    <div class="buttonTime">
+                        <h3>時長</h3>
+                        <p>約 3 小時（19:00–22:00）</p>
+                    </div>
+                    <div class="buttonDifficulty">
+                        <h3>難度</h3>
+                        <p>不限程度</p>
+                    </div>
+                </div>
+                <p class="advenIntroTextp">每次在不同的室內岩館舉辦，地點寫在場次的名稱裡（例如「中和原岩」）。我們會比較早到現場，活動時段內隨時來一起爬就可以。</p>
+
+                <h2>活動亮點</h2>
+                <div class="ldHighlightCardGrid">
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.2-5 3.2c0 4.6 10 2.4 10 7.3 0 2-2.2 3.3-5 3.3s-5-1.2-5-3"/></svg>
+                        </span>
+                        <p>Taiwan Pathfinder 不收任何費用，只需要付岩館入場費</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg>
+                        </span>
+                        <p>對所有人開放，一個人來也很歡迎，很容易認識攀岩同好</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        </span>
+                        <p>不需要準時抵達，活動時段內隨時來都可以</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8H3z"/></svg>
+                        </span>
+                        <p>不會 Top rope 確保也可以參加，可以向現場的 TPF 嚮導請教</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a2 2 0 012-2h8a2 2 0 012 2v11a2 2 0 01-2 2H8a2 2 0 01-2-2V8z"/><path d="M9 6V5a3 3 0 016 0v1"/><path d="M9 12h6"/></svg>
+                        </span>
+                        <p>現場可租借攀岩鞋與吊帶，也可以自備個人裝備</p>
+                    </div>
+                    <div class="ldHighlightCard">
+                        <span class="ldIcon ldIconHighlight">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+                        </span>
+                        <p>想了解戶外攀岩、課程或其他活動，現場直接問我們</p>
+                    </div>
+                </div>
+
+                <div class="ldSafetyBlock">
+                    <h2 class="ldSafetyBlockTitle">常見問題</h2>
+                    <div class="ldFaqList">
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                當天有初學者課程嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>沒有。這是一起攀岩、交流的免費社群活動。現場可以向 Taiwan Pathfinder 的教練（非岩館櫃檯）詢問課程與戶外體驗資訊。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                要收費嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>Taiwan Pathfinder 不收取任何費用；入場時請直接向岩館櫃台繳交入場費。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                需要自己準備裝備嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>請穿著輕便運動服裝。現場可租借岩鞋與吊帶，也可以自備個人裝備。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                一定要準時到嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>不需要準時抵達，活動時段內隨時來一起攀岩就可以。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                沒參加過 Taiwan Pathfinder 的活動，可以來嗎？一個人可以來嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>可以。活動對所有人開放，不限定是否參加過我們的活動，也歡迎一起來攀岩、認識新朋友。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                不會 Top rope 確保，可以參加嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>完全歡迎參加，不一定要會確保。報名時會詢問是否會 Top rope 確保；是否可進行確保，將由岩館工作人員判定，有確保證照請自行攜帶。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                有保險嗎？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>岩館入場已包含基本保險，Taiwan Pathfinder 不另行提供保險。</p></div>
+                        </div>
+                        <div class="ldFaqItem">
+                            <button class="ldFaqQuestion" onclick="toggleFaq(this)">
+                                場地在哪裡？
+                                <span class="ldFaqArrow">＋</span>
+                            </button>
+                            <div class="ldFaqAnswer"><p>每次場地可能不同，請以下方報名區當次場次的地點為準。</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="adventureDetail" id="ldTabs">
+            <div class="tab-buttons">
+                <button class="active" onclick="showTab(0)">時程與集合</button>
+                <button onclick="showTab(1)">費用說明</button>
+                <button onclick="showTab(2)">請留意</button>
+                <button onclick="showTab(3)">照片與個資</button>
+            </div>
+
+            <div class="tab-content active">
+                <div class="ldTimeline">
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">19:00</div><div class="ldTimelineDesc">活動開始，我們會比較早到現場</div></div>
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">19:00–22:00</div><div class="ldTimelineDesc">自由攀岩、交流（晚到也沒關係）</div></div>
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">約 22:00</div><div class="ldTimelineDesc">活動結束</div></div>
+                </div>
+                <p class="ldPriceNote">時間僅供參考，以當次場次公告為準。地點每次可能不同，請看下方報名區的場次資訊。</p>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldNotesList">
+                    <p>費用：免費（岩館入場費自付）</p>
+                    <p>需自行支付岩館入場費（直接繳給岩館），Taiwan Pathfinder 不收取任何費用</p>
+                    <p>現場可租借攀岩鞋與吊帶，也可自備個人裝備</p>
+                    <p>岩館入場已包含基本保險，Taiwan Pathfinder 不另行提供保險</p>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldNotesList">
+                    <p>岩館路線以 Top Rope 及抱石為主</p>
+                    <p>是否可進行確保，將由岩館工作人員判定；有確保證照請自行攜帶</p>
+                    <p>請穿著輕便運動服裝</p>
+                    <p>填寫報名表僅用於統計人數；若臨時無法參加，回覆確認信告訴我們即可</p>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="ldNotesList">
+                    <p>活動中會拍攝照片與影片，可能用於 Taiwan Pathfinder 的社群與宣傳。</p>
+                    <p>報名時可以選擇是否同意；不同意的話請說明可接受的範圍，我們會請教練與帶隊者盡量留意。</p>
+                    <p>報名資料只用於這場活動的人數統計與聯絡，詳見<a href="/FooterPrivacyPolicy/">隱私政策</a>。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="adventureDetail">
+            <div class="bookingFormInner" id="booking-form">
+                <h2>立即報名</h2>
+                <div id="tpfBooking">
+                    <p class="tpfLead" id="cdLead" data-notyet="以下場次報名尚未開始，開放後即可在這裡線上報名。">以下場次報名尚未開始，開放後即可在這裡線上報名。</p>
+                    <div class="tpfGrid" id="cdGrid">
+                        <div class="tpfSkel"></div><div class="tpfSkel"></div>
+                    </div>
+                    <div id="cdPanel" hidden></div>
+                    <p class="tpfHelp">有問題歡迎 LINE <a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a> 或 Email <a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a> 聯繫我們。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="Footer">
+            <div class="info">
+                <div class="infologo">
+                    <img loading="lazy" width="529" height="807" src="/logo_nontext.png" alt="logo" class="infologoimg">
+                </div>
+                <div class="infoleft">
+                    <h3 class="infoh3">顧客資訊</h3>
+                    <h3 class="infoh3">Customer Information</h3>
+                    <div class="infolefta">
+                        <a href="/FooterRefundPolicy/" class="infoa">Refund Policy 退費機制</a>
+                        <a href="/FooterTermsConditions/" class="infoa">Terms & Conditions 條款細則</a>
+                        <a href="/FooterPrivacyPolicy/" class="infoa">Privacy Policy 隱私政策</a>
+                    </div>
+                </div>
+                <div class="inforight">
+                    <h3 class="infoh3">台灣引路人有限公司</h3>
+                    <h3 class="infoh3">Taiwan Pathfinder</h3>
+                    <p class="infop">Unified Business Number 統一編號:62250946</p>
+                    <p class="infop">LINE Customer Service Line客服:<a href="https://lin.ee/D1jlWHsF">@254yakyj</a></p>
+                    <p class="infop">Address 地址:新北市三芝區楓林三街11號</p>
+                    <p class="infop">Email 客服信箱:</p>
+                    <p class="infop"><a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="icon">
+                <a href="https://www.facebook.com/profile.php?id=61562608929140" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/fb.png" alt="Facebook"></a>
+                <a href="https://www.instagram.com/pathfinderintaiwan" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/ig.png" alt="Instagram"></a>
+                <a href="https://lin.ee/D1jlWHsF" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/line.png" alt="Line"></a>
+                <a href="mailto:pathfinderintaiwan@gmail.com" target="_blank"><img loading="lazy" width="512" height="512" src="/icon/email.png" alt="Email"></a>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // 照片輪播
+    const images = [
+	    "/adventurepics/CommunityDay/cd1.jpg",
+	    "/adventurepics/CommunityDay/cd2.jpg",
+	    "/adventurepics/CommunityDay/cd3.jpg",
+	    "/adventurepics/CommunityDay/cd4.jpg",
+	    "/adventurepics/CommunityDay/cd5.jpg",
+	    "/adventurepics/CommunityDay/cd6.jpg",
+	    "/adventurepics/CommunityDay/cd7.jpg",
+	    "/adventurepics/CommunityDay/cd8.jpg",
+	    "/adventurepics/CommunityDay/cd9.jpg",
+	    "/adventurepics/CommunityDay/cd10.jpg",
+	    "/adventurepics/CommunityDay/cd11.jpg"
+		];
+
+		let currentIndex = 0;
+		const currentImage = document.getElementById("current");
+		const thumbs = document.querySelectorAll(".thumbnails img");
+		const thumbnailContainer = document.getElementById("thumbnailContainer");
+		let timer;
+
+    // 切換大圖
+    function changeImage(index) {
+      currentIndex = index;
+      currentImage.src = images[currentIndex];
+
+      // 更新縮圖樣式
+      thumbs.forEach(img => img.classList.remove("active"));
+      thumbs[currentIndex].classList.add("active");
+
+      resetTimer();
+    }
+
+    // 上一張
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      changeImage(currentIndex);
+    }
+
+    // 下一張
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      changeImage(currentIndex);
+    }
+
+    // 自動播放
+    function autoPlay() {
+      nextImage();
+    }
+
+    // 重置計時器
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(autoPlay, 3000);
+    }
+
+    // 初始狀態
+    changeImage(0);
+    timer = setInterval(autoPlay, 3000);
+</script>
+<script>
+  // 分頁籤切換
+  function showTab(index) {
+    const buttons = document.querySelectorAll(".tab-buttons button");
+    const contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach((btn, i) => {
+      btn.classList.toggle("active", i === index);
+    });
+
+    contents.forEach((content, i) => {
+      content.classList.toggle("active", i === index);
+    });
+  }
+
+  // FAQ 手風琴（活動介紹 - 為什麼你可以放心參加）
+  function toggleFaq(btn) {
+    const item = btn.closest(".ldFaqItem");
+    const open = item.classList.toggle("open");
+    btn.querySelector(".ldFaqArrow").textContent = open ? "－" : "＋";
+  }
+
+  // 包團卡「詳見退費政策分頁」：切到退費政策分頁（第 6 個）並捲到分頁籤區塊
+  function openRefundTab(e) {
+    e.preventDefault();
+    showTab(5);
+    document.getElementById("ldTabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // 錨點跳轉（#private-group 等）的 scroll-margin-top：依 fixed 導覽列＋跑馬燈實際高度設定
+  function syncStickyOffset() {
+    const top = document.querySelector(".StickyTop");
+    if (top) document.documentElement.style.setProperty("--ldStickyOffset", (top.offsetHeight + 12) + "px");
+  }
+  syncStickyOffset();
+  window.addEventListener("load", syncStickyOffset);
+  window.addEventListener("resize", syncStickyOffset);
+</script>
+<script>
+  /* 社群攀岩日：報名系統（Apps Script）設定 */
+  window.TPF_CD = {
+    API_URL: "https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec",
+    LANG: "zh",
+    ALL_NOT_YET: true // true＝站內場次一律顯示「報名尚未開始」（還沒接正式後端時用）；接正式後端後改成 false
+  };
+</script>
+
+<script>
+/* 社群攀岩日：場次列表＋免費報名（呼叫報名系統 Apps Script：action=sessions、book_free） */
+(function(){
+  var CFG = window.TPF_CD;
+  var lang = CFG.LANG === 'en' ? 'en' : 'zh';
+  var T = {
+    zh: { wd: ['日','一','二','三','四','五','六'], open: '報名中', notYet: '報名尚未開始', closed: '報名已截止', full: '已額滿', unlimited: '不限名额', left: function(n){ return '剩 ' + n + ' 位'; },
+      book: '報名這場', form: '前往報名表單 ↗', time: function(t){ return t ? t + ' 開始・晚到也沒關係' : ''; }, map: '地圖', none: '目前沒有開放報名的社群日。下一場確定後會公布在這裡和 Instagram，歡迎追蹤 <a href="https://www.instagram.com/pathfinderintaiwan/" target="_blank" rel="noopener">@pathfinderintaiwan</a>。',
+      notYetMsg: '報名尚未開始，敬請期待！', leadMix: '標示「報名中」的場次請點「前往報名表單」報名；其他場次報名尚未開始，開放後即可在這裡線上報名。', hForm: '報名資料', sel: function(s){ return '報名場次：' + s; }, qName: '姓名', qEmail: '電子信箱', qPhone: '手機號碼', qGender: '性別', male: '男', female: '女', qAge: '年齡',
+      qBelay: '是否會 Top rope 確保？', yes: '會', no: '不會', qPhoto: '您是否同意我們將活動中拍攝的照片與影片用於未來宣傳用途？', photoYes: '同意', photoNo: '不同意（請於下方說明）',
+      photoNotice: '因為活動多為動態過程，完全避開特定參與者可能有難度。若能了解您的可接受範圍，我們會請教練與帶隊者盡可能留意與協助。', qReason: '不同意的原因與可接受的範圍', reasonHint: '我們會請教練多加留意。', qNotes: '其他備註（選填）',
+      submit: '送出報名', sending: '送出中…', after: '送出後會寄一份報名資料副本到你的信箱，活動前一天也會再寄 Email 提醒。',
+      thanksH: '報名成功！', thanksP: function(id){ return '報名編號：' + id; }, thanksMail: '確認信已寄到你的信箱。若臨時無法參加，請直接回信告知；時間或地點如有變動，也會以 Email 通知。', again: '回到場次列表',
+      err: { name: '請填寫姓名', email: 'Email 格式不正確', phone: '請填寫手機號碼', gender: '請選擇性別', age: '請填寫年齡（數字）', belay: '請選擇是否會 Top rope 確保', photo: '請選擇照片同意', reason: '不同意照片使用時，請說明原因與可接受的範圍', net: '網路連線失敗，請稍後再試', load: '場次載入失敗，請重新整理頁面，或 LINE 聯繫我們。' },
+      tooLong: function(lab, max, n){ return lab + '太長了：最多 ' + max + ' 個字元（目前 ' + n + ' 個），請縮短一些'; } },
+    en: { wd: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], open: 'Open', notYet: 'Registration not open yet', closed: 'Registration closed', full: 'Full', unlimited: 'No limit', left: function(n){ return n + ' spots left'; },
+      book: 'Register for this date', form: 'Open the sign-up form ↗', time: function(t){ return t ? 'Starts ' + t + ' · arrive any time' : ''; }, map: 'Map', none: 'No Community Climb Day is open for registration right now. Once the next date is set we’ll post it here and on Instagram — follow <a href="https://www.instagram.com/pathfinderintaiwan/" target="_blank" rel="noopener">@pathfinderintaiwan</a>.',
+      notYetMsg: 'Registration has not opened yet — stay tuned!', leadMix: 'For dates marked “Open”, tap “Open the sign-up form”. Registration for the other dates has not opened yet — once it opens, you can register right here.', hForm: 'Your details', sel: function(s){ return 'Date: ' + s; }, qName: 'Full name', qEmail: 'Email', qPhone: 'Phone number', qGender: 'Gender', male: 'Male', female: 'Female', qAge: 'Age',
+      qBelay: 'Have you ever learned top-rope belaying?', yes: 'Yes', no: 'No', qPhoto: 'Do you agree to allow photos and videos taken during the event to be used for promotional purposes?', photoYes: 'Yes, I agree', photoNo: 'No, I do not agree (please explain below)',
+      photoNotice: 'Completely avoiding capturing one participant may be challenging during group movement. Understanding your preference helps us remind instructors and plan angles to respect your choice as much as possible.', qReason: 'Reason & acceptable conditions', reasonHint: 'We will remind instructors to keep this in mind.', qNotes: 'Notes (optional)',
+      submit: 'Register', sending: 'Sending…', after: 'You’ll receive a copy of your information by email, and a reminder one day before the event.',
+      thanksH: 'You’re registered!', thanksP: function(id){ return 'Registration ID: ' + id; }, thanksMail: 'A confirmation email is on its way. If you can’t make it, just reply to that email. Any change to the time or location will also be sent by email.', again: 'Back to dates',
+      err: { name: 'Please enter your full name', email: 'Please enter a valid email', phone: 'Please enter your phone number', gender: 'Please select your gender', age: 'Please enter your age (number)', belay: 'Please answer the top-rope belaying question', photo: 'Please answer the photo consent question', reason: 'Please tell us the reason and what you are comfortable with', net: 'Network error — please try again', load: 'Couldn’t load the dates. Please refresh the page or message us on LINE.' },
+      tooLong: function(lab, max, n){ return lab + ' is too long: max ' + max + ' characters (currently ' + n + ')'; } }
+  }[lang];
+  T.unlimited = lang === 'zh' ? '不限名額' : T.unlimited;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var grid = $('cdGrid'), panel = $('cdPanel'), SESS = [], cur = null;
+  var qs = new URLSearchParams(location.search);
+
+  function placeOf(s){
+    var pe = (String(s.nameEn || '').match(/\(([^)]+)\)\s*$/) || [])[1], pz = (String(s.name || '').match(/[（(]([^）)]+)[）)]\s*$/) || [])[1];
+    return lang === 'en' ? (pe || '') : (pz || ''); // 地點寫在場次名稱括號內（活動設定的預設地點只是說明文字，不顯示）
+  }
+  function dateText(s){
+    var d = new Date(s.date + 'T00:00:00');
+    return lang === 'zh' ? (d.getMonth() + 1) + '/' + d.getDate() + '（' + T.wd[d.getDay()] + '）' : T.wd[d.getDay()] + ', ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getDate();
+  }
+  function state(s){
+    if (s.method === 'fillout') return s.closed || !s.link ? 'closed' : 'form';
+    if (CFG.ALL_NOT_YET || s.notYet) return 'notyet';
+    if (s.closed) return 'closed';
+    if (s.cap !== null && s.cap !== undefined && s.cap !== '' && s.left <= 0) return 'full';
+    return 'open';
+  }
+  function card(s){
+    var st = state(s), d = new Date(s.date + 'T00:00:00'), place = placeOf(s);
+    var tag = st === 'open' || st === 'form' ? '<span class="tpfTag">' + esc(T.open) + '</span>' : '<span class="tpfTag muted">' + esc(st === 'notyet' ? T.notYet : st === 'full' ? T.full : T.closed) + '</span>';
+    var seats = st === 'open' ? (s.cap === null || s.cap === undefined || s.cap === '' ? T.unlimited : T.left(s.left)) : '';
+    var btn = st === 'open' ? '<button type="button" class="tpfBtn cta" data-cd-book="' + esc(s.id) + '">' + esc(T.book) + '</button>'
+      : st === 'form' ? '<a class="tpfBtn cta" href="' + esc(s.link) + '" target="_blank" rel="noopener">' + esc(T.form) + '</a>'
+      : st === 'notyet' ? '<button type="button" class="tpfBtn cta" data-cd-notyet>' + esc(T.book) + '</button><div class="tpfNote" data-cd-msg hidden style="margin-top:8px;font-size:14px;color:#7a4a00">' + esc(T.notYetMsg) + '</div>' : '';
+    return '<div class="tpfCard' + (st === 'closed' || st === 'full' ? ' isOff' : '') + '">' +
+      '<div class="tpfDate"><span class="md">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span><span class="wd">' + (lang === 'zh' ? '週' : '') + T.wd[d.getDay()] + '</span><span class="yr">' + d.getFullYear() + '</span></div>' +
+      '<div class="tpfMeet">' + esc(T.time(s.time || '19:00')) + (s.end ? (lang === 'zh' ? '・約 ' + esc(s.end) + ' 結束' : ' · ends about ' + esc(s.end)) : '') + '</div>' +
+      (place ? '<div class="tpfMeet"><strong>' + esc(place) + '</strong>' + (s.map ? ' <a href="' + esc(s.map) + '" target="_blank" rel="noopener">' + esc(T.map) + '</a>' : '') + '</div>' : '') +
+      '<div class="tpfTags">' + tag + (seats ? '<span class="tpfTag">' + esc(seats) + '</span>' : '') + '</div>' + btn + '</div>';
+  }
+  function draw(){
+    grid.innerHTML = SESS.length ? SESS.map(card).join('') : '<div class="tpfFallback">' + T.none + '</div>';
+    var l = $('cdLead');
+    if (l && CFG.ALL_NOT_YET) l.textContent = SESS.some(function(s){ return state(s) === 'form'; }) ? T.leadMix : l.getAttribute('data-notyet');
+  }
+  function load(){
+    return fetch(CFG.API_URL + '?action=sessions&code=CD&lang=' + lang, { credentials: 'omit' }).then(function(r){ return r.json(); }).then(function(r){
+      if (!r || !r.ok) throw new Error('load');
+      SESS = (r.sessions || []).filter(function(s){ return !/GROK測試/.test(s.name || ''); }).slice().sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+      draw();
+      var want = qs.get('session'); if (want) { var w = SESS.filter(function(s){ return s.id === want && state(s) === 'open'; })[0]; if (w) openForm(w); }
+    });
+  }
+  load().catch(function(){ grid.innerHTML = '<div class="tpfFallback">' + esc(T.err.load) + '</div>'; });
+
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('[data-cd-book]');
+    if (b) { var s = SESS.filter(function(x){ return x.id === b.getAttribute('data-cd-book'); })[0]; if (s) openForm(s); return; }
+    var n = e.target.closest('[data-cd-notyet]');
+    if (n) { n.textContent = T.notYet; n.disabled = true; var m = n.parentNode.querySelector('[data-cd-msg]'); if (m) m.hidden = false; }
+  });
+
+  function opts(name, a, b){ return '<div class="opts"><label><input type="radio" name="' + name + '" value="' + a[0] + '"><span>' + esc(a[1]) + '</span></label><label><input type="radio" name="' + name + '" value="' + b[0] + '"><span>' + esc(b[1]) + '</span></label></div>'; }
+  function openForm(s){
+    cur = s;
+    panel.innerHTML = '<form class="cdForm" id="cdForm" novalidate>' +
+      '<h3>' + esc(T.hForm) + '</h3><p class="cdSel">' + esc(T.sel(dateText(s) + (placeOf(s) ? ' ' + placeOf(s) : ''))) + '</p>' +
+      '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<label class="q" for="cdName">' + esc(T.qName) + '<span class="req">*</span></label><input type="text" id="cdName" name="name" autocomplete="name" data-max="60" data-lab="' + esc(T.qName) + '">' +
+      '<label class="q" for="cdEmail">' + esc(T.qEmail) + '<span class="req">*</span></label><input type="email" id="cdEmail" name="email" autocomplete="email">' +
+      '<label class="q" for="cdPhone">' + esc(T.qPhone) + '<span class="req">*</span></label><input type="tel" id="cdPhone" name="phone" autocomplete="tel" data-max="30" data-lab="' + esc(T.qPhone) + '">' +
+      '<label class="q">' + esc(T.qGender) + '<span class="req">*</span></label>' + opts('gender', ['male', T.male], ['female', T.female]) +
+      '<label class="q" for="cdAge">' + esc(T.qAge) + '<span class="req">*</span></label><input type="number" id="cdAge" name="age" min="1" max="99" inputmode="numeric">' +
+      '<label class="q">' + esc(T.qBelay) + '<span class="req">*</span></label>' + opts('belay', ['yes', T.yes], ['no', T.no]) +
+      '<label class="q">' + esc(T.qPhoto) + '<span class="req">*</span></label>' + opts('photo', ['yes', T.photoYes], ['no', T.photoNo]) +
+      '<div id="cdReason" hidden><p class="notice">' + esc(T.photoNotice) + '</p><label class="q" for="cdPhotoReason">' + esc(T.qReason) + '<span class="req">*</span></label><p class="hint">' + esc(T.reasonHint) + '</p><textarea id="cdPhotoReason" name="photoReason" data-max="300" data-lab="' + esc(T.qReason) + '"></textarea></div>' +
+      '<label class="q" for="cdNotes">' + esc(T.qNotes) + '</label><textarea id="cdNotes" name="notes" data-max="500" data-lab="' + esc(T.qNotes.replace(/[（(].*$/, '')) + '"></textarea>' +
+      '<p class="err" id="cdErr" role="alert"></p><button class="tpfBtn cta" type="submit" id="cdSubmit">' + esc(T.submit) + '</button><p class="small">' + esc(T.after) + '</p></form>';
+    panel.hidden = false;
+    panel.querySelectorAll('input[name=photo]').forEach(function(r){ r.addEventListener('change', function(){ $('cdReason').hidden = !(r.value === 'no' && r.checked); }); });
+    $('cdForm').addEventListener('submit', submit);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function val(name){ var f = $('cdForm'), el = f.querySelector('[name=' + name + ']:checked') || f.querySelector('[name=' + name + ']'); return el && (el.type !== 'radio' || el.checked) ? String(el.value).trim() : ''; }
+  function submit(ev){
+    ev.preventDefault();
+    var f = { action: 'book_free', session: cur.id, lang: lang, website: val('website'), name: val('name'), email: val('email'), phone: val('phone'), gender: val('gender'), age: val('age'),
+      belay: val('belay'), photo: val('photo'), photoReason: val('photoReason'), notes: val('notes') };
+    var bad = !f.name ? 'name' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email) ? 'email' : !f.phone ? 'phone' : !f.gender ? 'gender'
+      : !(+f.age >= 1 && +f.age <= 99) ? 'age' : !f.belay ? 'belay' : !f.photo ? 'photo' : (f.photo === 'no' && !f.photoReason) ? 'reason' : '';
+    if (bad) { $('cdErr').textContent = T.err[bad]; return; }
+    var over = [].filter.call($('cdForm').querySelectorAll('[data-max]'), function(el){ return !el.closest('[hidden]') && el.value.length > +el.getAttribute('data-max'); })[0];
+    if (over) { $('cdErr').textContent = T.tooLong(over.getAttribute('data-lab'), over.getAttribute('data-max'), over.value.length); over.focus(); return; }
+    $('cdErr').textContent = ''; var btn = $('cdSubmit'); btn.disabled = true; btn.textContent = T.sending;
+    fetch(CFG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(f), credentials: 'omit' })
+      .then(function(r){ return r.json(); }).then(function(r){
+        if (r && r.ok) {
+          panel.innerHTML = '<div class="cdForm cdDone"><div class="big">🎉</div><h3>' + esc(T.thanksH) + '</h3><p>' + esc(T.thanksP(r.bookingId)) + '</p><p>' + esc(T.thanksMail) + '</p><p><a href="#booking-form" id="cdAgain">' + esc(T.again) + '</a></p></div>';
+          $('cdAgain').addEventListener('click', function(){ panel.hidden = true; });
+          load().catch(function(){});
+        } else { btn.disabled = false; btn.textContent = T.submit; $('cdErr').textContent = (r && r.error) || T.err.net; }
+      }).catch(function(){ btn.disabled = false; btn.textContent = T.submit; $('cdErr').textContent = T.err.net; });
+  }
+})();
+</script>
+<script src="/marquee.js" defer></script>
+</body>
+</html>

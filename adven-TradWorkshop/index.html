@@ -7,8 +7,10 @@
     <link rel="stylesheet" href="/oneAdventurePage.css?v=2">
     <link rel="stylesheet" href="/headandfoot.css?v=2">
     <link rel="stylesheet" href="/longdongTest.css?v=2">
+    <link rel="stylesheet" href="/longdongPrivateGroup.css?v=2">
     <link rel="stylesheet" href="/tradWorkshop.css?v=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/tpfBooking.css?v=0319c">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
     <script>
@@ -65,15 +67,15 @@
                 <p><strong>Learn to Protect Yourself on Natural Rock</strong></p>
                 <p>Most climbing outings clip you into bolts that are already there. Trad climbing is different — you read the rock, choose where to place your own protection, and decide how to move. This hands-on workshop shows you how it works, with the gear in your hands.</p>
                 <div class="advenIntroTextButton">
-                    <!-- Price is filled in from the CSV "原價" column; stays hidden if the CSV can't be read -->
-                    <div class="buttonPrice" id="heroPrice" hidden>
+                    <div class="buttonPrice" id="heroPrice">
                         <h3>Price</h3>
-                        <p class="csvPrice"></p>
+                        <p>Coming soon</p>
                     </div>
                     <div class="buttonBook">
                     <a href="#booking-form">Book Now</a>
                     </div>
                 </div>
+                <a class="ldPrivateHeroLink" href="#private-group">Private groups on your own date&nbsp;→</a>
                 <p class="tradCreditNote">Fully creditable toward our single-pitch trad climbing course</p>
             </div>
             <div class="adventureHeadGallery">
@@ -259,16 +261,19 @@
                     </div>
                     <div class="ldMeetCard">
                         <h3>Option B — Pickup from Taipei</h3>
-                        <p>Meet at 8:00 AM at Nangang Station. An additional NT$500 per person applies. Select the transport option on the payment page of the registration form.</p>
+                        <p>Meet at 8:00 AM at Nangang Station. An additional fee applies. Choose "Transport by car from Taipei" in step 1 when you book.</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2. What's Included -->
             <div class="tab-content">
-                <div class="ldPriceExtra" id="includedPrice" hidden>
-                    <p><span class="ldIcon ldIconPrice ldIconInline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9h7a2 2 0 012 2v7l-9 9a1.5 1.5 0 01-2 0L3 14a1.5 1.5 0 010-2z"/><circle cx="16" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span> <strong>Price:</strong> <span class="csvPrice"></span> per person</p>
-                    <p><span class="ldIcon ldIconPrice ldIconInline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 012-2h12v15H6a2 2 0 00-2 2z"/><path d="M8 8h6"/></svg></span> Fully creditable toward the single-pitch trad climbing course</p>
+                <div class="ldSubHeading">Price</div>
+                <div class="ldNotesList"><p>2027 prices will be announced when booking opens.</p></div>
+                <div class="ldPriceExtra">
+                    <p>Have a discount code? Enter it when you book and the price updates instantly.</p>
+                    <p>Payment: bank transfer (Taiwan account) or PayPal.</p>
+                    <p>Fully creditable toward the single-pitch trad climbing course</p>
                 </div>
 
                 <div class="ldIncludesList">
@@ -373,9 +378,53 @@
         <div class="adventureDetail">
             <div class="bookingFormInner" id="booking-form">
                 <h2>Book Now</h2>
-                <p class="ldRegisterNote">Choose the session you'd like to join — clicking it opens that session's registration form in a new tab. Your spot isn't confirmed until you receive a "Registration Confirmed" email, so after submitting the form and completing payment, be sure to check your inbox (including spam).</p>
-                <div class="sessionPickGrid" id="sessionPickGrid">
-                    <p class="sessionPickLoading">Loading sessions...</p>
+                <div id="tpfBooking">
+                    <p class="tpfLead" id="tpfLead">Registration for these dates has not opened yet. Once it opens, you can book online right here.</p>
+                    <div class="tpfGrid" id="tpfGrid">
+                        <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
+                    </div>
+                    <p class="tpfHelp">Can't find a date that works? <a href="#private-group">Book a private group</a> on your own date, or message us on LINE <a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 包團方案 -->
+        <div class="adventureDetail" id="private-group">
+            <div class="ldPrivateCard">
+                <div class="ldPrivateHead">
+                    <span class="ldIcon ldIconPrice">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg>
+                    </span>
+                    <h2>Private Group</h2>
+                    <p class="ldPrivatePrice">Message us for the price</p>
+                    <p class="ldPrivateSub">Pick your own date・Message us for details</p>
+                </div>
+
+                <div class="ldPrivateFor"><strong>Great for</strong> families, friends, couples, small company teams, travelers on a fixed schedule</div>
+
+                <div class="ldPrivateCols">
+                    <div>
+                        <div class="ldSubHeading">Details</div>
+                        <div class="ldNotesList">
+                            <p>Other discounts do not apply to private groups</p>
+                            <p>Meeting times are based on the schedule above, but can be adjusted on request</p>
+                            <p>Message us on LINE for the price and available dates</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="ldSubHeading">How to Book</div>
+                        <div class="ldNotesList">
+                            <p>Request at least 7 days before your date</p>
+                            <p>Full payment required</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="ldPrivateCancel"><strong>Cancellation:</strong> Same weather and personal cancellation rules as our regular sessions. See the <a href="#" onclick="tpfOpenRefund(event)">Cancellation Policy tab</a>.</p>
+
+                <div class="ldPrivateCtaWrap">
+                    <a class="ldPrivateCta" href="https://forms.fillout.com/t/oZt4SQ3jBMus" target="_blank" rel="noopener">Book a Private Group</a>
+                    <p class="ldPrivateContact">Questions about dates? LINE <a href="https://line.me/R/ti/p/@254yakyj" target="_blank" rel="noopener">@254yakyj</a> or email <a href="mailto:pathfinderintaiwan@gmail.com">pathfinderintaiwan@gmail.com</a></p>
                 </div>
             </div>
         </div>
@@ -504,159 +553,33 @@
   window.addEventListener("resize", syncStickyOffset);
 </script>
 <script>
-(function(){
-    var grid = document.getElementById('sessionPickGrid');
-    var CSV_URL = 'https://docs.google.com/spreadsheets/d/1VvRRgURxwP4ka_it5MCn96JD6XzbjKS6CGEnWYE_afU/export?format=csv&gid=0';
-    var ACTIVITY_TYPE = 'Traditional Climbing Workshop';
-    var LINE_URL = 'https://lin.ee/D1jlWHsF';
-    var EMAIL = 'pathfinderintaiwan@gmail.com';
-    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-
-    // The sheet only has a Chinese "報名狀態標籤" column so far (no English
-    // one yet), so this page translates it via this table.
-    var STATUS_TAG_EN = { '報名中': 'Open', '已成團': 'Confirmed to Run', '即將額滿': 'Almost Full' };
-    var STATUS_TAG_CLASS = { '報名中': 'statusTag-open', '已成團': 'statusTag-confirmed', '即將額滿': 'statusTag-almost-full' };
-    var STATUS_TAG_ICON = { '已成團': '✓ ' };
-
-    function statusTagHtml(tag){
-        if (!tag) return '';
-        var cls = STATUS_TAG_CLASS[tag] || 'statusTag-open';
-        var icon = STATUS_TAG_ICON[tag] || '';
-        return '<span class="statusTag ' + cls + '">' + icon + esc(STATUS_TAG_EN[tag] || tag) + '</span>';
-    }
-
-    function esc(s){
-        return String(s == null ? '' : s)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-    }
-
-    // Simple but correct CSV parser that handles quoted commas/newlines
-    function parseCSV(text){
-        var rows = [], row = [], field = '', inQuotes = false;
-        for (var i = 0; i < text.length; i++){
-            var c = text[i];
-            if (inQuotes){
-                if (c === '"'){
-                    if (text[i+1] === '"'){ field += '"'; i++; }
-                    else { inQuotes = false; }
-                } else {
-                    field += c;
-                }
-            } else {
-                if (c === '"'){ inQuotes = true; }
-                else if (c === ','){ row.push(field); field = ''; }
-                else if (c === '\r'){ /* skip */ }
-                else if (c === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
-                else { field += c; }
-            }
-        }
-        if (field.length || row.length){ row.push(field); rows.push(row); }
-        return rows;
-    }
-
-    function fmtDateWeekday(dstr){
-        var d = new Date(dstr + 'T00:00:00');
-        if (isNaN(d.getTime())) return dstr;
-        return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' (' + WEEKDAYS[d.getDay()] + ')';
-    }
-
-    function toMMDDYYYY(dstr){
-        var parts = (dstr || '').split('-');
-        if (parts.length !== 3) return '';
-        return parts[1] + '/' + parts[2] + '/' + parts[0];
-    }
-
-    function withSessionDateParam(url, dstr){
-        if (!url) return '';
-        var sep = url.indexOf('?') >= 0 ? '&' : '?';
-        return url + sep + 'session_date_param=' + toMMDDYYYY(dstr);
-    }
-
-    // Always the "原價" (list price) column — no strikethrough comparison.
-    function priceRowHtml(current){
-        var c = (current || '').trim();
-        return '<span class="sessionPickNew">' + esc(c) + '</span>';
-    }
-
-    function cardHtml(r){
-        var href = esc(withSessionDateParam(r.formLink, r.date));
-        return '<a class="sessionPickCard" href="' + href + '" target="_blank" rel="noopener">' +
-            '<span class="sessionPickDate">' + esc(fmtDateWeekday(r.date)) + '</span>' +
-            statusTagHtml(r.statusTag) +
-            '<span class="sessionPickPriceRow">' + priceRowHtml(r.currentPrice) + '</span>' +
-            '<span class="sessionPickCta">Book Now ↗</span>' +
-            '</a>';
-    }
-
-    function showFallback(){
-        grid.className = 'sessionPickFallback';
-        grid.innerHTML = 'Contact us for the latest sessions: <a href="' + LINE_URL + '" target="_blank" rel="noopener">LINE Support →</a><br>Or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>';
-    }
-
-    // Hero badge + "What's Included" price line, from the same "原價" column
-    function showPrice(price){
-        price = (price || '').trim();
-        if (!price) return;
-        document.querySelectorAll('.csvPrice').forEach(function(el){ el.textContent = price; });
-        document.getElementById('heroPrice').hidden = false;
-        document.getElementById('includedPrice').hidden = false;
-    }
-
-    fetch(CSV_URL)
-        .then(function(res){
-            if (!res.ok) throw new Error('CSV fetch failed: ' + res.status);
-            return res.text();
-        })
-        .then(function(text){
-            var rows = parseCSV(text);
-            if (!rows.length) throw new Error('Empty CSV');
-
-            var header = rows[0];
-            var iType = header.indexOf('活動類型 EN');
-            var iDate = header.indexOf('場次日期');
-            var iStatus = header.indexOf('最終狀態（自動）');
-            var iForm = header.indexOf('報名表單連結');
-            var iPrice = header.indexOf('原價');
-            var iStatusTag = header.indexOf('報名狀態標籤');
-            if (iType < 0 || iDate < 0 || iStatus < 0 || iPrice < 0){
-                throw new Error('CSV missing expected columns');
-            }
-
-            var today = new Date();
-            today.setHours(0, 0, 0, 0);
-
-            var mine = rows.slice(1).filter(function(r){ return r.length > iStatus && r[iType] === ACTIVITY_TYPE; });
-
-            var upcoming = mine
-                .filter(function(r){ return r[iStatus] === '開放中'; })
-                .map(function(r){
-                    var d = new Date(r[iDate] + 'T00:00:00');
-                    return {
-                        date: r[iDate],
-                        dateObj: d,
-                        currentPrice: r[iPrice],
-                        formLink: iForm >= 0 ? r[iForm] : '',
-                        statusTag: iStatusTag >= 0 ? r[iStatusTag] : ''
-                    };
-                })
-                .filter(function(r){ return !isNaN(r.dateObj.getTime()) && r.dateObj.getTime() > today.getTime(); })
-                .sort(function(a, b){ return a.dateObj - b.dateObj; });
-
-            // Price badge: next open session's price; with no open session, the latest row for this activity
-            showPrice(upcoming.length ? upcoming[0].currentPrice : (mine.length ? mine[mine.length - 1][iPrice] : ''));
-
-            if (!upcoming.length) throw new Error('No upcoming open sessions for this activity');
-
-            grid.innerHTML = upcoming.map(cardHtml).join('');
-        })
-        .catch(function(){
-            showFallback();
-        });
-})();
+  /* 2027 報名系統（Apps Script）：報名彈窗設定 */
+  window.TPF_BOOKING = {
+    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
+    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
+    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
+    BASE_PRICE: 3500,
+    ACTIVITY: '傳攀工作坊',
+    TITLE: 'Traditional Climbing Workshop',
+    LINE_ID: '@254yakyj',
+    LINE_URL: 'https://lin.ee/D1jlWHsF',
+    REFUND_ANCHOR: '#ldTabs',
+    LANG: 'en',
+    DURATION: 'About 6 hours (09:00–16:00)',
+    HERO_NOTE: '',
+    MEET: { time: '09:00', place: 'Hemei Elementary School or another designated Longdong parking lot', note: '' }
+  };
+  if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
 </script>
+<script src="/tpfBookingEN.js?v=0319c"></script>
 <script src="/marquee.js" defer></script>
+<script>
+  // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤
+  function tpfOpenRefund(e) {
+    e.preventDefault();
+    if (typeof showTab === 'function') showTab(5);
+    var t = document.querySelector('.tab-buttons'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
 </body>
 </html>

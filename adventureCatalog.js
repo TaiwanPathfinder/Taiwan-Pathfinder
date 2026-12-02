@@ -256,8 +256,9 @@
             var today = new Date(); today.setHours(0, 0, 0, 0);
             cards.forEach(function(c){
                 var key = L === 'zh' ? c.item.csvZh : c.item.csvEn;
-                if (!key) return;
-                var mine = rows.slice(1).filter(function(r){ return r[iType] === key; });
+                var pre = L === 'zh' ? c.item.csvPrefixZh : c.item.csvPrefixEn; // 名稱會變的活動（社群日）用開頭比對
+                if (!key && !pre) return;
+                var mine = rows.slice(1).filter(function(r){ return key ? r[iType] === key : String(r[iType] || '').indexOf(pre) === 0; });
                 var open = mine.filter(function(r){
                     var d = new Date(r[iDate] + 'T00:00:00');
                     return r[iStatus] === '開放中' && !isNaN(d.getTime()) && d.getTime() > today.getTime();
@@ -265,7 +266,7 @@
                 if (open.length) c.next = open[0];
                 // 原價：最近一場開放場次；沒有的話用該活動最後一列；都沒有就不顯示
                 var price = ((open[0] || mine[mine.length - 1] || [])[iPrice] || '').trim();
-                if (price && /\d/.test(price)){ c.priceEl.textContent = price; c.priceEl.hidden = false; }
+                if (price && /\d/.test(price) && !c.item.priceFixed){ c.priceEl.textContent = price; c.priceEl.hidden = false; } // priceFixed：用卡片資料寫的價格
                 if (c.next && c.nextEl){
                     var d = new Date(c.next[iDate] + 'T00:00:00');
                     c.nextEl.textContent = T.nextPrefix + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate());
