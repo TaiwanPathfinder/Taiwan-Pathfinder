@@ -412,7 +412,7 @@
     h += '<label class="tpfL">手機號碼 ' + (i === 0 ? '<em>*</em>' : '<small>（選填）</small>') + '</label><div class="tpfRow"><div class="tpfCc">' + sel(A(i, 'phoneCc'), CC, p.phoneCc) + '</div>' + inp(A(i, 'phone') + ' type="tel" maxlength="20" autocomplete="' + (i === 0 ? 'tel-national' : 'off') + '"', p.phone) + '</div>';
     if (i === 0) h += '<label class="tpfL">Email <em>*</em> <small>報名確認信、付款通知會寄到這裡</small></label>' + inp('data-tpf-email type="email" autocomplete="email"', F.email);
     if (showIns) {
-      h += '<label class="tpfL">聯絡地址 <em>*</em> <small>投保用</small></label>' + inp(A(i, 'address') + ' maxlength="150" autocomplete="' + (i === 0 ? 'street-address' : 'off') + '"', p.address) +
+      h += '<label class="tpfL">聯絡地址 <em>*</em> <small>投保用，請寫縣市＋鄉鎮市區，有郵遞區號更好</small></label>' + inp(A(i, 'address') + ' maxlength="150" placeholder="例：106 台北市大安區羅斯福路四段 1 號" autocomplete="' + (i === 0 ? 'street-address' : 'off') + '"', p.address) +
         '<div class="tpfRow wrapS"><div><label class="tpfL">緊急聯絡人姓名 <em>*</em></label>' + inp(A(i, 'emergencyName') + ' maxlength="60"', p.emergencyName) + '</div>' +
         '<div><label class="tpfL">關係 <em>*</em></label>' + inp(A(i, 'emergencyRelation') + ' maxlength="30" placeholder="例：母親、配偶、朋友"', p.emergencyRelation) + '</div></div>' +
         '<label class="tpfL">緊急聯絡人電話 <em>*</em></label><div class="tpfRow"><div class="tpfCc">' + sel(A(i, 'emergencyCc'), CC, p.emergencyCc) + '</div>' + inp(A(i, 'emergencyPhone') + ' type="tel" maxlength="20"', p.emergencyPhone) + '</div>' +
@@ -556,6 +556,13 @@
     for (var k = 1; k < 9; k++) sum += (+v[k]) * (9 - k);
     return (sum + (+v[9])) % 10 === 0;
   }
+  /* v0.3.24：台灣地址要有縣市＋鄉鎮市區（台灣身分證、居留證才檢查；中文或英文地址都可以） */
+  var ADDR_ZH = /^\s*[0-9０-９]{0,6}\s*(?:[台臺]灣\s*)?(?:[台臺]北市|新北市|桃園市|[台臺]中市|[台臺]南市|高雄市|基隆市|新竹市|嘉義市|新竹縣|苗栗縣|彰化縣|南投縣|雲林縣|嘉義縣|屏東縣|宜蘭縣|花蓮縣|[台臺]東縣|澎湖縣|金門縣|連江縣)\s*[一-鿿]{1,3}?[區鄉鎮市]\s*\S[\s\S]{2,}$/, ADDR_EN_CITY = /(?:Taipei|Taoyuan|Taichung|Tainan|Kaohsiung|Keelung|Hsinchu|Chiayi|Miaoli|Changhua|Nantou|Yunlin|Pingtung|Yilan|Hualien|Taitung|Penghu|Kinmen|Lienchiang|Matsu)/i, ADDR_EN_DIST = /\b(?:Dist|District|Township|Twp|Town|Village|Vil)\b|\bCity\b[\s\S]*\bCounty\b/i;
+  function twAddrOk(a) {
+    a = String(a || '').trim();
+    if (/[\u4e00-\u9fff]/.test(a)) return ADDR_ZH.test(a);
+    return ADDR_EN_CITY.test(a) && ADDR_EN_DIST.test(a) && /\d/.test(a);
+  }
   function phoneOk(cc, n, mobile) { // mobile=true：本人手機；false：緊急聯絡人（可市話）
     n = String(n || '').trim();
     if (!/^[\d\s\-()+]+$/.test(n)) return false;
@@ -594,6 +601,7 @@
       if (i === 0 && emailErr(F.email)) return bad('[data-tpf-email]', emailErr(F.email));
       if (ins) {
         if (!p.address.trim()) return bad(f('address'), who + '請填寫聯絡地址（投保用）');
+        if ((p.idType === 'TW' || p.idType === 'ARC') && !twAddrOk(p.address)) return bad(f('address'), who + '地址請寫出縣市和鄉鎮市區，例如「106 台北市大安區羅斯福路四段 1 號」');
         if (!p.emergencyName.trim()) return bad(f('emergencyName'), who + '請填寫緊急聯絡人姓名');
         if (!p.emergencyRelation.trim()) return bad(f('emergencyRelation'), who + '請填寫與緊急聯絡人的關係');
         if (!p.emergencyPhone.trim()) return bad(f('emergencyPhone'), who + '請填寫緊急聯絡人電話');
