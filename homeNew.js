@@ -82,8 +82,16 @@ var REVIEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1m-8S4W0F_9EkeXzYC
         return parts[1] + '/' + parts[2] + '/' + parts[0];
     }
 
+    // 英文頁：活動總表的報名連結是中文頁，換成英文頁（站內 -ZN/ → /；報名系統頁加 lang=en）
+    function enLink(url){
+        if (!url) return url;
+        url = url.replace(/(taiwanpathfinder\.com\/[^?#]*?)-ZN\//i, '$1/');
+        if (/script\.google\.com\/macros\//.test(url) && /[?&]page=/.test(url) && !/[?&]lang=/.test(url)) url += '&lang=en';
+        return url;
+    }
     function withSessionDateParam(url, dstr){
         if (!url) return '';
+        if (!isZh) url = enLink(url);
         var sep = url.indexOf('?') >= 0 ? '&' : '?';
         return url + sep + 'session_date_param=' + toMMDDYYYY(dstr);
     }
