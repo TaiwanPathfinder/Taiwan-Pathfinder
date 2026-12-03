@@ -68,12 +68,13 @@
                 <div class="advenIntroTextButton">
                     <div class="buttonPrice">
                         <h3>Price</h3>
-                        <p>Coming soon</p>
+                        <p>NT$5,000</p>
                     </div>
                     <div class="buttonBook">
                     <a href="#booking-form">BOOK NOW</a>
                     </div>
                 </div>
+                <p class="tpfHeroPriceNote" id="tpfHeroPriceNote">Regular NT$5,000 / person · Early-bird and group discounts applied automatically</p>
                 <a class="ldPrivateHeroLink" href="#private-group">Private groups on your own date&nbsp;→</a>
             </div>
             <div class="adventureHeadGallery">
@@ -214,7 +215,7 @@
                                 Can I start from Taipei?
                                 <span class="ldFaqArrow">＋</span>
                             </button>
-                            <div class="ldFaqAnswer"><p>Yes — optional round-trip transport by car from Nangang Station is available for an additional fee. Meet at Nangang Station at 8:00 AM (Nov–May) or 10:00 AM (Jun–Oct).</p></div>
+                            <div class="ldFaqAnswer"><p>Yes — optional round-trip transport by car from Nangang Station is NT$500 per person. Meet at Nangang Station at 8:00 AM (Nov–May) or 10:00 AM (Jun–Oct).</p></div>
                         </div>
                         <div class="ldFaqItem">
                             <button class="ldFaqQuestion" onclick="toggleFaq(this)">
@@ -254,14 +255,22 @@
                     </div>
                     <div class="ldMeetCard">
                         <h3>Option B — Transport by car from Taipei</h3>
-                        <p>Nov–May 8:00 AM | Jun–Oct 10:00 AM at Nangang Station. Round-trip transport by car is available for an additional fee.</p>
+                        <p>Nov–May 8:00 AM | Jun–Oct 10:00 AM at Nangang Station. An extra NT$500 per person covers round-trip transport by car.</p>
                     </div>
                 </div>
             </div>
 
             <div class="tab-content">
-                <div class="ldSubHeading">Price</div>
-                <div class="ldNotesList"><p>2027 prices will be announced when booking opens.</p></div>
+                <div class="ldSubHeading">Price per person</div>
+                <table class="tpfPriceTable">
+                    <tr><td>Regular</td><td>NT$5,000</td></tr>
+                    <tr><td>Early bird (book 30+ days ahead)</td><td>NT$4,500</td></tr>
+                    <tr><td>Group of 2</td><td>NT$4,700</td></tr>
+                    <tr><td>Group of 3</td><td>NT$4,600</td></tr>
+                    <tr><td>Group of 4+</td><td>NT$4,400</td></tr>
+                    <tr><td>Transport (by car) from Taipei (Nangang Station)</td><td>+NT$500</td></tr>
+                    <tr class="tpfFloor"><td colspan="2">Early-bird and group discounts don't stack — you get whichever is lower. The transport fee is never discounted.</td></tr>
+                </table>
                 <div class="ldPriceExtra">
                     <p>Have a discount code? Enter it when you book and the price updates instantly.</p>
                     <p>Payment: bank transfer (Taiwan account) or PayPal.</p>
@@ -377,7 +386,7 @@
             <div class="bookingFormInner" id="booking-form">
                 <h2>Book Now</h2>
                 <div id="tpfBooking">
-                    <p class="tpfLead" id="tpfLead">Registration for these dates has not opened yet. Once it opens, you can book online right here.</p>
+                    <p class="tpfLead" id="tpfLead">Prices are calculated automatically based on when you book and group size. Your booking is confirmed once you've paid and received the "Booking Confirmed" email.</p>
                     <div class="tpfGrid" id="tpfGrid">
                         <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
                     </div>
@@ -560,9 +569,8 @@
 <script>
   /* 2027 報名系統（Apps Script）：報名彈窗設定 */
   window.TPF_BOOKING = {
-    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
-    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
-    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
+    ALL_NOT_YET: false, // 開放狀態以報名系統「場次」分頁為準（尚未開放的場次照樣顯示「報名尚未開始」）
+    API_URL: 'https://script.google.com/macros/s/AKfycbwv3u9-x0k-JAP6Vy9MP6uqyu2-SdgYktAd29l5iScxcn6mkmvJL2N8Iqsub5Sdobp4/exec',
     BASE_PRICE: 5000,
     ACTIVITY: '龍洞攀岩垂降冒險',
     TITLE: 'Longdong Cliff to Reef',
@@ -571,12 +579,12 @@
     REFUND_ANCHOR: '#ldTabs',
     LANG: 'en',
     DURATION: 'About 6 hours',
-    HERO_NOTE: '',
+    HERO_NOTE: 'Regular NT$5,000 / person · Early-bird and group discounts applied automatically',
     MEET: { time: '09:00', place: 'Longdong Bay Cape Trail parking lot (Xilingyan Temple) or another Longdong parking lot', note: '' }
   };
   if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
 </script>
-<script src="/tpfBookingEN.js?v=0319c"></script>
+<script src="/tpfBookingEN.js?v=0321"></script>
 <script src="/marquee.js" defer></script>
 <script>
   // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤

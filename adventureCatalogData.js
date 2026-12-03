@@ -28,11 +28,11 @@ window.ADVENTURE_CATALOG = [
       zh: { name: '大砲岩新手攀岩體驗', url: '/adven-DaPaoBeginnerClimbing-ZN/', dur: '1 天', line: '在大砲岩的戶外岩場，感受身體與自然的對話。' },
       en: { name: 'DaPao Beginner Rock Climbing', url: '/adven-DaPaoBeginnerClimbing/', dur: '1 day', line: 'Outdoor rock climbing on the crags of Cannon Rock.' } },
     { cat: 'climbing', level: 'intermediate', priceFixed: true, img: 'cards/clifftoreef.jpg',
-      zh: { name: '龍洞攀岩垂降冒險', url: '/adven-CliffToReef-ZN/', dur: '6 小時', price: '價格待公布', line: '一天內體驗攀岩、垂降和浮潛，在龍洞上山下海。' },
-      en: { name: 'Longdong Cliff to Reef', url: '/adven-CliffToReef/', dur: '6 hours', price: 'Price TBA', line: 'Climbing, rappelling and snorkeling in one day at Longdong.' } },
+      zh: { name: '龍洞攀岩垂降冒險', url: '/adven-CliffToReef-ZN/', dur: '6 小時', price: 'NT$4,500 起', line: '一天內體驗攀岩、垂降和浮潛，在龍洞上山下海。' },
+      en: { name: 'Longdong Cliff to Reef', url: '/adven-CliffToReef/', dur: '6 hours', price: 'From NT$4,500', line: 'Climbing, rappelling and snorkeling in one day at Longdong.' } },
     { cat: 'climbing', level: 'beginner', img: 'cards/dws.jpg', csvZh: '龍洞深水抱石專場 DWS', csvEn: 'Longdong Deep Water Soloing (DWS)', priceFixed: true,
-      zh: { name: '龍洞深水抱石體驗（DWS）', url: '/adven-longdongDWS-ZN/', dur: '4–5 小時（不含交通）', price: '價格待公布', line: '不用繩索，在海面上方的岩壁攀爬，再躍入海中。' },
-      en: { name: 'Longdong Deep Water Solo (DWS)', url: '/adven-longdongDWS/', dur: '4–5 hours (excl. transport)', price: 'Price TBA', line: 'Climb sea cliffs without ropes, then drop into the ocean.' } },
+      zh: { name: '龍洞深水抱石體驗（DWS）', url: '/adven-longdongDWS-ZN/', dur: '4–5 小時（不含交通）', price: 'NT$4,500 起', line: '不用繩索，在海面上方的岩壁攀爬，再躍入海中。' },
+      en: { name: 'Longdong Deep Water Solo (DWS)', url: '/adven-longdongDWS/', dur: '4–5 hours (excl. transport)', price: 'From NT$4,500', line: 'Climb sea cliffs without ropes, then drop into the ocean.' } },
     { cat: 'climbing', level: 'beginner', img: 'cards/communityday.jpg', csvPrefixZh: 'TPF社群攀岩日', csvPrefixEn: 'TPF Community Climb Day', priceFixed: true,
       zh: { name: 'TPF 社群攀岩日', url: '/adven-CommunityDay-ZN/', dur: '約 3 小時（19:00–22:00）', price: '免費', line: '每月一次，在室內岩館一起攀岩、聊天、認識新朋友。' },
       en: { name: 'TPF Community Climb Day', url: '/adven-CommunityDay/', dur: 'About 3 hours (7–10 PM)', price: 'Free', line: 'Once a month, climb, chat and meet new friends at an indoor gym.' } },
@@ -62,8 +62,8 @@ window.ADVENTURE_CATALOG = [
       zh: { name: '大鬼瀑布溯溪', url: '/adven-Dagui-ZN/', dur: '5–6 小時', line: '東北角秘境裡的溯溪，體驗垂降、跳瀑與滑瀑。' },
       en: { name: 'Dagui Waterfall River Tracing', url: '/adven-Dagui/', dur: '5–6 hours', line: 'River tracing in a hidden northeast-coast canyon, with rappels, jumps and slides.' } },
     { cat: 'canyoning', level: 'beginner', img: 'cards/dajianshan.jpg', csvZh: '大尖山瀑布群溪降體驗', csvEn: 'Dajianshan Waterfall Canyoning', priceFixed: true,
-      zh: { name: '大尖山瀑布群溪降體驗', url: '/adven-DajianshanCanyoning-ZN/', dur: '約 5–6 小時', price: '價格待公布', line: '在專業嚮導帶領下，逐段垂降多段瀑布。' },
-      en: { name: 'Dajianshan Waterfall Canyoning', url: '/adven-DajianshanCanyoning/', dur: 'About 5–6 hours', price: 'Price TBA', line: 'Rappel down a series of waterfalls with a professional guide.' } },
+      zh: { name: '大尖山瀑布群溪降體驗', url: '/adven-DajianshanCanyoning-ZN/', dur: '約 5–6 小時', price: 'NT$5,000 起', line: '在專業嚮導帶領下，逐段垂降多段瀑布。' },
+      en: { name: 'Dajianshan Waterfall Canyoning', url: '/adven-DajianshanCanyoning/', dur: 'About 5–6 hours', price: 'From NT$5,000', line: 'Rappel down a series of waterfalls with a professional guide.' } },
 
     /* ---------- 技術課程 ---------- */
     { cat: 'technical', level: 'beginner', price: 'NT$2,500', img: 'cards/toprope.jpg',
@@ -73,8 +73,8 @@ window.ADVENTURE_CATALOG = [
       zh: { name: '先鋒攀登課程', url: '/adven-LeadingCourse-ZN/', dur: '2 天，每天約 3 小時', line: '從頂繩進階到先鋒攀登，學習運動攀登的技巧。' },
       en: { name: 'Lead Climbing Course', url: '/adven-LeadingCourse/', dur: '2 days, about 3 hours each', line: 'Move up from top-roping to lead climbing and sport-climbing skills.' } },
     { cat: 'technical', level: 'intermediate', priceFixed: true, img: 'cards/trad.jpg', csvZh: '傳攀工作坊', csvEn: 'Traditional Climbing Workshop',
-      zh: { name: '傳統攀登工作坊', url: '/adven-TradWorkshop-ZN/', dur: '1 天，約 6 小時', price: '價格待公布', line: '學習自己放置保護，認識傳統攀登。' },
-      en: { name: 'Traditional Climbing Workshop', url: '/adven-TradWorkshop/', dur: '1 day, about 6 hours', price: 'Price TBA', line: 'Learn to place your own protection and get to know trad climbing.' } },
+      zh: { name: '傳統攀登工作坊', url: '/adven-TradWorkshop-ZN/', dur: '1 天，約 6 小時', price: 'NT$2,000', line: '學習自己放置保護，認識傳統攀登。' },
+      en: { name: 'Traditional Climbing Workshop', url: '/adven-TradWorkshop/', dur: '1 day, about 6 hours', price: 'NT$2,000', line: 'Learn to place your own protection and get to know trad climbing.' } },
 
     /* ---------- 客製化與代訂 ---------- */
     // 行程代訂：中文版頁面是舊版設計（使用者決定不更新），中文卡片沿用目前的做法連到英文頁

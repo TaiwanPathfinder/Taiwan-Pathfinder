@@ -79,12 +79,13 @@
                 <div class="advenIntroTextButton">
                     <div class="buttonPrice" id="heroPrice">
                         <h3>價格</h3>
-                        <p>即將公布</p>
+                        <p>NT$5,500</p>
                     </div>
                     <div class="buttonBook">
                     <a href="#booking-form">立即報名</a>
                     </div>
                 </div>
+                <p class="tpfHeroPriceNote" id="tpfHeroPriceNote">原價 NT$5,500／人・早鳥與多人同行自動優惠</p>
                 <a class="ldPrivateHeroLink" href="#private-group">可包團・日期自選&nbsp;→</a>
             </div>
             <!-- 相簿：照片清單在 /adventurepics/dajianshan/manifest.json；清單是空的就顯示下面的佔位 -->
@@ -237,15 +238,23 @@
                     </div>
                     <div class="ldMeetCard">
                         <h3>選項 B — 台北接駁</h3>
-                        <p>上午 07:30 南港車站集合，需另外加價，報名時請在第 1 步選擇「台北接駁」。</p>
+                        <p>上午 07:30 南港車站集合，每人加收 NT$300，報名時請在第 1 步選擇「台北接駁」。</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2. 費用包含 -->
             <div class="tab-content">
-                <div class="ldSubHeading">價格</div>
-                <div class="ldNotesList"><p>2027 年價格將於開放報名時公布。</p></div>
+                <div class="ldSubHeading">每人價格</div>
+                <table class="tpfPriceTable">
+                    <tr><td>原價</td><td>NT$5,500</td></tr>
+                    <tr><td>早鳥（活動前 30 天以上報名）</td><td>NT$5,000</td></tr>
+                    <tr><td>2 人同行</td><td>NT$5,200</td></tr>
+                    <tr><td>3 人同行</td><td>NT$5,100</td></tr>
+                    <tr><td>4 人以上同行</td><td>NT$4,900</td></tr>
+                    <tr><td>台北往返接駁（南港車站）</td><td>+NT$300</td></tr>
+                    <tr class="tpfFloor"><td colspan="2">早鳥與多人同行優惠擇優計算、不重複疊加；接駁費不參與折扣。</td></tr>
+                </table>
                 <div class="ldPriceExtra">
                     <p>若您有折扣碼，請於報名時填寫，系統會即時算出金額。</p>
                     <p>付款方式：銀行匯款（需台灣帳戶）或 PayPal。</p>
@@ -343,7 +352,7 @@
             <div class="bookingFormInner" id="booking-form">
                 <h2>立即報名</h2>
                 <div id="tpfBooking">
-                    <p class="tpfLead" id="tpfLead">以下場次報名尚未開始，開放後即可在這裡線上報名。</p>
+                    <p class="tpfLead" id="tpfLead">價格依報名時間與人數自動計算。完成付款並收到「報名確認 Email」才算正式完成報名。</p>
                     <div class="tpfGrid" id="tpfGrid">
                         <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
                     </div>
@@ -529,10 +538,9 @@
 <script>
   /* 2027 報名系統（Apps Script）：報名彈窗設定 */
   window.TPF_BOOKING = {
-    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
-    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
-    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
-    BASE_PRICE: 5000,
+    ALL_NOT_YET: false, // 開放狀態以報名系統「場次」分頁為準（尚未開放的場次照樣顯示「報名尚未開始」）
+    API_URL: 'https://script.google.com/macros/s/AKfycbwv3u9-x0k-JAP6Vy9MP6uqyu2-SdgYktAd29l5iScxcn6mkmvJL2N8Iqsub5Sdobp4/exec',
+    BASE_PRICE: 5500,
     ACTIVITY: '大尖山瀑布群溪降體驗',
     TITLE: '大尖山瀑布群溪降體驗',
     LINE_ID: '@254yakyj',
@@ -541,12 +549,12 @@
     SHOE: '溯溪鞋',
     LANG: 'zh',
     DURATION: '約 5–6 小時',
-    HERO_NOTE: '',
+    HERO_NOTE: '原價 NT$5,500／人・早鳥與多人同行自動優惠',
     MEET: { time: '08:00', place: '汐止 彌勒山天道清修院附近', note: '距離最近的公車站需步行約 20–25 分鐘，建議騎機車或開車前往。' }
   };
   if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
 </script>
-<script src="/tpfBooking.js?v=0319c"></script>
+<script src="/tpfBooking.js?v=0321"></script>
 <script src="/marquee.js" defer></script>
 <script>
   // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤

@@ -479,6 +479,7 @@
     var r = F.done;
     return '<div class="tpfDone"><div class="ic">✓</div><h3>已收到報名，名額保留中</h3>' +
       '<p class="tpfHint">報名編號 <b>' + esc(r.bookingId) + '</b>。這封「已收到報名」通知已寄到 ' + esc(F.email) + '（找不到請看垃圾郵件匣）。</p>' +
+      (r.minor ? '<p class="tpfHint" style="background:#fff4e5;padding:10px 12px;border-radius:8px;color:#7a4a00">' + '參加者中有未滿 15 歲的朋友，需要家長或監護人簽署同意書，我們會再與您聯繫。' + '</p>' : '') +
       '<table class="tpfLines"><tr><td>參加人數</td><td>' + r.count + ' 人</td></tr><tr><td>每人活動費</td><td>' + nt(r.perPerson) + '</td></tr>' +
       (r.shuttlePer ? '<tr><td>每人接駁費</td><td>' + nt(r.shuttlePer) + '</td></tr>' : '') + '<tr class="total"><td>應付總額</td><td>' + nt(r.total) + '</td></tr></table>' +
       '<div class="tpfPay">請於 <b class="dl">' + esc(r.deadline) + '</b> 前完成付款<br>' + payInstr(r) + '</div>' +

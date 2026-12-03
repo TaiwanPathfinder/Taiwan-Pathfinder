@@ -68,12 +68,13 @@
                 <div class="advenIntroTextButton">
                     <div class="buttonPrice">
                         <h3>Price</h3>
-                        <p>Coming soon</p>
+                        <p>NT$5,000</p>
                     </div>
                     <div class="buttonBook">
                     <a href="#booking-form">Book Now</a>
                     </div>
                 </div>
+                <p class="tpfHeroPriceNote" id="tpfHeroPriceNote">Regular NT$5,000 / person · Early-bird and group discounts applied automatically</p>
                 <a class="ldPrivateHeroLink" href="#private-group">Private groups available・Pick your own date&nbsp;→</a>
             </div>
             <div class="adventureHeadGallery">
@@ -252,15 +253,23 @@
                     </div>
                     <div class="ldMeetCard">
                         <h3>Option B — Round-Trip Transport by Car from Taipei</h3>
-                        <p>8:00 AM (Nov–May) ｜ 10:00 AM (Jun–Oct) at Nangang Station. Round-trip transport by car is available for an additional fee.</p>
+                        <p>8:00 AM (Nov–May) ｜ 10:00 AM (Jun–Oct) at Nangang Station. An extra NT$500 per person covers round-trip transport by car.</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2. What's Included -->
             <div class="tab-content">
-                <div class="ldSubHeading">Price</div>
-                <div class="ldNotesList"><p>2027 prices will be announced when booking opens.</p></div>
+                <div class="ldSubHeading">Price per person</div>
+                <table class="tpfPriceTable">
+                    <tr><td>Regular</td><td>NT$5,000</td></tr>
+                    <tr><td>Early bird (book 30+ days ahead)</td><td>NT$4,500</td></tr>
+                    <tr><td>Group of 2</td><td>NT$4,700</td></tr>
+                    <tr><td>Group of 3</td><td>NT$4,600</td></tr>
+                    <tr><td>Group of 4+</td><td>NT$4,400</td></tr>
+                    <tr><td>Transport (by car) from Taipei (Nangang Station)</td><td>+NT$500</td></tr>
+                    <tr class="tpfFloor"><td colspan="2">Early-bird and group discounts don't stack — you get whichever is lower. The transport fee is never discounted.</td></tr>
+                </table>
                 <div class="ldPriceExtra">
                     <p>Have a discount code? Enter it when you book and the price updates instantly.</p>
                     <p>Payment: bank transfer (Taiwan account) or PayPal.</p>
@@ -391,7 +400,7 @@
             <div class="bookingFormInner" id="booking-form">
                 <h2>Book Now</h2>
                 <div id="tpfBooking">
-                    <p class="tpfLead" id="tpfLead">Registration for these dates has not opened yet. Once it opens, you can book online right here.</p>
+                    <p class="tpfLead" id="tpfLead">Prices are calculated automatically based on when you book and group size. Your booking is confirmed once you've paid and received the "Booking Confirmed" email.</p>
                     <div class="tpfGrid" id="tpfGrid">
                         <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
                     </div>
@@ -578,9 +587,8 @@
 <script>
   /* 2027 報名系統（Apps Script）：報名彈窗設定 */
   window.TPF_BOOKING = {
-    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
-    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
-    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
+    ALL_NOT_YET: false, // 開放狀態以報名系統「場次」分頁為準（尚未開放的場次照樣顯示「報名尚未開始」）
+    API_URL: 'https://script.google.com/macros/s/AKfycbwv3u9-x0k-JAP6Vy9MP6uqyu2-SdgYktAd29l5iScxcn6mkmvJL2N8Iqsub5Sdobp4/exec',
     BASE_PRICE: 5000,
     ACTIVITY: 'Longdong Beginner Rock Climbing',
     LINE_ID: '@254yakyj',
@@ -588,11 +596,11 @@
     REFUND_ANCHOR: '#ldTabs',
     LANG: 'en',
     DURATION: 'About 5–6 hours',
-    HERO_NOTE: ''
+    HERO_NOTE: 'Regular NT$5,000 / person · Early-bird and group discounts applied automatically'
   };
   if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
 </script>
-<script src="/tpfBookingEN.js?v=0319c"></script>
+<script src="/tpfBookingEN.js?v=0321"></script>
 <script src="/marquee.js" defer></script>
 </body>
 </html>

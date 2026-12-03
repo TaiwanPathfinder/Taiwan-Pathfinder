@@ -69,7 +69,7 @@
                 <div class="advenIntroTextButton">
                     <div class="buttonPrice" id="heroPrice">
                         <h3>Price</h3>
-                        <p>Coming soon</p>
+                        <p>NT$2,000</p>
                     </div>
                     <div class="buttonBook">
                     <a href="#booking-form">Book Now</a>
@@ -261,15 +261,19 @@
                     </div>
                     <div class="ldMeetCard">
                         <h3>Option B — Pickup from Taipei</h3>
-                        <p>Meet at 8:00 AM at Nangang Station. An additional fee applies. Choose "Transport by car from Taipei" in step 1 when you book.</p>
+                        <p>Meet at 8:00 AM at Nangang Station. An additional NT$500 per person applies. Choose "Transport by car from Taipei" in step 1 when you book.</p>
                     </div>
                 </div>
             </div>
 
             <!-- 2. What's Included -->
             <div class="tab-content">
-                <div class="ldSubHeading">Price</div>
-                <div class="ldNotesList"><p>2027 prices will be announced when booking opens.</p></div>
+                <div class="ldSubHeading">Price per person</div>
+                <table class="tpfPriceTable">
+                    <tr><td>Regular</td><td>NT$2,000</td></tr>
+                    <tr><td>Transport (by car) from Taipei (Nangang Station)</td><td>+NT$500</td></tr>
+                    <tr class="tpfFloor"><td colspan="2">No early-bird or group discounts for this activity. The transport fee is never discounted.</td></tr>
+                </table>
                 <div class="ldPriceExtra">
                     <p>Have a discount code? Enter it when you book and the price updates instantly.</p>
                     <p>Payment: bank transfer (Taiwan account) or PayPal.</p>
@@ -379,7 +383,7 @@
             <div class="bookingFormInner" id="booking-form">
                 <h2>Book Now</h2>
                 <div id="tpfBooking">
-                    <p class="tpfLead" id="tpfLead">Registration for these dates has not opened yet. Once it opens, you can book online right here.</p>
+                    <p class="tpfLead" id="tpfLead">Prices are calculated automatically based on when you book and group size. Your booking is confirmed once you've paid and received the "Booking Confirmed" email.</p>
                     <div class="tpfGrid" id="tpfGrid">
                         <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
                     </div>
@@ -555,10 +559,9 @@
 <script>
   /* 2027 報名系統（Apps Script）：報名彈窗設定 */
   window.TPF_BOOKING = {
-    ALL_NOT_YET: true, // 先上線、還沒開放報名：所有場次顯示「報名尚未開始」。接正式後端後改成 false 或刪掉這行
-    HIDE_PRICE: true, // 先不公布價格：場次卡片、底部列、接駁加價都不顯示金額。公布價格時改成 false 或刪掉這行
-    API_URL: 'https://script.google.com/macros/s/AKfycbxURqAkPmxi2wyZwdcyBFtaanWOgAWCNgQUiNJYYOrXFkZi83wuCjg3YgYaWJyTE6cNuQ/exec',
-    BASE_PRICE: 3500,
+    ALL_NOT_YET: false, // 開放狀態以報名系統「場次」分頁為準（尚未開放的場次照樣顯示「報名尚未開始」）
+    API_URL: 'https://script.google.com/macros/s/AKfycbwv3u9-x0k-JAP6Vy9MP6uqyu2-SdgYktAd29l5iScxcn6mkmvJL2N8Iqsub5Sdobp4/exec',
+    BASE_PRICE: 2000,
     ACTIVITY: '傳攀工作坊',
     TITLE: 'Traditional Climbing Workshop',
     LINE_ID: '@254yakyj',
@@ -566,12 +569,12 @@
     REFUND_ANCHOR: '#ldTabs',
     LANG: 'en',
     DURATION: 'About 6 hours (09:00–16:00)',
-    HERO_NOTE: '',
+    HERO_NOTE: 'NT$2,000 / person',
     MEET: { time: '09:00', place: 'Hemei Elementary School or another designated Longdong parking lot', note: '' }
   };
   if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
 </script>
-<script src="/tpfBookingEN.js?v=0319c"></script>
+<script src="/tpfBookingEN.js?v=0321"></script>
 <script src="/marquee.js" defer></script>
 <script>
   // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤

@@ -479,6 +479,7 @@
     var r = F.done;
     return '<div class="tpfDone"><div class="ic">✓</div><h3>Booking received — your spots are held</h3>' +
       '<p class="tpfHint">Booking ID <b>' + esc(r.bookingId) + '</b>. A "booking received" email has been sent to ' + esc(F.email) + ' (check your spam folder if you can\'t find it).</p>' +
+      (r.minor ? '<p class="tpfHint" style="background:#fff4e5;padding:10px 12px;border-radius:8px;color:#7a4a00">' + 'Participants under 15 need a parent or guardian to sign the consent form. We will contact you about this.' + '</p>' : '') +
       '<table class="tpfLines"><tr><td>Participants</td><td>' + r.count + '</td></tr><tr><td>Activity fee per person</td><td>' + nt(r.perPerson) + '</td></tr>' +
       (r.shuttlePer ? '<tr><td>Transport (by car) per person</td><td>' + nt(r.shuttlePer) + '</td></tr>' : '') + '<tr class="total"><td>Total due</td><td>' + nt(r.total) + '</td></tr></table>' +
       '<div class="tpfPay">Please pay by <b class="dl">' + esc(r.deadline) + '</b><br>' + payInstr(r) + '</div>' +
