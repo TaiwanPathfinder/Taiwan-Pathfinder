@@ -226,6 +226,7 @@
       if (r && r.ok && r.status === 'paid') F.done = { alreadyPaid: true, message: r.message };
       else if (r && r.ok && r.status === 'cancelled') F.done = { cancelled: true, message: r.message };
       else if (r && r.ok && r.status === 'not_found') F.done = { notFound: true, message: r.message };
+      else if (r && r.ok && r.status === 'reported') F.done = { reported: true, report: r.report }; // v0.3.23：已回報、等待對帳
       render();
     }
     if (pre) { apply(pre); show(); return; }
@@ -235,10 +236,23 @@
       clearTimeout(t); if (F.mode === 'pay' && F.bookingId === id && F.checking) apply(r);
     }).catch(function () { clearTimeout(t); if (F.mode === 'pay' && F.bookingId === id && F.checking) apply(null); });
   }
-  function show() { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  function show() { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; payPill(''); }
   function hide() {
     modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
     if (F.mode === 'book' && F.done) loadSessions();
+    if (F.mode === 'pay' && (!F.done || F.done.reported)) payPill(F.bookingId); // v0.3.23：關掉回報視窗後可以再打開
+  }
+  function payPill(id) {
+    var el = $('#tpfPayPill');
+    if (!id) { if (el) el.style.display = 'none'; return; }
+    if (!el) {
+      el = document.createElement('button'); el.id = 'tpfPayPill'; el.type = 'button';
+      el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:9998;background:#b3390c;color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:bold;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap';
+      document.body.appendChild(el);
+    }
+    el.setAttribute('data-tpf-paynow', id);
+    el.textContent = 'Report payment' + ' (' + id + ') ';
+    el.style.display = '';
   }
 
   var qTimer;
@@ -506,6 +520,9 @@
   function payDoneView() {
     if (F.done.alreadyPaid) return '<div class="tpfDone"><div class="ic">✓</div><h3>Payment confirmed</h3><p class="tpfHint">' + esc(F.done.message) + '</p>' +
       '<button class="tpfBtn main" style="margin-top:14px" type="button" data-tpf-close>Done</button></div>';
+    if (F.done.reported) return '<div class="tpfDone"><div class="ic">✓</div><h3>' + 'Payment report received' + '</h3><p class="tpfHint">' + 'Your report: ' + esc(F.done.report) + '</p>' +
+      '<p class="tpfHint">' + 'We will send your booking confirmation email once we have checked the payment, usually within 1–2 working days.' + '</p>' +
+      '<div class="tpfRow" style="margin-top:14px"><button class="tpfBtn ghost" type="button" data-tpf-payedit>' + 'Correct my report' + '</button><button class="tpfBtn main" type="button" data-tpf-close>' + 'Close' + '</button></div></div>';
     if (F.done.notFound) return '<div class="tpfDone"><h3>Booking not found</h3><p class="tpfHint">' + esc(F.done.message || 'Please check the booking number, or message us on LINE ' + CFG.LINE_ID + '.') + '</p>' +
       '<button class="tpfBtn main" style="margin-top:14px" type="button" data-tpf-close>Close</button></div>';
     if (F.done.cancelled) return '<div class="tpfDone"><h3>This booking has been cancelled</h3><p class="tpfHint">' + esc(F.done.message) + '</p>' +
@@ -675,7 +692,7 @@
 
   /* ---------------- 事件 ---------------- */
   function onClick(e) {
-    var t = e.target.closest('[data-tpf-notyet],[data-tpf-book],[data-tpf-close],[data-tpf-cnt],[data-tpf-paynow],[data-tpf-refund],#tpfNext,#tpfBack,#tpfOtpSend,#tpfOtpVerify,#tpfCodeApply');
+    var t = e.target.closest('[data-tpf-notyet],[data-tpf-book],[data-tpf-close],[data-tpf-cnt],[data-tpf-paynow],[data-tpf-payedit],[data-tpf-refund],#tpfNext,#tpfBack,#tpfOtpSend,#tpfOtpVerify,#tpfCodeApply');
     if (!t) return;
     if (t.hasAttribute('data-tpf-notyet')) { // v0.3.19：尚未開放的場次
       t.textContent = 'Registration not open yet'; t.disabled = true;
@@ -690,6 +707,7 @@
       if (rb) { rb.hidden = !rb.hidden; if (!rb.hidden) rb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; } // 彈窗內展開，不清除已填資料
       hide(); if (window.openRefundTab) window.openRefundTab(e); return;
     }
+    if (t.hasAttribute('data-tpf-payedit')) { F.done = null; render(); return; } // v0.3.23：更正回報內容
     if (t.hasAttribute('data-tpf-paynow')) {
       var em = F.email, pm = (F.done && F.done.payMethod === 'PayPal') ? 'PayPal' : 'Bank transfer';
       openPayReport(t.getAttribute('data-tpf-paynow')); F.email = em; F.method = pm; render(); return;
