@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/headandfoot.css?v=2">
     <link rel="stylesheet" href="/longdongTest.css?v=2">
     <link rel="stylesheet" href="/longdongPrivateGroup.css?v=2">
+    <link rel="stylesheet" href="/tpfBooking.css?v=0319c">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
@@ -76,6 +77,7 @@
                     <a href="#booking-form">立即報名</a>
                     </div>
                 </div>
+                <p class="tpfHeroPriceNote" id="tpfHeroPriceNote">原價 NT$5,000／人・早鳥與多人同行自動優惠</p>
                 <a class="ldPrivateHeroLink" href="#private-group">可包團・日期自選&nbsp;→</a>
             </div>
             <div class="adventureHeadGallery">
@@ -207,7 +209,7 @@
         </div>
 
         <!-- 分頁籤 -->
-        <div class="adventureDetail">
+        <div class="adventureDetail" id="ldTabs">
             <div class="tab-buttons">
                 <button class="active" onclick="showTab(0)">集合地點</button>
                 <button onclick="showTab(1)">費用包含</button>
@@ -222,7 +224,7 @@
                 <div class="ldMeetGrid">
                     <div class="ldMeetCard">
                         <h3>方案 A — 龍洞現場集合</h3>
-                        <p>和美國小，或其他龍洞停車場。實際位置及集合時間依潮汐狀況，將於活動前三天的確認信中提供。</p>
+                        <p>和美國小，或其他龍洞停車場。集合時間為龍洞 11:00（加購接駁為南港車站 10:00），必要時依天候與浪況調整；確切位置與時間將於活動前三天的確認信中提供。</p>
                     </div>
                     <div class="ldMeetCard">
                         <h3>方案 B — 台北南港來回接駁</h3>
@@ -278,14 +280,14 @@
             <div class="tab-content">
                 <div class="ldSubHeading">時程安排</div>
                 <div class="ldTimeline">
-                    <div class="ldTimelineRow"><div class="ldTimelineTime">集合時間</div><div class="ldTimelineDesc">和美國小 / 龍洞停車場集合，實際時間依潮汐狀況，於出發前三天的確認信中提供</div></div>
+                    <div class="ldTimelineRow"><div class="ldTimelineTime">集合時間</div><div class="ldTimelineDesc">和美國小 / 龍洞停車場 11:00 集合（加購接駁為南港車站 10:00），必要時依天候與浪況調整，於出發前三天的確認信中確認</div></div>
                     <div class="ldTimelineRow"><div class="ldTimelineTime">約30分鐘</div><div class="ldTimelineDesc">步行前往深水抱石活動場地</div></div>
                     <div class="ldTimelineRow"><div class="ldTimelineTime">約30分鐘</div><div class="ldTimelineDesc">岸邊安全講解與熱身</div></div>
                     <div class="ldTimelineRow"><div class="ldTimelineTime">約4-5小時</div><div class="ldTimelineDesc">深水抱石活動，視能力可挑戰「蔚藍的誘惑」</div></div>
                     <div class="ldTimelineRow"><div class="ldTimelineTime">約30分鐘</div><div class="ldTimelineDesc">步行返回停車場</div></div>
                     <div class="ldTimelineRow"><div class="ldTimelineTime">活動結束</div><div class="ldTimelineDesc">於集合地點解散（若加購南港接駁，車程約再1小時）</div></div>
                 </div>
-                <p class="ldPriceNote">※ 實際時間依天候與潮汐狀況調整，正確集合與解散時間將於行前通知中提供。</p>
+                <p class="ldPriceNote">※ 實際時間依天候與浪況調整，正確集合與解散時間將於行前通知中提供。</p>
             </div>
 
             <!-- 5. 行前須知 -->
@@ -328,7 +330,13 @@
         <div class="adventureDetail">
             <div class="bookingFormInner" id="booking-form">
                 <h2>立即報名</h2>
-                <div class="sessionPickFallback"><p>2027 年場次即將公布（集合時間依潮汐安排）。</p><p>每人價格：原價 NT$5,000；早鳥（活動前 30 天以上報名）NT$4,500；2 人／3 人／4 人以上同行 NT$4,700／NT$4,600／NT$4,400。南港車站往返接駁 +NT$500。優惠擇優計算、不重複疊加；接駁費不參與折扣。</p><p>有任何問題，歡迎透過 <a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">LINE</a> 或 <a href="mailto:pathfinderintaiwan@gmail.com">Email</a> 聯繫我們。</p><p>想自己選日期？可以<a href="#private-group">包團</a>。</p></div>
+                <div id="tpfBooking">
+                    <p class="tpfLead" id="tpfLead">價格依報名時間與人數自動計算。完成付款並收到「報名確認 Email」才算正式完成報名。</p>
+                    <div class="tpfGrid" id="tpfGrid">
+                        <div class="tpfSkel"></div><div class="tpfSkel"></div><div class="tpfSkel"></div>
+                    </div>
+                    <p class="tpfHelp">找不到合適的日期？可以<a href="#private-group">包團、日期自選</a>，或 LINE <a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a> 詢問。</p>
+                </div>
             </div>
         </div>
 
@@ -629,6 +637,33 @@
         });
 })();
 </script>
+<script>
+  // 包團卡「詳見退費政策分頁」：切到退費政策分頁（第 6 個）並捲到分頁籤區塊
+  function openRefundTab(e) {
+    e.preventDefault();
+    showTab(5);
+    document.getElementById("ldTabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+</script>
+<script>
+  /* 2027 報名系統（Apps Script）：報名彈窗設定 */
+  window.TPF_BOOKING = {
+    ALL_NOT_YET: false, // 開放狀態以報名系統「場次」分頁為準
+    API_URL: 'https://script.google.com/macros/s/AKfycbwv3u9-x0k-JAP6Vy9MP6uqyu2-SdgYktAd29l5iScxcn6mkmvJL2N8Iqsub5Sdobp4/exec',
+    BASE_PRICE: 5000,
+    ACTIVITY: '龍洞深水抱石專場 DWS',
+    TITLE: '龍洞深水抱石專場 DWS',
+    LINE_ID: '@254yakyj',
+    LINE_URL: 'https://lin.ee/D1jlWHsF',
+    REFUND_ANCHOR: '#ldTabs',
+    LANG: 'zh',
+    DURATION: '4–5 小時（不含交通）',
+    HERO_NOTE: '原價 NT$5,000／人・早鳥與多人同行自動優惠',
+    MEET: { time: '11:00', place: '和美國小或其他龍洞停車場', note: '' }
+  };
+  if (typeof openRefundTab === 'function') window.openRefundTab = openRefundTab;
+</script>
+<script src="/tpfBooking.js?v=0324"></script>
 <script src="/marquee.js" defer></script>
 <script>
   // 包團卡「詳見退費政策」：切到退費政策分頁（第 6 個）並捲到分頁籤
