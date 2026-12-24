@@ -168,10 +168,19 @@
         return url + sep + 'session_date_param=' + toMMDDYYYY(dstr);
     }
 
-    function priceRowHtml(orig){
-        var o = (orig || '').trim();
+    function priceNum(t){ var m = String(t || '').replace(/,/g, '').match(/\d+/); return m ? Number(m[0]) : NaN; }
+
+    // 早鳥：「目前顯示價格（自動）」比原價低時，原價劃線＋早鳥價（價格由報名系統自動算）
+    function priceRowHtml(orig, now, ebText){
+        var o = (orig || '').trim(), n = (now || '').trim();
         if (o === '免費'){
             return '<span class="eventPriceNew">免費參加</span>';
+        }
+        if (n && priceNum(n) < priceNum(o)){
+            var label = /NT\$/.test(ebText || '') ? '早鳥' : '優惠價';
+            return '<span class="eventPriceOld">' + esc(o) + '</span> ' +
+                '<span class="eventPriceNew">' + esc(n) + '</span> ' +
+                '<span style="display:inline-block;font-size:12px;font-weight:700;color:#b3390c;background:#fdeee6;border-radius:999px;padding:1px 8px;vertical-align:middle">' + label + '</span>';
         }
         return '<span class="eventPriceNew">' + esc(o) + '</span>';
     }
@@ -182,7 +191,7 @@
             '<h3>' + esc(r.type) + '</h3>' +
             '<p class="eventDate">' + esc(fmtDateWeekday(r.date)) + '</p>' +
             statusTagHtml(r.statusTag) +
-            '<p class="eventPriceRow">' + priceRowHtml(r.originalPrice) + '</p>' +
+            '<p class="eventPriceRow">' + priceRowHtml(r.originalPrice, r.nowPrice, r.ebText) + '</p>' +
             '<a class="eventCta" href="' + href + '" target="_blank" rel="noopener">立即報名 ↗</a>' +
             '</div>';
     }
@@ -207,6 +216,8 @@
             var iType = header.indexOf('活動類型');
             var iDate = header.indexOf('場次日期');
             var iOrig = header.indexOf('原價');
+            var iNow = header.indexOf('目前顯示價格（自動）');
+            var iEb = header.indexOf('早鳥價（自動）');
             var iStatus = header.indexOf('最終狀態（自動）');
             var iForm = header.indexOf('報名表單連結');
             var iStatusTag = header.indexOf('報名狀態標籤');
@@ -226,6 +237,8 @@
                         date: r[iDate],
                         dateObj: d,
                         originalPrice: r[iOrig],
+                        nowPrice: iNow >= 0 ? r[iNow] : '',
+                        ebText: iEb >= 0 ? r[iEb] : '',
                         formLink: iForm >= 0 ? r[iForm] : '',
                         statusTag: iStatusTag >= 0 ? r[iStatusTag] : ''
                     };

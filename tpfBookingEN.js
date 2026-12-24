@@ -178,7 +178,7 @@
         (SESSIONS.length > FIRST ? '<div class="tpfMoreWrap"><button type="button" class="tpfBtn ghost" id="tpfShowAll">Show all ' + SESSIONS.length + ' dates ▾</button></div>' : '');
       var more = $('#tpfShowAll');
       if (more) more.addEventListener('click', function () { grid.querySelectorAll('.tpfCard[hidden]').forEach(function (c) { c.hidden = false; }); more.parentNode.remove(); });
-      var prices = SESSIONS.filter(function (s) { return s.method === 'native' && !s.notYet && !s.closed && s.left > 0; }).map(function (s) { return Math.min(s.nowPrice, s.groupPrice); });
+      var prices = SESSIONS.filter(function (s) { return s.method === 'native' && !s.notYet && !s.closed && s.left > 0; }).map(function (s) { return s.nowPrice; }); // 頁首價格＝可報名場次中最低的「1 人現價」（含早鳥），多人優惠另見說明
       if (prices.length && !CFG.HIDE_PRICE) {
         var min = Math.min.apply(null, prices);
         var hp = $('#tpfHeroPrice'); if (hp) hp.textContent = FROM_PRE + nt(min) + FROM_POST;
