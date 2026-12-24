@@ -40,7 +40,7 @@ window.ADVENTURE_CATALOG = [
     /* ---------- 健行 ---------- */
     { cat: 'hiking', sub: 'beginner', level: 'beginner', price: 'NT$880', img: 'cards/0-580.jpg',
       zh: { name: '金瓜石漫步0-580', url: '/adven-0-580-ZN/', dur: '1 天', line: '走訪金瓜石礦業遺跡，一路欣賞山海景色。' },
-      en: { name: 'Jinguashi 0–580 Hike', url: '/adven-0-580/', dur: '1 day', line: 'Explore Jinguashi’s mining heritage with mountain and sea views along the way.' } },
+      en: { name: 'Jinguashi 0-580 Hike', url: '/adven-0-580/', dur: '1 day', line: 'Explore Jinguashi’s mining heritage with mountain and sea views along the way.' } },
     { cat: 'hiking', sub: 'beginner', level: 'intermediate', img: 'cards/wuyancape.jpg', csvZh: '烏岩角健行', csvEn: 'Wuyan Cape Hiking',
       zh: { name: '烏岩角健行體驗', url: '/adven-WuYanCape-ZN/', dur: '1 天', line: '攀爬、健行加玩水，從中央山脈的起點出發。' },
       en: { name: 'Wu Yan Cape Hiking Experience', url: '/adven-WuYanCape/', dur: '1 day', line: 'Scrambling, hiking and water play where the Central Mountain Range begins.' } },
