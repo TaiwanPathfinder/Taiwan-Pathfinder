@@ -80,8 +80,9 @@
     }
 
     function marqueePriceHtml(r){
-        var cur = (r.currentPrice || '').trim();
+        var cur = (r.currentPrice || '').trim(), now = (r.nowPrice || '').trim();
         if (cur === '免費') return isZH ? '免費參加' : 'Free';
+        if (now && Number(now.replace(/\D/g, '')) < Number(cur.replace(/\D/g, ''))) return esc(now) + (isZH ? '（早鳥）' : ' (early bird)'); // 早鳥期間顯示系統現價
         return esc(cur);
     }
 
@@ -105,12 +106,21 @@
         marqueeTrack.innerHTML = html;
     }
 
+    // 2027 早鳥優惠碼 EARLY1231：跑馬燈第一則，2026/12/31 23:59（台北）後自動不顯示
+    var PROMO_END = Date.parse('2026-12-31T23:59:59+08:00');
+    function promoItemHtml(zh, sep){
+        if (Date.now() > PROMO_END) return '';
+        return '<a class="marqueeItem" href="' + (zh ? '/openForBookingZN/' : '/openForBooking/') + '" style="font-weight:700;color:#fff;background:#b3390c;border-radius:999px;padding:2px 12px;text-decoration:none">' +
+            (zh ? '🎉 12/31 前報名 2027 全年活動，輸入優惠碼 EARLY1231 享最低價' : '🎉 Book any 2027 date by Dec 31 with code EARLY1231 for our lowest price') + '</a>' + sep;
+    }
+
     function renderMarquee(list){
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var sep = '<span class="marqueeSep" aria-hidden="true">◆</span>';
         var htmlOnce = list.slice(0, 5).map(function(r){
             return marqueeItemHtml(r) + sep;
         }).join('');
+        htmlOnce = promoItemHtml(isZH, sep) + htmlOnce;
         if (reduceMotion){
             renderMarqueeStatic(htmlOnce);
         } else {
@@ -148,6 +158,7 @@
             var iStatus = header.indexOf('最終狀態（自動）');
             var iForm = header.indexOf('報名表單連結');
             var iPrice = header.indexOf('原價');
+            var iNow = header.indexOf('目前顯示價格（自動）');
             var iStatusTag = header.indexOf('報名狀態標籤');
             if (iType < 0 || iDate < 0 || iStatus < 0 || iPrice < 0){
                 throw new Error('CSV missing expected columns');
@@ -165,6 +176,7 @@
                         date: r[iDate],
                         dateObj: d,
                         currentPrice: r[iPrice],
+                        nowPrice: iNow >= 0 ? r[iNow] : '',
                         formLink: iForm >= 0 ? r[iForm] : '',
                         statusTag: iStatusTag >= 0 ? r[iStatusTag] : ''
                     };

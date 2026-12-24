@@ -133,6 +133,33 @@
             </div>
         </div>
 
+        <!-- 1a. 2027 早鳥優惠碼 EARLY1231（2026/12/31 23:59 台北時間後自動隱藏） -->
+        <div id="earlyPromo" style="max-width:1100px;margin:22px auto 6px;padding:0 16px">
+            <div style="background:linear-gradient(135deg,#b3390c,#e0761f);color:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 6px 18px rgba(179,57,12,.25)">
+                <div style="display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;letter-spacing:.5px">Until Dec 31 only</div>
+                <h2 style="margin:10px 0 6px;font-size:clamp(20px,3.2vw,28px);line-height:1.3;color:#fff">2027 Early-Bird Offer — all 2027 activities at our lowest price</h2>
+                <p style="margin:0 0 14px;font-size:15.5px;line-height:1.7;color:#fff">Book any 2027 date by <b>Dec 31, 2026</b> and enter the code below at checkout: Longdong Beginner Rock Climbing, Cliff to Reef and DWS <b>NT$4,300</b>/person; Dajianshan Canyoning <b>NT$4,800</b>/person. Cannot be combined with other discounts.</p>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+                    <span style="font-size:14px;opacity:.9">Code</span>
+                    <span style="background:#fff;color:#b3390c;font-weight:800;font-size:22px;letter-spacing:2px;border-radius:10px;padding:4px 14px;font-family:ui-monospace,Menlo,Consolas,monospace">EARLY1231</span>
+                    <button type="button" id="earlyPromoCopy" style="border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer">Copy</button>
+                    <a href="#sessions" style="margin-left:auto;background:#fff;color:#b3390c;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 18px">See 2027 dates →</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        (function(){
+            var box = document.getElementById('earlyPromo');
+            if (!box) return;
+            if (Date.now() > Date.parse('2026-12-31T23:59:59+08:00')) { box.remove(); return; } // 優惠到 12/31 為止
+            var b = document.getElementById('earlyPromoCopy');
+            b.addEventListener('click', function(){
+                var done = function(){ b.textContent = 'Copied!'; setTimeout(function(){ b.textContent = 'Copy'; }, 1800); };
+                if (navigator.clipboard) navigator.clipboard.writeText('EARLY1231').then(done, done); else done();
+            });
+        })();
+        </script>
+
         <!-- 1b. 三步驟流程（卡片） -->
         <div class="hmSection hmStepsSection">
             <h2>Three Steps to Your Adventure</h2>

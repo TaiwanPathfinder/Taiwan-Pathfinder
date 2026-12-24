@@ -135,6 +135,33 @@
             </div>
         </div>
 
+        <!-- 1a. 2027 早鳥優惠碼 EARLY1231（2026/12/31 23:59 台北時間後自動隱藏） -->
+        <div id="earlyPromo" style="max-width:1100px;margin:22px auto 6px;padding:0 16px">
+            <div style="background:linear-gradient(135deg,#b3390c,#e0761f);color:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 6px 18px rgba(179,57,12,.25)">
+                <div style="display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;letter-spacing:.5px">12/31 前限定</div>
+                <h2 style="margin:10px 0 6px;font-size:clamp(20px,3.2vw,28px);line-height:1.3;color:#fff">2027 全年早鳥優惠｜全部活動享最低價</h2>
+                <p style="margin:0 0 14px;font-size:15.5px;line-height:1.7;color:#fff"><b>2026/12/31 前</b>報名 2027 任一場次，結帳時輸入下方優惠碼：龍洞新手攀岩、Cliff to Reef、DWS 每人 <b>NT$4,300</b>；大尖山溪降每人 <b>NT$4,800</b>。不與其他優惠併用。</p>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+                    <span style="font-size:14px;opacity:.9">優惠碼</span>
+                    <span style="background:#fff;color:#b3390c;font-weight:800;font-size:22px;letter-spacing:2px;border-radius:10px;padding:4px 14px;font-family:ui-monospace,Menlo,Consolas,monospace">EARLY1231</span>
+                    <button type="button" id="earlyPromoCopy" style="border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer">複製</button>
+                    <a href="#sessions" style="margin-left:auto;background:#fff;color:#b3390c;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 18px">查看 2027 場次 →</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        (function(){
+            var box = document.getElementById('earlyPromo');
+            if (!box) return;
+            if (Date.now() > Date.parse('2026-12-31T23:59:59+08:00')) { box.remove(); return; } // 優惠到 12/31 為止
+            var b = document.getElementById('earlyPromoCopy');
+            b.addEventListener('click', function(){
+                var done = function(){ b.textContent = '已複製！'; setTimeout(function(){ b.textContent = '複製'; }, 1800); };
+                if (navigator.clipboard) navigator.clipboard.writeText('EARLY1231').then(done, done); else done();
+            });
+        })();
+        </script>
+
         <!-- 1b. 三步驟流程（卡片） -->
         <div class="hmSection hmStepsSection">
             <h2>三步驟，輕鬆出發</h2>

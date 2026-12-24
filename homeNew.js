@@ -234,11 +234,15 @@ var REVIEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1m-8S4W0F_9EkeXzYC
     var marqueeBar = document.getElementById('marqueeBar');
     var marqueeTrack = document.getElementById('marqueeTrack');
 
+    // 早鳥：總表「目前顯示價格（自動）」比原價低
+    function priceNum(t){ return Number(String(t || '').replace(/\D/g, '')); }
+    function isEarly(r){ return !!r.now && priceNum(r.now) > 0 && priceNum(r.now) < priceNum(r.price); }
+
     function marqueeItemHtml(r){
         var label = esc(fmtDateShort(r.date)) + ' ' + esc(r.type) + '・';
         var href = r.formLink ? esc(withSessionDateParam(r.formLink, r.date)) : '#';
         return '<a class="marqueeItem" href="' + href + '" target="_blank" rel="noopener">' +
-            label + esc(r.price) + statusTagHtml(r.statusTag) + '</a>';
+            label + esc(isEarly(r) ? r.now : r.price) + (isEarly(r) ? (isZh ? '（早鳥）' : ' (early bird)') : '') + statusTagHtml(r.statusTag) + '</a>';
     }
 
     function renderMarqueeStatic(html){
@@ -246,9 +250,18 @@ var REVIEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1m-8S4W0F_9EkeXzYC
         marqueeTrack.innerHTML = html;
     }
 
+    // 2027 早鳥優惠碼 EARLY1231：跑馬燈第一則，2026/12/31 23:59（台北）後自動不顯示
+    var PROMO_END = Date.parse('2026-12-31T23:59:59+08:00');
+    function promoItemHtml(zh, sep){
+        if (Date.now() > PROMO_END) return '';
+        return '<a class="marqueeItem" href="' + (zh ? '/openForBookingZN/' : '/openForBooking/') + '" style="font-weight:700;color:#fff;background:#b3390c;border-radius:999px;padding:2px 12px;text-decoration:none">' +
+            (zh ? '🎉 12/31 前報名 2027 全年活動，輸入優惠碼 EARLY1231 享最低價' : '🎉 Book any 2027 date by Dec 31 with code EARLY1231 for our lowest price') + '</a>' + sep;
+    }
+
     function renderMarquee(list){
         var sep = '<span class="marqueeSep" aria-hidden="true">◆</span>';
         var htmlOnce = list.slice(0, 5).map(function(r){ return marqueeItemHtml(r) + sep; }).join('');
+        htmlOnce = promoItemHtml(isZh, sep) + htmlOnce;
         if (reduceMotion) renderMarqueeStatic(htmlOnce);
         else marqueeTrack.innerHTML = htmlOnce + htmlOnce;
     }
@@ -264,7 +277,7 @@ var REVIEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1m-8S4W0F_9EkeXzYC
             '<span class="sessionIcon">' + sessionIconSvg + '</span>' +
             '<h3>' + esc(r.type) + '</h3>' +
             '<p class="sessionDate">' + esc(fmtDateWeekday(r.date)) + ' ' + statusTagHtml(r.statusTag) + '</p>' +
-            '<p class="sessionPrice">' + esc(r.price) + '</p>' +
+            '<p class="sessionPrice">' + (isEarly(r) ? '<span style="text-decoration:line-through;opacity:.6;font-weight:400;margin-right:6px">' + esc(r.price) + '</span>' + esc(r.now) + ' <small style="color:#b3390c;font-weight:700">' + (isZh ? '早鳥' : 'Early bird') + '</small>' : esc(r.price)) + '</p>' +
             '<a class="sessionCta" href="' + href + '" target="_blank" rel="noopener">' + esc(T.bookNow) + '</a>' +
             '</div>';
     }
@@ -327,6 +340,7 @@ var REVIEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1m-8S4W0F_9EkeXzYC
                 status: header.indexOf('最終狀態（自動）'),
                 form: header.indexOf('報名表單連結'),
                 price: header.indexOf('原價'),
+                now: header.indexOf('目前顯示價格（自動）'),
                 tag: header.indexOf('報名狀態標籤')
             };
             if (idx.type < 0 || idx.date < 0 || idx.status < 0 || idx.price < 0){
@@ -344,6 +358,7 @@ var REVIEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1m-8S4W0F_9EkeXzYC
                         date: r[idx.date],
                         dateObj: toDate(r[idx.date]),
                         price: r[idx.price],
+                        now: idx.now >= 0 ? r[idx.now] : '',
                         formLink: idx.form >= 0 ? r[idx.form] : '',
                         statusTag: idx.tag >= 0 ? r[idx.tag] : ''
                     };
