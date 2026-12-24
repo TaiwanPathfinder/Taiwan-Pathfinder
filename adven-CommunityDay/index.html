@@ -436,7 +436,7 @@
   window.TPF_CD = {
     API_URL: "https://script.google.com/macros/s/AKfycbwv3u9-x0k-JAP6Vy9MP6uqyu2-SdgYktAd29l5iScxcn6mkmvJL2N8Iqsub5Sdobp4/exec",
     LANG: "en",
-    ALL_NOT_YET: true // true＝站內場次一律顯示「報名尚未開始」（還沒接正式後端時用）；接正式後端後改成 false
+    ALL_NOT_YET: false // 開放狀態以報名系統「場次」分頁為準（尚未開放的場次照樣顯示「報名尚未開始」）
   };
 </script>
 
@@ -448,7 +448,7 @@
   var T = {
     zh: { wd: ['日','一','二','三','四','五','六'], open: '報名中', notYet: '報名尚未開始', closed: '報名已截止', full: '已額滿', unlimited: '不限名额', left: function(n){ return '剩 ' + n + ' 位'; },
       book: '報名這場', form: '前往報名表單 ↗', time: function(t){ return t ? t + ' 開始・晚到也沒關係' : ''; }, map: '地圖', none: '目前沒有開放報名的社群日。下一場確定後會公布在這裡和 Instagram，歡迎追蹤 <a href="https://www.instagram.com/pathfinderintaiwan/" target="_blank" rel="noopener">@pathfinderintaiwan</a>。',
-      notYetMsg: '報名尚未開始，敬請期待！', leadMix: '標示「報名中」的場次請點「前往報名表單」報名；其他場次報名尚未開始，開放後即可在這裡線上報名。', hForm: '報名資料', sel: function(s){ return '報名場次：' + s; }, qName: '姓名', qEmail: '電子信箱', qPhone: '手機號碼', qGender: '性別', male: '男', female: '女', qAge: '年齡',
+      notYetMsg: '報名尚未開始，敬請期待！', leadOpen: '選好想參加的場次，點「報名這場」或「前往報名表單」即可報名。免費參加，岩館入場費自付。', leadMixOpen: '標示「報名中」的場次現在就能報名；其他場次報名尚未開始，開放後即可在這裡線上報名。', leadNone: '目前的場次都已截止或額滿，下一場確定後會公布在這裡和 Instagram。', hForm: '報名資料', sel: function(s){ return '報名場次：' + s; }, qName: '姓名', qEmail: '電子信箱', qPhone: '手機號碼', qGender: '性別', male: '男', female: '女', qAge: '年齡',
       qBelay: '是否會 Top rope 確保？', yes: '會', no: '不會', qPhoto: '您是否同意我們將活動中拍攝的照片與影片用於未來宣傳用途？', photoYes: '同意', photoNo: '不同意（請於下方說明）',
       photoNotice: '因為活動多為動態過程，完全避開特定參與者可能有難度。若能了解您的可接受範圍，我們會請教練與帶隊者盡可能留意與協助。', qReason: '不同意的原因與可接受的範圍', reasonHint: '我們會請教練多加留意。', qNotes: '其他備註（選填）',
       submit: '送出報名', sending: '送出中…', after: '送出後會寄一份報名資料副本到你的信箱，活動前一天也會再寄 Email 提醒。',
@@ -457,7 +457,7 @@
       tooLong: function(lab, max, n){ return lab + '太長了：最多 ' + max + ' 個字元（目前 ' + n + ' 個），請縮短一些'; } },
     en: { wd: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], open: 'Open', notYet: 'Registration not open yet', closed: 'Registration closed', full: 'Full', unlimited: 'No limit', left: function(n){ return n + ' spots left'; },
       book: 'Register for this date', form: 'Open the sign-up form ↗', time: function(t){ return t ? 'Starts ' + t + ' · arrive any time' : ''; }, map: 'Map', none: 'No Community Climb Day is open for registration right now. Once the next date is set we’ll post it here and on Instagram — follow <a href="https://www.instagram.com/pathfinderintaiwan/" target="_blank" rel="noopener">@pathfinderintaiwan</a>.',
-      notYetMsg: 'Registration has not opened yet — stay tuned!', leadMix: 'For dates marked “Open”, tap “Open the sign-up form”. Registration for the other dates has not opened yet — once it opens, you can register right here.', hForm: 'Your details', sel: function(s){ return 'Date: ' + s; }, qName: 'Full name', qEmail: 'Email', qPhone: 'Phone number', qGender: 'Gender', male: 'Male', female: 'Female', qAge: 'Age',
+      notYetMsg: 'Registration has not opened yet — stay tuned!', leadOpen: 'Pick a date and tap “Register for this date” or “Open the sign-up form” to sign up. Joining is free — you just pay the gym’s entry fee.', leadMixOpen: 'Dates marked “Open” are taking sign-ups now. The other dates haven’t opened yet — once they do, you can register right here.', leadNone: 'All current dates are closed or full. The next one will be announced here and on Instagram.', hForm: 'Your details', sel: function(s){ return 'Date: ' + s; }, qName: 'Full name', qEmail: 'Email', qPhone: 'Phone number', qGender: 'Gender', male: 'Male', female: 'Female', qAge: 'Age',
       qBelay: 'Have you ever learned top-rope belaying?', yes: 'Yes', no: 'No', qPhoto: 'Do you agree to allow photos and videos taken during the event to be used for promotional purposes?', photoYes: 'Yes, I agree', photoNo: 'No, I do not agree (please explain below)',
       photoNotice: 'Completely avoiding capturing one participant may be challenging during group movement. Understanding your preference helps us remind instructors and plan angles to respect your choice as much as possible.', qReason: 'Reason & acceptable conditions', reasonHint: 'We will remind instructors to keep this in mind.', qNotes: 'Notes (optional)',
       submit: 'Register', sending: 'Sending…', after: 'You’ll receive a copy of your information by email, and a reminder one day before the event.',
@@ -502,7 +502,15 @@
   function draw(){
     grid.innerHTML = SESS.length ? SESS.map(card).join('') : '<div class="tpfFallback">' + T.none + '</div>';
     var l = $('cdLead');
-    if (l && CFG.ALL_NOT_YET) l.textContent = SESS.some(function(s){ return state(s) === 'form'; }) ? T.leadMix : l.getAttribute('data-notyet');
+    if (l) { // 說明文字依場次狀態決定
+      var sts = SESS.map(state);
+      var anyOpen = sts.some(function(x){ return x === 'open'; });
+      var anyForm = sts.some(function(x){ return x === 'form'; });
+      var anyNotYet = sts.some(function(x){ return x === 'notyet'; });
+      l.textContent = (anyOpen || anyForm) ? (anyNotYet ? T.leadMixOpen : T.leadOpen)
+                    : anyNotYet ? l.getAttribute('data-notyet')
+                    : T.leadNone;
+    }
   }
   function load(){
     return fetch(CFG.API_URL + '?action=sessions&code=CD&lang=' + lang, { credentials: 'omit' }).then(function(r){ return r.json(); }).then(function(r){
