@@ -32,6 +32,22 @@
   var WD = ['日', '一', '二', '三', '四', '五', '六'];
   var params = new URLSearchParams(window.TPF_PARAMS || location.search);
   var LATE = params.get('late') || '';
+
+  /* 2027 早鳥優惠碼：頁面有設 EARLY_PROMO_PRICE、且在 2026/12/31 23:59（台北）前才顯示。2027 年 1 月可整段移除 */
+  var EARLY_CODE = 'EARLY1231';
+  function earlyPromoOn() {
+    return !!CFG.EARLY_PROMO_PRICE && Date.now() <= Date.parse('2026-12-31T23:59:59+08:00');
+  }
+  function earlyPromoFor(s) { return earlyPromoOn() && !!s && s.basePrice > CFG.EARLY_PROMO_PRICE; } // 免費或原價不高於優惠價的場次不顯示
+  function earlyTip(s) {
+    return !earlyPromoFor(s) ? '' : '<div id="tpfEarlyTip" style="background:#fff4e5;color:#7a3a00;border-left:4px solid #e0761f;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:14px;line-height:1.6">' +
+      '<b>12/31 前限定｜2027 早鳥最低價</b>　在最後一步「優惠碼」輸入 <b>' + EARLY_CODE + '</b>，每人只要 <b>' + nt(CFG.EARLY_PROMO_PRICE) + '</b>（不與其他優惠併用）。' + '</div>';
+  }
+  function earlyBtn(s) {
+    return !earlyPromoFor(s) ? '' : '<button class="tpfBtn ghost" type="button" id="tpfEarlyUse" style="margin-top:10px;border-color:#e0761f;color:#b3390c' + (F.code === EARLY_CODE ? ';display:none' : '') + '">' +
+      '使用 ' + EARLY_CODE + '（每人 ' + nt(CFG.EARLY_PROMO_PRICE) + '）' + '</button>';
+  }
+  function syncEarlyBtn() { var b = $('#tpfEarlyUse'); if (b) b.style.display = F.code === EARLY_CODE ? 'none' : ''; } // 已套用就隱藏
   var PAY_ID = params.get('pay') || '';
 
   /* 頁內錨點捲動：Apps Script 頁面在 iframe 裡、又有 <base target="_top">，#錨點會跳成空白頁或沒反應。
@@ -350,7 +366,7 @@
       : '<div class="tpfH">集合方式</div>' +
         opt('tpfMeet', 'longdong', s.meetLongdong + ' 直接在龍洞集合', '和美國小或其他龍洞停車場，實際位置於活動前三天通知', F.meet) +
         opt('tpfMeet', 'shuttle', s.meetNangang + ' 南港車站集合（台北往返接駁）', '每人另加 ' + nt(s.shuttle) + '，接駁費不參與任何折扣', F.meet);
-    return meetHtml +
+    return earlyTip(s) + meetHtml +
       '<div class="tpfH">報名人數</div>' +
       '<div class="tpfStepper"><button type="button" data-tpf-cnt="-1"' + (F.count <= 1 ? ' disabled' : '') + ' aria-label="減少">−</button><output>' + F.count + '</output><button type="button" data-tpf-cnt="1"' + (F.count >= max ? ' disabled' : '') + ' aria-label="增加">＋</button></div>' +
       '<p class="tpfHint">這個場次還有 ' + s.left + ' 個名額。' + (tiers.length ? tiers.join('、') + (s.earlyUntil ? '（與早鳥擇優）' : '') + '。' : '') + (PRIVATE_PRICE ? '另有包團價 ' + nt(PRIVATE_PRICE) + '（6 人內），歡迎私訊詢問。' : (s.left > 5 ? '超過 5 位歡迎私訊我們詢問包團。' : '')) + '</p>' +
@@ -458,6 +474,7 @@
       opt('tpfPayM', 'PayPal', 'PayPal（無台灣帳戶者適用）', '送出後提供 PayPal 付款連結；付款後回報付款人姓名與 Email', F.payMethod) +
       '<div class="tpfH">優惠碼 <small>（選填）</small></div>' +
       '<div class="tpfRow"><input class="tpfI tpfUpper" id="tpfCodeIn" value="' + esc(F.code) + '"><button class="tpfBtn ghost" type="button" id="tpfCodeApply">套用</button></div>' +
+      earlyBtn(F.s) +
       '<p class="tpfHint" id="tpfCodeMsg">請確認折扣碼大小寫與拼字正確。</p>' +
       '<div class="tpfH">費用明細</div><div id="tpfPriceBox"></div>' +
       '<div class="tpfH">其他備註 <small>（選填）</small></div><textarea class="tpfI" id="tpfMsg" rows="2" data-max="300">' + esc(F.message) + '</textarea>' +
@@ -471,6 +488,7 @@
   function renderPriceBox() {
     var q = F.quote, box = $('#tpfPriceBox');
     if (!q || !box) return;
+    syncEarlyBtn();
     var disc = q.base - q.perPerson;
     box.innerHTML = '<table class="tpfLines">' +
       '<tr><td>活動費 ' + nt(q.base) + ' × ' + q.count + '</td><td>' + nt(q.base * q.count) + '</td></tr>' +
@@ -700,7 +718,7 @@
 
   /* ---------------- 事件 ---------------- */
   function onClick(e) {
-    var t = e.target.closest('[data-tpf-notyet],[data-tpf-book],[data-tpf-close],[data-tpf-cnt],[data-tpf-paynow],[data-tpf-payedit],[data-tpf-refund],#tpfNext,#tpfBack,#tpfOtpSend,#tpfOtpVerify,#tpfCodeApply');
+    var t = e.target.closest('[data-tpf-notyet],[data-tpf-book],[data-tpf-close],[data-tpf-cnt],[data-tpf-paynow],[data-tpf-payedit],[data-tpf-refund],#tpfNext,#tpfBack,#tpfOtpSend,#tpfOtpVerify,#tpfCodeApply,#tpfEarlyUse');
     if (!t) return;
     if (t.hasAttribute('data-tpf-notyet')) { // v0.3.19：尚未開放的場次
       t.textContent = '報名尚未開始'; t.disabled = true;
@@ -750,6 +768,7 @@
       });
     }
     if (t.id === 'tpfCodeApply') { F.code = $('#tpfCodeIn').value.trim().toUpperCase(); requote(); }
+    if (t.id === 'tpfEarlyUse') { $('#tpfCodeIn').value = EARLY_CODE; F.code = EARLY_CODE; syncEarlyBtn(); requote(); }
   }
   function applyKnown(i, k) {
     var p = blankPerson();

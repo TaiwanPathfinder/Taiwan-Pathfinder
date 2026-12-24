@@ -32,6 +32,22 @@
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var params = new URLSearchParams(window.TPF_PARAMS || location.search);
   var LATE = params.get('late') || '';
+
+  /* 2027 早鳥優惠碼：頁面有設 EARLY_PROMO_PRICE、且在 2026/12/31 23:59（台北）前才顯示。2027 年 1 月可整段移除 */
+  var EARLY_CODE = 'EARLY1231';
+  function earlyPromoOn() {
+    return !!CFG.EARLY_PROMO_PRICE && Date.now() <= Date.parse('2026-12-31T23:59:59+08:00');
+  }
+  function earlyPromoFor(s) { return earlyPromoOn() && !!s && s.basePrice > CFG.EARLY_PROMO_PRICE; } // 免費或原價不高於優惠價的場次不顯示
+  function earlyTip(s) {
+    return !earlyPromoFor(s) ? '' : '<div id="tpfEarlyTip" style="background:#fff4e5;color:#7a3a00;border-left:4px solid #e0761f;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:14px;line-height:1.6">' +
+      '<b>Until Dec 31 only — 2027 early-bird lowest price.</b> Enter code <b>' + EARLY_CODE + '</b> in the “Discount code” field on the last step to pay just <b>' + nt(CFG.EARLY_PROMO_PRICE) + '</b>/person (cannot be combined with other discounts).' + '</div>';
+  }
+  function earlyBtn(s) {
+    return !earlyPromoFor(s) ? '' : '<button class="tpfBtn ghost" type="button" id="tpfEarlyUse" style="margin-top:10px;border-color:#e0761f;color:#b3390c' + (F.code === EARLY_CODE ? ';display:none' : '') + '">' +
+      'Use ' + EARLY_CODE + ' (' + nt(CFG.EARLY_PROMO_PRICE) + '/person)' + '</button>';
+  }
+  function syncEarlyBtn() { var b = $('#tpfEarlyUse'); if (b) b.style.display = F.code === EARLY_CODE ? 'none' : ''; } // 已套用就隱藏
   var PAY_ID = params.get('pay') || '';
 
   /* 頁內錨點捲動：Apps Script 頁面在 iframe 裡、又有 <base target="_top">，#錨點會跳成空白頁或沒反應。
@@ -350,7 +366,7 @@
       : '<div class="tpfH">How to get there</div>' +
         opt('tpfMeet', 'longdong', s.meetLongdong + ' Meet at Longdong', 'Hemei Elementary School or another Longdong parking lot; the exact spot is emailed 3 days before', F.meet) +
         opt('tpfMeet', 'shuttle', s.meetNangang + ' Meet at Nangang Station (round-trip transport by car from Taipei)', 'Extra ' + nt(s.shuttle) + ' per person; the transport fee is never discounted', F.meet);
-    return meetHtml +
+    return earlyTip(s) + meetHtml +
       '<div class="tpfH">Number of people</div>' +
       '<div class="tpfStepper"><button type="button" data-tpf-cnt="-1"' + (F.count <= 1 ? ' disabled' : '') + ' aria-label="Fewer">−</button><output>' + F.count + '</output><button type="button" data-tpf-cnt="1"' + (F.count >= max ? ' disabled' : '') + ' aria-label="More">＋</button></div>' +
       '<p class="tpfHint">' + s.left + (s.left === 1 ? ' spot' : ' spots') + ' left on this date. ' + (tiers.length ? tiers.join(', ') + (s.earlyUntil ? ' (whichever is lower vs. early bird)' : '') + '. ' : '') + (PRIVATE_PRICE ? 'Private groups are also available at ' + nt(PRIVATE_PRICE) + ' (up to 6 people) — message us to ask.' : (s.left > 5 ? 'More than 5 people? Message us about a private group.' : '')) + '</p>' +
@@ -458,6 +474,7 @@
       opt('tpfPayM', 'PayPal', 'PayPal (for those without a Taiwan bank account)', 'We\'ll show a PayPal link after you submit; report the payer name and email after paying', F.payMethod) +
       '<div class="tpfH">Discount code <small>(optional)</small></div>' +
       '<div class="tpfRow"><input class="tpfI tpfUpper" id="tpfCodeIn" value="' + esc(F.code) + '"><button class="tpfBtn ghost" type="button" id="tpfCodeApply">Apply</button></div>' +
+      earlyBtn(F.s) +
       '<p class="tpfHint" id="tpfCodeMsg">Please check the capitalization and spelling of your code.</p>' +
       '<div class="tpfH">Price breakdown</div><div id="tpfPriceBox"></div>' +
       '<div class="tpfH">Additional notes <small>(optional)</small></div><textarea class="tpfI" id="tpfMsg" rows="2" data-max="300">' + esc(F.message) + '</textarea>' +
@@ -471,6 +488,7 @@
   function renderPriceBox() {
     var q = F.quote, box = $('#tpfPriceBox');
     if (!q || !box) return;
+    syncEarlyBtn();
     var disc = q.base - q.perPerson;
     box.innerHTML = '<table class="tpfLines">' +
       '<tr><td>Activity fee ' + nt(q.base) + ' × ' + q.count + '</td><td>' + nt(q.base * q.count) + '</td></tr>' +
@@ -700,7 +718,7 @@
 
   /* ---------------- 事件 ---------------- */
   function onClick(e) {
-    var t = e.target.closest('[data-tpf-notyet],[data-tpf-book],[data-tpf-close],[data-tpf-cnt],[data-tpf-paynow],[data-tpf-payedit],[data-tpf-refund],#tpfNext,#tpfBack,#tpfOtpSend,#tpfOtpVerify,#tpfCodeApply');
+    var t = e.target.closest('[data-tpf-notyet],[data-tpf-book],[data-tpf-close],[data-tpf-cnt],[data-tpf-paynow],[data-tpf-payedit],[data-tpf-refund],#tpfNext,#tpfBack,#tpfOtpSend,#tpfOtpVerify,#tpfCodeApply,#tpfEarlyUse');
     if (!t) return;
     if (t.hasAttribute('data-tpf-notyet')) { // v0.3.19：尚未開放的場次
       t.textContent = 'Registration not open yet'; t.disabled = true;
@@ -750,6 +768,7 @@
       });
     }
     if (t.id === 'tpfCodeApply') { F.code = $('#tpfCodeIn').value.trim().toUpperCase(); requote(); }
+    if (t.id === 'tpfEarlyUse') { $('#tpfCodeIn').value = EARLY_CODE; F.code = EARLY_CODE; syncEarlyBtn(); requote(); }
   }
   function applyKnown(i, k) {
     var p = blankPerson();
