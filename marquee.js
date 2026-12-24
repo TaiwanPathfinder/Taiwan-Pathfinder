@@ -111,7 +111,7 @@
     function promoItemHtml(zh, sep){
         if (Date.now() > PROMO_END) return '';
         return '<a class="marqueeItem" href="' + (zh ? '/openForBookingZN/' : '/openForBooking/') + '" style="font-weight:700;color:#fff;background:#b3390c;border-radius:999px;padding:2px 12px;text-decoration:none">' +
-            (zh ? '🎉 12/31 前報名 2027 全年活動，輸入優惠碼 EARLY1231 享最低價' : '🎉 Book any 2027 date by Dec 31 with code EARLY1231 for our lowest price') + '</a>' + sep;
+            (zh ? '🎉 12/31 前報名 2027 指定活動，輸入優惠碼 EARLY1231 享最低價' : '🎉 Book selected 2027 activities by Dec 31 with code EARLY1231 for our lowest price') + '</a>' + sep;
     }
 
     function renderMarquee(list){
