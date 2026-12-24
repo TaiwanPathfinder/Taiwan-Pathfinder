@@ -357,7 +357,7 @@ var REVIEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1m-8S4W0F_9EkeXzYC
                         type: r[idx.type],
                         date: r[idx.date],
                         dateObj: toDate(r[idx.date]),
-                        price: r[idx.price],
+                        price: (!isZh && (r[idx.price] || '').trim() === '免費') ? 'Free' : r[idx.price], // 英文頁免費活動顯示 Free
                         now: idx.now >= 0 ? r[idx.now] : '',
                         formLink: idx.form >= 0 ? r[idx.form] : '',
                         statusTag: idx.tag >= 0 ? r[idx.tag] : ''
