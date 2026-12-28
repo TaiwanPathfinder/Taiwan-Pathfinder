@@ -21,6 +21,8 @@
     CODE: '', // 活動代碼（例：DPY）；有給就用代碼取場次，不只靠中文名稱
     HIDE_PRICE: false, // true＝頁面不顯示任何價格（場次卡片、底部列、接駁加價）
     ALL_NOT_YET: false, // true＝這頁所有站內場次都顯示「報名尚未開始」（官網先上線、還沒接正式後端時用）
+    NO_CLIMBING_GEAR: false, // true＝健行等不需要攀岩裝備的活動：不顯示「裝備」區塊、不檢查鞋號／身高／體重，送出時一律留空
+    COUNT_NOTE: '', // 人數選擇旁的提示小字；有填就取代「超過 5 位詢問包團」那句
     MEET: null // 單一集合點的活動：{ time: '09:00', place: '大砲岩場路邊停車集合點', note: '…' }；null = 龍洞（龍洞集合／南港接駁）
   }, window.TPF_BOOKING || {});
   if (CFG.HERO_NOTE == null) CFG.HERO_NOTE = CFG.BASE_PRICE ? '原價 NT$' + Number(CFG.BASE_PRICE).toLocaleString('en-US') + '／人' : '原價 NT$5,000／人・早鳥與多人同行自動優惠';
@@ -138,6 +140,19 @@
     return s.meetLongdong + ' 龍洞集合・' + s.meetNangang + ' 南港接駁' + (withFee ? '（+' + nt(s.shuttle) + '）' : '');
   }
   function hasShuttle(s) { return !!(CFG.MEET && s.shuttle > 0 && s.meetShuttle); }
+  /* 每筆最多 2 人的活動（groupN＝2）專用價格說明；其他活動回傳 null，沿用原本文字 */
+  function pairPrice(s) {
+    if (s.groupN !== 2 || !s.p2) return null;
+    if (s.nowPrice < s.p2) { // 超早鳥已比雙人價便宜：1 人、2 人同價
+      var same = '1–2 人同享，已優於雙人價 ' + nt(s.p2);
+      return { note: (s.earlyUntil ? esc(s.earlyLabel) + '價至 <b>' + md(s.earlyUntil) + '</b>・' : '') + same,
+        hint: (s.nowLabel || '優惠價') + '每人 ' + nt(s.nowPrice) + '，' + same + '。' };
+    }
+    var pair = '雙人同行每人 ' + nt(s.p2), early = s.earlyUntil && s.nowPrice < s.basePrice;
+    return { note: (early ? esc(s.earlyLabel) + '價至 <b>' + md(s.earlyUntil) + '</b>・' : '') + pair + '（每筆最多 2 人）',
+      hint: '1 人報名每人 ' + nt(s.nowPrice) + (early ? '（' + s.earlyLabel + '價至 ' + md(s.earlyUntil) + '，原價 ' + nt(s.basePrice) + '）' : '（原價）') + '；' + pair + '。' };
+  }
+
   function card(s) {
     var d = dp(s.date);
     var head = '<div class="tpfDate"><span class="md">' + rangeMd(s) + '</span><span class="wd">' + (multi(s) ? d.wd + ' 起・多日' : d.wd) + '</span><span class="yr">' + d.yr + '</span></div>';
@@ -168,6 +183,7 @@
     var grpTxt = s.groupPrice < s.basePrice ? s.groupN + ' 人以上每人 ' + nt(s.groupPrice) : '';
     var note = s.earlyUntil ? (s.earlyLabel === '超早鳥' ? '超早鳥價至 <b>' : '早鳥價至 <b>') + md(s.earlyUntil) + '</b>' + (grpTxt ? '・' + grpTxt : '')
       : (s.p2 ? '2 人以上同行另有優惠' + (grpTxt ? '・' + grpTxt : '') : grpTxt);
+    var pp = pairPrice(s); if (pp) note = pp.note;
     var btn = '<button type="button" class="tpfBtn cta" data-tpf-book="' + esc(s.id) + '">報名這場</button>';
     if (full) btn = lineBtn('LINE 登記候補');
     else if (closed) btn = lineBtn('LINE 詢問能否加報');
@@ -194,12 +210,14 @@
         (SESSIONS.length > FIRST ? '<div class="tpfMoreWrap"><button type="button" class="tpfBtn ghost" id="tpfShowAll">顯示全部 ' + SESSIONS.length + ' 個場次 ▾</button></div>' : '');
       var more = $('#tpfShowAll');
       if (more) more.addEventListener('click', function () { grid.querySelectorAll('.tpfCard[hidden]').forEach(function (c) { c.hidden = false; }); more.parentNode.remove(); });
-      var prices = SESSIONS.filter(function (s) { return s.method === 'native' && !s.notYet && !s.closed && s.left > 0; }).map(function (s) { return s.nowPrice; }); // 頁首價格＝可報名場次中最低的「1 人現價」（含早鳥），多人優惠另見說明
+      var prices = SESSIONS.filter(function (s) { return s.method === 'native' && !s.notYet && !s.closed && s.left > 0; }).map(function (s) { return pairPrice(s) ? Math.min(s.nowPrice, s.p2) : s.nowPrice; }); // 頁首價格＝可報名場次中最低的「1 人現價」（含早鳥），多人優惠另見說明
       if (prices.length && !CFG.HIDE_PRICE) {
         var min = Math.min.apply(null, prices);
-        var hp = $('#tpfHeroPrice'); if (hp) hp.textContent = FROM_PRE + nt(min) + FROM_POST;
+        var flat = SESSIONS.length === 1 && pairPrice(SESSIONS[0]) && SESSIONS[0].nowPrice < SESSIONS[0].p2; // 1 人、2 人同價就不寫「起」
+        var minTxt = flat ? nt(min) : FROM_PRE + nt(min) + FROM_POST;
+        var hp = $('#tpfHeroPrice'); if (hp) hp.textContent = minTxt;
         var hn = $('#tpfHeroPriceNote'); if (hn) hn.textContent = CFG.HERO_NOTE;
-        $('#tpfStickyPrice').textContent = FROM_PRE + nt(min) + FROM_POST;
+        $('#tpfStickyPrice').textContent = minTxt;
       }
       $('#tpfSticky').classList.add('show');
       document.body.classList.add('tpfHasSticky');
@@ -369,7 +387,8 @@
     return earlyTip(s) + meetHtml +
       '<div class="tpfH">報名人數</div>' +
       '<div class="tpfStepper"><button type="button" data-tpf-cnt="-1"' + (F.count <= 1 ? ' disabled' : '') + ' aria-label="減少">−</button><output>' + F.count + '</output><button type="button" data-tpf-cnt="1"' + (F.count >= max ? ' disabled' : '') + ' aria-label="增加">＋</button></div>' +
-      '<p class="tpfHint">這個場次還有 ' + s.left + ' 個名額。' + (tiers.length ? tiers.join('、') + (s.earlyUntil ? '（與早鳥擇優）' : '') + '。' : '') + (PRIVATE_PRICE ? '另有包團價 ' + nt(PRIVATE_PRICE) + '（6 人內），歡迎私訊詢問。' : (s.left > 5 ? '超過 5 位歡迎私訊我們詢問包團。' : '')) + '</p>' +
+      '<p class="tpfHint">這個場次還有 ' + s.left + ' 個名額。' + (pairPrice(s) ? esc(pairPrice(s).hint) : tiers.length ? tiers.join('、') + (s.earlyUntil ? '（與早鳥擇優）' : '') + '。' : '') + (PRIVATE_PRICE ? '另有包團價 ' + nt(PRIVATE_PRICE) + '（6 人內），歡迎私訊詢問。' : (s.left > 5 && !CFG.COUNT_NOTE ? '超過 5 位歡迎私訊我們詢問包團。' : '')) + '</p>' +
+      (CFG.COUNT_NOTE ? '<p class="tpfHint" id="tpfCountNote">' + esc(CFG.COUNT_NOTE) + '</p>' : '') +
       '<div class="tpfH">曾經參加過我們的活動嗎？ <small>（選填）</small></div>' +
       (F.people.length ? '<p class="tpfHint ok">✓ 已帶入 ' + F.people.length + ' 位的資料，下一步可直接選用。</p>' :
       '<div class="tpfBox"><div style="font-size:14px;line-height:1.6;margin-bottom:8px">輸入上次報名的 Email，我們會寄 6 位數驗證碼給你，驗證後自動帶入保險資料，不用重填。</div>' +
@@ -436,6 +455,7 @@
     }
 
     /* 裝備尺寸 */
+    if (!CFG.NO_CLIMBING_GEAR) {
     h += '<div class="tpfSec">裝備</div>' +
       '<div class="tpfChecks">' +
       '<label class="tpfCheck"><input type="checkbox" ' + A(i, 'ownShoes') + (p.ownShoes ? ' checked' : '') + '> 我會帶自己的' + SHOE + '</label>' +
@@ -446,6 +466,7 @@
       h += '<div class="tpfRow"><div><label class="tpfL">身高 <em>*</em> <small>cm 或 inch</small></label>' + inp(A(i, 'height') + ' inputmode="decimal" placeholder="例：165cm"', p.height) + '</div>' +
         '<div><label class="tpfL">體重 <em>*</em> <small>kg 或 lb</small></label>' + inp(A(i, 'weight') + ' inputmode="decimal" placeholder="例：55kg"', p.weight) + '</div></div>' +
         '<p class="tpfHint">身高體重僅用於準備合適的吊帶與裝備。</p>';
+    }
     }
 
     /* 照片 */
@@ -625,9 +646,9 @@
         if (!p.emergencyPhone.trim()) return bad(f('emergencyPhone'), who + '請填寫緊急聯絡人電話');
         if (!phoneOk(p.emergencyCc, p.emergencyPhone, false)) return bad(f('emergencyPhone'), who + '緊急聯絡人電話格式不正確');
       }
-      if (!p.ownShoes && !p.shoeSize) return bad(f('shoeSize'), who + '請選擇鞋子尺寸（或勾選自備' + SHOE + '）');
-      if (!p.ownHarness && !String(p.height).trim()) return bad(f('height'), who + '請填寫身高（準備吊帶用）');
-      if (!p.ownHarness && !String(p.weight).trim()) return bad(f('weight'), who + '請填寫體重（準備吊帶用）');
+      if (!CFG.NO_CLIMBING_GEAR && !p.ownShoes && !p.shoeSize) return bad(f('shoeSize'), who + '請選擇鞋子尺寸（或勾選自備' + SHOE + '）');
+      if (!CFG.NO_CLIMBING_GEAR && !p.ownHarness && !String(p.height).trim()) return bad(f('height'), who + '請填寫身高（準備吊帶用）');
+      if (!CFG.NO_CLIMBING_GEAR && !p.ownHarness && !String(p.weight).trim()) return bad(f('weight'), who + '請填寫體重（準備吊帶用）');
       if (!p.photoConsent) return bad(f('photoConsent'), who + '請選擇是否同意照片用於宣傳');
       if (p.photoConsent === '不同意' && !p.photoReason.trim()) return bad(f('photoReason'), who + '請簡單說明不同意的原因或可接受的範圍');
     }
@@ -670,6 +691,7 @@
       ownShoes: p.ownShoes, ownHarness: p.ownHarness, ownHelmet: p.ownHelmet,
       photoConsent: p.photoConsent, photoReason: p.photoConsent === '不同意' ? p.photoReason : '',
       dietary: p.dietary, medical: p.medical, medAllergy: p.medAllergy, otherAllergy: p.otherAllergy, exerciseType: p.exerciseType, exerciseFreq: p.exerciseFreq, experience: p.experience };
+    if (CFG.NO_CLIMBING_GEAR) Object.assign(o, { height: '', weight: '', shoeSize: '', ownShoes: false, ownHarness: false, ownHelmet: false }); // 回頭客帶入的舊尺寸也不送出
     if (!p.customerId || p.changeIns) {
       Object.assign(o, { name: p.name.trim(), gender: p.gender, birthday: p.birthday, idType: p.idType, idNo: p.idNo.trim().toUpperCase(),
         nationality: p.idType === 'TW' ? '中華民國（台灣）' : p.nationality.trim(), passport: p.idType === 'TW' ? null : p.passport,
@@ -836,7 +858,7 @@
       '<div class="tpfBody" id="tpfBody"></div>' +
       '<div class="tpfFoot"><button class="tpfBtn ghost" type="button" id="tpfBack">上一步</button><div class="sum" id="tpfSum"></div><button class="tpfBtn main" type="button" id="tpfNext">下一步</button></div>' +
       '</div></div>' +
-      '<div class="tpfSticky" id="tpfSticky"><div class="p"><span id="tpfStickyPrice">' + (CFG.HIDE_PRICE ? (CFG.ALL_NOT_YET ? '報名尚未開始' : '') : CFG.BASE_PRICE ? nt(CFG.BASE_PRICE) : '') + '</span>' + (CFG.HIDE_PRICE ? '<small>先看看場次日期</small>' : '<small>每人・含裝備與保險</small>') + '</div><a class="tpfBtn cta" href="#booking-form">選擇日期</a></div>';
+      '<div class="tpfSticky" id="tpfSticky"><div class="p"><span id="tpfStickyPrice">' + (CFG.HIDE_PRICE ? (CFG.ALL_NOT_YET ? '報名尚未開始' : '') : CFG.BASE_PRICE ? nt(CFG.BASE_PRICE) : '') + '</span>' + (CFG.HIDE_PRICE ? '<small>先看看場次日期</small>' : '<small>' + (CFG.NO_CLIMBING_GEAR ? '每人・含保險' : '每人・含裝備與保險') + '</small>') + '</div><a class="tpfBtn cta" href="#booking-form">選擇日期</a></div>';
     while (div.firstChild) document.body.appendChild(div.firstChild);
     modal = $('#tpfModal'); body = $('#tpfBody');
   }

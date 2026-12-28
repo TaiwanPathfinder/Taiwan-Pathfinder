@@ -38,6 +38,9 @@ window.ADVENTURE_CATALOG = [
       en: { name: 'TPF Community Climb Day', url: '/adven-CommunityDay/', dur: 'About 3 hours (7–10 PM)', price: 'Free', line: 'Once a month, climb, chat and meet new friends at an indoor gym.' } },
 
     /* ---------- 健行 ---------- */
+    { cat: 'hiking', sub: 'beginner', level: 'beginner', price: 'NT$880', img: 'cards/0-580-social.jpg', csvZh: '0–580 登山交友語言交換', csvEn: '0–580 Language Exchange Hike',
+      zh: { name: '0–580 登山交友語言交換', url: '/adven-0-580-social-ZN/', dur: '約 6–7 小時', line: '帶一樣食物，來山上交朋友：從海平面走到金瓜石，途中語言交換、交換明信片。' },
+      en: { name: '0–580 Language Exchange Hike', url: '/adven-0-580-social/', dur: 'About 6–7 hours', line: 'Bring a snack, make friends on the trail: language exchange and postcards from sea level to Jinguashi.' } },
     { cat: 'hiking', sub: 'beginner', level: 'beginner', price: 'NT$880', img: 'cards/0-580.jpg',
       zh: { name: '金瓜石漫步0-580', url: '/adven-0-580-ZN/', dur: '1 天', line: '走訪金瓜石礦業遺跡，一路欣賞山海景色。' },
       en: { name: 'Jinguashi 0-580 Hike', url: '/adven-0-580/', dur: '1 day', line: 'Explore Jinguashi’s mining heritage with mountain and sea views along the way.' } },

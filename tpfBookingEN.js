@@ -21,6 +21,8 @@
     CODE: '', // 活動代碼（例：DPY）；有給就用代碼取場次，不只靠中文名稱
     HIDE_PRICE: false, // true＝頁面不顯示任何價格（場次卡片、底部列、接駁加價）
     ALL_NOT_YET: false, // true＝這頁所有站內場次都顯示「報名尚未開始」（官網先上線、還沒接正式後端時用）
+    NO_CLIMBING_GEAR: false, // true＝健行等不需要攀岩裝備的活動：不顯示「裝備」區塊、不檢查鞋號／身高／體重，送出時一律留空
+    COUNT_NOTE: '', // 人數選擇旁的提示小字；有填就取代「超過 5 位詢問包團」那句
     MEET: null // 單一集合點的活動：{ time: '09:00', place: 'Roadside parking area at DaPao Climbing Area', note: '…' }；null = 龍洞（龍洞集合／南港接駁）
   }, window.TPF_BOOKING || {});
   if (CFG.HERO_NOTE == null) CFG.HERO_NOTE = CFG.BASE_PRICE ? 'Regular NT$' + Number(CFG.BASE_PRICE).toLocaleString('en-US') + ' / person' : 'Regular NT$5,000 / person · Early-bird and group discounts applied automatically';
@@ -138,6 +140,20 @@
     return s.meetLongdong + ' meet at Longdong · ' + s.meetNangang + ' Transport by car from Nangang' + (withFee ? ' (+' + nt(s.shuttle) + ') ' : '');
   }
   function hasShuttle(s) { return !!(CFG.MEET && s.shuttle > 0 && s.meetShuttle); }
+  /* 每筆最多 2 人的活動（groupN＝2）專用價格說明；其他活動回傳 null，沿用原本文字 */
+  function pairPrice(s) {
+    if (s.groupN !== 2 || !s.p2) return null;
+    var name = s.earlyLabel === '超早鳥' ? 'Super early bird' : 'Early bird';
+    if (s.nowPrice < s.p2) { // 超早鳥已比雙人價便宜：1 人、2 人同價
+      var same = 'same price for 1 or 2 people, already lower than the ' + nt(s.p2) + ' pair rate';
+      return { note: (s.earlyUntil ? name + ' until <b>' + md(s.earlyUntil) + '</b> · ' : '') + same,
+        hint: (s.earlyUntil ? name : 'Current price') + ': ' + nt(s.nowPrice) + ' per person (' + same + ').' };
+    }
+    var pair = 'Two people together: ' + nt(s.p2) + ' per person', early = s.earlyUntil && s.nowPrice < s.basePrice;
+    return { note: (early ? name + ' until <b>' + md(s.earlyUntil) + '</b> · ' : '') + pair + ' (max 2 per booking)',
+      hint: 'One person: ' + nt(s.nowPrice) + (early ? ' (' + name.toLowerCase() + ' until ' + md(s.earlyUntil) + '; regular ' + nt(s.basePrice) + ')' : ' (regular price)') + '. ' + pair + '.' };
+  }
+
   function card(s) {
     var d = dp(s.date);
     var head = '<div class="tpfDate"><span class="md">' + rangeMd(s) + '</span><span class="wd">' + (multi(s) ? d.wd + ' start · multi-day' : d.wd) + '</span><span class="yr">' + d.yr + '</span></div>';
@@ -168,6 +184,7 @@
     var grpTxt = s.groupPrice < s.basePrice ? s.groupN + '+ people: ' + nt(s.groupPrice) : '';
     var note = s.earlyUntil ? (s.earlyLabel === '超早鳥' ? 'Super early bird until <b>' : 'Early-bird price until <b>') + md(s.earlyUntil) + '</b>' + (grpTxt ? ' · ' + grpTxt : '')
       : (s.p2 ? 'Group discounts from 2 people' + (grpTxt ? ' · ' + grpTxt : '') : grpTxt);
+    var pp = pairPrice(s); if (pp) note = pp.note;
     var btn = '<button type="button" class="tpfBtn cta" data-tpf-book="' + esc(s.id) + '">Book this date</button>';
     if (full) btn = lineBtn('Join the waitlist on LINE');
     else if (closed) btn = lineBtn('Ask on LINE about a late booking');
@@ -194,12 +211,14 @@
         (SESSIONS.length > FIRST ? '<div class="tpfMoreWrap"><button type="button" class="tpfBtn ghost" id="tpfShowAll">Show all ' + SESSIONS.length + ' dates ▾</button></div>' : '');
       var more = $('#tpfShowAll');
       if (more) more.addEventListener('click', function () { grid.querySelectorAll('.tpfCard[hidden]').forEach(function (c) { c.hidden = false; }); more.parentNode.remove(); });
-      var prices = SESSIONS.filter(function (s) { return s.method === 'native' && !s.notYet && !s.closed && s.left > 0; }).map(function (s) { return s.nowPrice; }); // 頁首價格＝可報名場次中最低的「1 人現價」（含早鳥），多人優惠另見說明
+      var prices = SESSIONS.filter(function (s) { return s.method === 'native' && !s.notYet && !s.closed && s.left > 0; }).map(function (s) { return pairPrice(s) ? Math.min(s.nowPrice, s.p2) : s.nowPrice; }); // 頁首價格＝可報名場次中最低的「1 人現價」（含早鳥），多人優惠另見說明
       if (prices.length && !CFG.HIDE_PRICE) {
         var min = Math.min.apply(null, prices);
-        var hp = $('#tpfHeroPrice'); if (hp) hp.textContent = FROM_PRE + nt(min) + FROM_POST;
+        var flat = SESSIONS.length === 1 && pairPrice(SESSIONS[0]) && SESSIONS[0].nowPrice < SESSIONS[0].p2; // 1 人、2 人同價就不寫「起」
+        var minTxt = flat ? nt(min) : FROM_PRE + nt(min) + FROM_POST;
+        var hp = $('#tpfHeroPrice'); if (hp) hp.textContent = minTxt;
         var hn = $('#tpfHeroPriceNote'); if (hn) hn.textContent = CFG.HERO_NOTE;
-        $('#tpfStickyPrice').textContent = FROM_PRE + nt(min) + FROM_POST;
+        $('#tpfStickyPrice').textContent = minTxt;
       }
       $('#tpfSticky').classList.add('show');
       document.body.classList.add('tpfHasSticky');
@@ -369,7 +388,8 @@
     return earlyTip(s) + meetHtml +
       '<div class="tpfH">Number of people</div>' +
       '<div class="tpfStepper"><button type="button" data-tpf-cnt="-1"' + (F.count <= 1 ? ' disabled' : '') + ' aria-label="Fewer">−</button><output>' + F.count + '</output><button type="button" data-tpf-cnt="1"' + (F.count >= max ? ' disabled' : '') + ' aria-label="More">＋</button></div>' +
-      '<p class="tpfHint">' + s.left + (s.left === 1 ? ' spot' : ' spots') + ' left on this date. ' + (tiers.length ? tiers.join(', ') + (s.earlyUntil ? ' (whichever is lower vs. early bird)' : '') + '. ' : '') + (PRIVATE_PRICE ? 'Private groups are also available at ' + nt(PRIVATE_PRICE) + ' (up to 6 people) — message us to ask.' : (s.left > 5 ? 'More than 5 people? Message us about a private group.' : '')) + '</p>' +
+      '<p class="tpfHint">' + s.left + (s.left === 1 ? ' spot' : ' spots') + ' left on this date. ' + (pairPrice(s) ? esc(pairPrice(s).hint) + ' ' : tiers.length ? tiers.join(', ') + (s.earlyUntil ? ' (whichever is lower vs. early bird)' : '') + '. ' : '') + (PRIVATE_PRICE ? 'Private groups are also available at ' + nt(PRIVATE_PRICE) + ' (up to 6 people) — message us to ask.' : (s.left > 5 && !CFG.COUNT_NOTE ? 'More than 5 people? Message us about a private group.' : '')) + '</p>' +
+      (CFG.COUNT_NOTE ? '<p class="tpfHint" id="tpfCountNote">' + esc(CFG.COUNT_NOTE) + '</p>' : '') +
       '<div class="tpfH">Joined us before? <small>(optional)</small></div>' +
       (F.people.length ? '<p class="tpfHint ok">✓ Loaded details for ' + F.people.length + (F.people.length === 1 ? ' person' : ' people') + ' — you can pick them in the next step.</p>' :
       '<div class="tpfBox"><div style="font-size:14px;line-height:1.6;margin-bottom:8px">Enter the email you used last time. We\'ll send a 6-digit code, then fill in your insurance details automatically.</div>' +
@@ -436,6 +456,7 @@
     }
 
     /* 裝備尺寸 */
+    if (!CFG.NO_CLIMBING_GEAR) {
     h += '<div class="tpfSec">Gear</div>' +
       '<div class="tpfChecks">' +
       '<label class="tpfCheck"><input type="checkbox" ' + A(i, 'ownShoes') + (p.ownShoes ? ' checked' : '') + '> I will bring my own ' + SHOE + '</label>' +
@@ -446,6 +467,7 @@
       h += '<div class="tpfRow"><div><label class="tpfL">Height <em>*</em> <small>cm or inches</small></label>' + inp(A(i, 'height') + ' inputmode="decimal" placeholder="e.g. 165cm"', p.height) + '</div>' +
         '<div><label class="tpfL">Weight <em>*</em> <small>kg or lb</small></label>' + inp(A(i, 'weight') + ' inputmode="decimal" placeholder="e.g. 55kg"', p.weight) + '</div></div>' +
         '<p class="tpfHint">Height and weight are only used to prepare the right harness and gear.</p>';
+    }
     }
 
     /* 照片 */
@@ -625,9 +647,9 @@
         if (!p.emergencyPhone.trim()) return bad(f('emergencyPhone'), who + 'Please enter the emergency contact phone');
         if (!phoneOk(p.emergencyCc, p.emergencyPhone, false)) return bad(f('emergencyPhone'), who + 'Invalid emergency contact phone number');
       }
-      if (!p.ownShoes && !p.shoeSize) return bad(f('shoeSize'), who + 'Please select your foot length (or tick that you will bring your own ' + SHOE + ') ');
-      if (!p.ownHarness && !String(p.height).trim()) return bad(f('height'), who + 'Please enter height (for the harness)');
-      if (!p.ownHarness && !String(p.weight).trim()) return bad(f('weight'), who + 'Please enter weight (for the harness)');
+      if (!CFG.NO_CLIMBING_GEAR && !p.ownShoes && !p.shoeSize) return bad(f('shoeSize'), who + 'Please select your foot length (or tick that you will bring your own ' + SHOE + ') ');
+      if (!CFG.NO_CLIMBING_GEAR && !p.ownHarness && !String(p.height).trim()) return bad(f('height'), who + 'Please enter height (for the harness)');
+      if (!CFG.NO_CLIMBING_GEAR && !p.ownHarness && !String(p.weight).trim()) return bad(f('weight'), who + 'Please enter weight (for the harness)');
       if (!p.photoConsent) return bad(f('photoConsent'), who + 'Please answer the photo consent question');
       if (p.photoConsent === '不同意' && !p.photoReason.trim()) return bad(f('photoReason'), who + 'Please briefly explain the reason or what you are comfortable with');
     }
@@ -670,6 +692,7 @@
       ownShoes: p.ownShoes, ownHarness: p.ownHarness, ownHelmet: p.ownHelmet,
       photoConsent: p.photoConsent, photoReason: p.photoConsent === '不同意' ? p.photoReason : '',
       dietary: p.dietary, medical: p.medical, medAllergy: p.medAllergy, otherAllergy: p.otherAllergy, exerciseType: p.exerciseType, exerciseFreq: p.exerciseFreq, experience: p.experience };
+    if (CFG.NO_CLIMBING_GEAR) Object.assign(o, { height: '', weight: '', shoeSize: '', ownShoes: false, ownHarness: false, ownHelmet: false }); // 回頭客帶入的舊尺寸也不送出
     if (!p.customerId || p.changeIns) {
       Object.assign(o, { name: p.name.trim(), gender: p.gender, birthday: p.birthday, idType: p.idType, idNo: p.idNo.trim().toUpperCase(),
         nationality: p.idType === 'TW' ? 'Taiwan' : p.nationality.trim(), passport: p.idType === 'TW' ? null : p.passport,
@@ -836,7 +859,7 @@
       '<div class="tpfBody" id="tpfBody"></div>' +
       '<div class="tpfFoot"><button class="tpfBtn ghost" type="button" id="tpfBack">Back</button><div class="sum" id="tpfSum"></div><button class="tpfBtn main" type="button" id="tpfNext">Next</button></div>' +
       '</div></div>' +
-      '<div class="tpfSticky" id="tpfSticky"><div class="p"><span id="tpfStickyPrice">' + (CFG.HIDE_PRICE ? (CFG.ALL_NOT_YET ? 'Registration not open yet' : '') : CFG.BASE_PRICE ? nt(CFG.BASE_PRICE) : '') + '</span>' + (CFG.HIDE_PRICE ? '<small>See the upcoming dates</small>' : '<small>per person · gear & insurance included</small>') + '</div><a class="tpfBtn cta" href="#booking-form">Choose a date</a></div>';
+      '<div class="tpfSticky" id="tpfSticky"><div class="p"><span id="tpfStickyPrice">' + (CFG.HIDE_PRICE ? (CFG.ALL_NOT_YET ? 'Registration not open yet' : '') : CFG.BASE_PRICE ? nt(CFG.BASE_PRICE) : '') + '</span>' + (CFG.HIDE_PRICE ? '<small>See the upcoming dates</small>' : '<small>' + (CFG.NO_CLIMBING_GEAR ? 'per person · insurance included' : 'per person · gear & insurance included') + '</small>') + '</div><a class="tpfBtn cta" href="#booking-form">Choose a date</a></div>';
     while (div.firstChild) document.body.appendChild(div.firstChild);
     modal = $('#tpfModal'); body = $('#tpfBody');
   }
