@@ -24,6 +24,7 @@
 .soExc{margin-top:16px}
 .soExc .ldIncludesList li:before{content:"– "}
 .soLink a{color:#b3390c;word-break:break-all}
+.soRefundLink{font-size:14px;line-height:1.6;margin:22px 0 0}
 /* 常見問題卡片 */
 .soFaq{max-width:820px;margin:0 auto}
 .soFaq h2{text-align:center;font-weight:bolder}

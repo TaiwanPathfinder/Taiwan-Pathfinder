@@ -214,8 +214,7 @@
       var prices = SESSIONS.filter(function (s) { return s.method === 'native' && !s.notYet && !s.closed && s.left > 0; }).map(function (s) { return pairPrice(s) ? Math.min(s.nowPrice, s.p2) : s.nowPrice; }); // 頁首價格＝可報名場次中最低的「1 人現價」（含早鳥），多人優惠另見說明
       if (prices.length && !CFG.HIDE_PRICE) {
         var min = Math.min.apply(null, prices);
-        var flat = SESSIONS.length === 1 && pairPrice(SESSIONS[0]) && SESSIONS[0].nowPrice < SESSIONS[0].p2; // 1 人、2 人同價就不寫「起」
-        var minTxt = flat ? nt(min) : FROM_PRE + nt(min) + FROM_POST;
+        var minTxt = FROM_PRE + nt(min) + FROM_POST;
         var hp = $('#tpfHeroPrice'); if (hp) hp.textContent = minTxt;
         var hn = $('#tpfHeroPriceNote'); if (hn) hn.textContent = CFG.HERO_NOTE;
         $('#tpfStickyPrice').textContent = minTxt;
