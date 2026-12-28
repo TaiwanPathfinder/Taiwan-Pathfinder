@@ -22,6 +22,7 @@
     HIDE_PRICE: false, // true＝頁面不顯示任何價格（場次卡片、底部列、接駁加價）
     ALL_NOT_YET: false, // true＝這頁所有站內場次都顯示「報名尚未開始」（官網先上線、還沒接正式後端時用）
     NO_CLIMBING_GEAR: false, // true＝健行等不需要攀岩裝備的活動：不顯示「裝備」區塊、不檢查鞋號／身高／體重，送出時一律留空
+    NO_HEALTH_INFO: false, // true＝社群日等不收集健康與飲食資訊的活動：不顯示這 4 欄、不檢查、送出時留空（名稱或代碼是社群日、免費場次也會自動排除）
     COUNT_NOTE: '', // 人數選擇旁的提示小字；有填就取代「超過 5 位詢問包團」那句
     MEET: null // 單一集合點的活動：{ time: '09:00', place: 'Roadside parking area at DaPao Climbing Area', note: '…' }；null = 龍洞（龍洞集合／南港接駁）
   }, window.TPF_BOOKING || {});
@@ -225,6 +226,14 @@
       console.error(e);
       grid.innerHTML = '<div class="tpfFallback">' + (e && e.message === 'no sessions' ? 'No dates are open for booking right now. To hear about the next one, message us on ' : 'Contact us for upcoming dates: ') + '<a href="' + esc(CFG.LINE_URL) + '" target="_blank" rel="noopener">LINE →</a>' + (CFG.MEET ? '' : '<br>or book a <a href="#private-group">private trip on your own date</a>') + '</div>';
     });
+  }
+
+  /* 健康與飲食資訊：所有活動必填，社群日除外（與 Code.gs 的 needsHealth_ 相同規則） */
+  var HEALTH_KEYS = ['medical', 'medAllergy', 'otherAllergy', 'dietary'];
+  var HEALTH_LABEL = { medical: 'medical history', medAllergy: 'medication allergies', otherAllergy: 'other / food allergies', dietary: 'dietary preferences' };
+  function needsHealth() {
+    var s = F.s || {};
+    return !(CFG.NO_HEALTH_INFO === true || s.free || CFG.CODE === 'CD' || /社群(攀岩)?日|Community Climb/i.test([CFG.ACTIVITY, CFG.TITLE, s.name, s.nameEn].join('|')));
   }
 
   /* ---------------- 報名狀態 ---------------- */
@@ -474,13 +483,18 @@
       sel(A(i, 'photoConsent'), [['同意', 'Yes, I agree.'], ['不同意', 'No, I do not agree (please explain below).']], p.photoConsent, 'Please select');
     if (p.photoConsent === '不同意') h += '<label class="tpfL">Reason & acceptable conditions <em>*</em> <small>we will remind instructors</small></label>' + inp(A(i, 'photoReason') + ' placeholder="e.g. photos from behind are OK, no face"', p.photoReason);
 
-    /* 健康與經驗 */
-    var hasHealth = p.dietary || p.medical || p.medAllergy || p.otherAllergy || p.exerciseType || p.exerciseFreq || p.experience;
-    h += '<details class="tpfMore"' + (hasHealth ? ' open' : '') + '><summary>Health & experience (optional — please fill in if you have any condition)</summary>' +
-      '<div class="tpfRow wrapS"><div><label class="tpfL">Medical history</label>' + inp(A(i, 'medical') + ' placeholder="e.g. asthma, blood pressure medication"', p.medical) + '</div>' +
-      '<div><label class="tpfL">Medication allergies</label>' + inp(A(i, 'medAllergy'), p.medAllergy) + '</div></div>' +
-      '<div class="tpfRow wrapS"><div><label class="tpfL">Other allergies</label>' + inp(A(i, 'otherAllergy') + ' placeholder="e.g. bee stings, seafood"', p.otherAllergy) + '</div>' +
-      '<div><label class="tpfL">Dietary preferences</label>' + inp(A(i, 'dietary') + ' placeholder="e.g. vegetarian"', p.dietary) + '</div></div>' +
+    /* 健康與飲食資訊（必填，社群日除外） */
+    if (needsHealth()) {
+      h += '<div class="tpfSec">Health &amp; Dietary Information</div><p class="tpfHint">Please fill in every field. Enter "None" if it does not apply.</p>' +
+        '<div class="tpfRow wrapS"><div><label class="tpfL">Medical history <em>*</em></label>' + inp(A(i, 'medical') + ' placeholder="Enter &quot;None&quot; if none; e.g. asthma, blood pressure meds"', p.medical) + '</div>' +
+        '<div><label class="tpfL">Medication allergies <em>*</em></label>' + inp(A(i, 'medAllergy') + ' placeholder="Enter &quot;None&quot; if none; e.g. penicillin, NSAIDs"', p.medAllergy) + '</div></div>' +
+        '<div class="tpfRow wrapS"><div><label class="tpfL">Other / food allergies <em>*</em></label>' + inp(A(i, 'otherAllergy') + ' placeholder="Enter &quot;None&quot; if none; e.g. nuts, seafood, bee stings"', p.otherAllergy) + '</div>' +
+        '<div><label class="tpfL">Dietary preferences <em>*</em></label>' + inp(A(i, 'dietary') + ' placeholder="Enter &quot;None&quot; if none; e.g. vegetarian, no beef"', p.dietary) + '</div></div>';
+    }
+
+    /* 運動與戶外經驗（選填） */
+    var hasHealth = p.exerciseType || p.exerciseFreq || p.experience;
+    h += '<details class="tpfMore"' + (hasHealth ? ' open' : '') + '><summary>Exercise &amp; outdoor experience (optional)</summary>' +
       '<div class="tpfRow wrapS"><div><label class="tpfL">Type of exercise</label>' + inp(A(i, 'exerciseType'), p.exerciseType) + '</div>' +
       '<div><label class="tpfL">Exercise frequency</label>' + inp(A(i, 'exerciseFreq') + ' placeholder="e.g. twice a week"', p.exerciseFreq) + '</div></div>' +
       '<label class="tpfL">Hiking / climbing experience</label>' + inp(A(i, 'experience') + ' placeholder="e.g. none, a few gym bouldering sessions"', p.experience) +
@@ -651,6 +665,12 @@
       if (!CFG.NO_CLIMBING_GEAR && !p.ownHarness && !String(p.weight).trim()) return bad(f('weight'), who + 'Please enter weight (for the harness)');
       if (!p.photoConsent) return bad(f('photoConsent'), who + 'Please answer the photo consent question');
       if (p.photoConsent === '不同意' && !p.photoReason.trim()) return bad(f('photoReason'), who + 'Please briefly explain the reason or what you are comfortable with');
+      if (needsHealth()) { // 回頭客帶入的舊資料若是空的，也要補填
+        for (var h = 0; h < HEALTH_KEYS.length; h++) {
+          var k = HEALTH_KEYS[h];
+          if (!String(p[k] || '').trim()) return bad(f(k), who + 'Please enter ' + HEALTH_LABEL[k] + ' (enter "None" if none)');
+        }
+      }
     }
     return true;
   }
@@ -692,6 +712,7 @@
       photoConsent: p.photoConsent, photoReason: p.photoConsent === '不同意' ? p.photoReason : '',
       dietary: p.dietary, medical: p.medical, medAllergy: p.medAllergy, otherAllergy: p.otherAllergy, exerciseType: p.exerciseType, exerciseFreq: p.exerciseFreq, experience: p.experience };
     if (CFG.NO_CLIMBING_GEAR) Object.assign(o, { height: '', weight: '', shoeSize: '', ownShoes: false, ownHarness: false, ownHelmet: false }); // 回頭客帶入的舊尺寸也不送出
+    HEALTH_KEYS.forEach(function (k) { o[k] = needsHealth() ? String(o[k] || '').trim() : ''; }); // 社群日不收集，回頭客帶入的舊資料也不送出
     if (!p.customerId || p.changeIns) {
       Object.assign(o, { name: p.name.trim(), gender: p.gender, birthday: p.birthday, idType: p.idType, idNo: p.idNo.trim().toUpperCase(),
         nationality: p.idType === 'TW' ? 'Taiwan' : p.nationality.trim(), passport: p.idType === 'TW' ? null : p.passport,

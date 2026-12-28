@@ -22,6 +22,7 @@
     HIDE_PRICE: false, // true＝頁面不顯示任何價格（場次卡片、底部列、接駁加價）
     ALL_NOT_YET: false, // true＝這頁所有站內場次都顯示「報名尚未開始」（官網先上線、還沒接正式後端時用）
     NO_CLIMBING_GEAR: false, // true＝健行等不需要攀岩裝備的活動：不顯示「裝備」區塊、不檢查鞋號／身高／體重，送出時一律留空
+    NO_HEALTH_INFO: false, // true＝社群日等不收集健康與飲食資訊的活動：不顯示這 4 欄、不檢查、送出時留空（名稱或代碼是社群日、免費場次也會自動排除）
     COUNT_NOTE: '', // 人數選擇旁的提示小字；有填就取代「超過 5 位詢問包團」那句
     MEET: null // 單一集合點的活動：{ time: '09:00', place: '大砲岩場路邊停車集合點', note: '…' }；null = 龍洞（龍洞集合／南港接駁）
   }, window.TPF_BOOKING || {});
@@ -224,6 +225,14 @@
       console.error(e);
       grid.innerHTML = '<div class="tpfFallback">' + (e && e.message === 'no sessions' ? '目前沒有開放報名的場次。想知道下一場的時間，歡迎 ' : '請洽詢客服查詢最新場次，') + '<a href="' + esc(CFG.LINE_URL) + '" target="_blank" rel="noopener">LINE 客服 →</a>' + (CFG.MEET ? '' : '<br>或選擇<a href="#private-group">包團，日期由你決定</a>') + '</div>';
     });
+  }
+
+  /* 健康與飲食資訊：所有活動必填，社群日除外（與 Code.gs 的 needsHealth_ 相同規則） */
+  var HEALTH_KEYS = ['medical', 'medAllergy', 'otherAllergy', 'dietary'];
+  var HEALTH_LABEL = { medical: '用藥簡史', medAllergy: '藥物過敏', otherAllergy: '其他過敏／食物過敏', dietary: '飲食偏好' };
+  function needsHealth() {
+    var s = F.s || {};
+    return !(CFG.NO_HEALTH_INFO === true || s.free || CFG.CODE === 'CD' || /社群(攀岩)?日|Community Climb/i.test([CFG.ACTIVITY, CFG.TITLE, s.name, s.nameEn].join('|')));
   }
 
   /* ---------------- 報名狀態 ---------------- */
@@ -473,13 +482,18 @@
       sel(A(i, 'photoConsent'), [['同意', '同意 Yes, I agree.'], ['不同意', '不同意（請於下方說明）No, I do not agree.']], p.photoConsent, '請選擇');
     if (p.photoConsent === '不同意') h += '<label class="tpfL">不同意的原因與可接受的範圍 <em>*</em> <small>我們會請教練多加留意</small></label>' + inp(A(i, 'photoReason') + ' placeholder="例：可以拍背影，不要正臉"', p.photoReason);
 
-    /* 健康與經驗 */
-    var hasHealth = p.dietary || p.medical || p.medAllergy || p.otherAllergy || p.exerciseType || p.exerciseFreq || p.experience;
-    h += '<details class="tpfMore"' + (hasHealth ? ' open' : '') + '><summary>健康與運動經驗（選填，有特殊狀況請一定要填）</summary>' +
-      '<div class="tpfRow wrapS"><div><label class="tpfL">用藥簡史</label>' + inp(A(i, 'medical') + ' placeholder="例：氣喘、高血壓用藥"', p.medical) + '</div>' +
-      '<div><label class="tpfL">藥物過敏</label>' + inp(A(i, 'medAllergy'), p.medAllergy) + '</div></div>' +
-      '<div class="tpfRow wrapS"><div><label class="tpfL">其他過敏</label>' + inp(A(i, 'otherAllergy') + ' placeholder="例：蜂螫、海鮮"', p.otherAllergy) + '</div>' +
-      '<div><label class="tpfL">飲食偏好</label>' + inp(A(i, 'dietary') + ' placeholder="例：素食"', p.dietary) + '</div></div>' +
+    /* 健康與飲食資訊（必填，社群日除外） */
+    if (needsHealth()) {
+      h += '<div class="tpfSec">健康與飲食資訊</div><p class="tpfHint">每一欄都要填，沒有的話請填「無」。</p>' +
+        '<div class="tpfRow wrapS"><div><label class="tpfL">用藥簡史 <em>*</em></label>' + inp(A(i, 'medical') + ' placeholder="無請填「無」；例：氣喘、高血壓用藥"', p.medical) + '</div>' +
+        '<div><label class="tpfL">藥物過敏 <em>*</em></label>' + inp(A(i, 'medAllergy') + ' placeholder="無請填「無」；例：盤尼西林、NSAID"', p.medAllergy) + '</div></div>' +
+        '<div class="tpfRow wrapS"><div><label class="tpfL">其他過敏／食物過敏 <em>*</em></label>' + inp(A(i, 'otherAllergy') + ' placeholder="無請填「無」；例：堅果、海鮮、蜂螫"', p.otherAllergy) + '</div>' +
+        '<div><label class="tpfL">飲食偏好 <em>*</em></label>' + inp(A(i, 'dietary') + ' placeholder="無請填「無」；例：全素、蛋奶素、不吃牛"', p.dietary) + '</div></div>';
+    }
+
+    /* 運動與戶外經驗（選填） */
+    var hasHealth = p.exerciseType || p.exerciseFreq || p.experience;
+    h += '<details class="tpfMore"' + (hasHealth ? ' open' : '') + '><summary>運動與戶外經驗（選填）</summary>' +
       '<div class="tpfRow wrapS"><div><label class="tpfL">平常從事哪些運動</label>' + inp(A(i, 'exerciseType'), p.exerciseType) + '</div>' +
       '<div><label class="tpfL">運動習慣</label>' + inp(A(i, 'exerciseFreq') + ' placeholder="例：每週 2 次"', p.exerciseFreq) + '</div></div>' +
       '<label class="tpfL">登山／攀岩經驗</label>' + inp(A(i, 'experience') + ' placeholder="例：完全沒有、岩館抱石數次"', p.experience) +
@@ -650,6 +664,12 @@
       if (!CFG.NO_CLIMBING_GEAR && !p.ownHarness && !String(p.weight).trim()) return bad(f('weight'), who + '請填寫體重（準備吊帶用）');
       if (!p.photoConsent) return bad(f('photoConsent'), who + '請選擇是否同意照片用於宣傳');
       if (p.photoConsent === '不同意' && !p.photoReason.trim()) return bad(f('photoReason'), who + '請簡單說明不同意的原因或可接受的範圍');
+      if (needsHealth()) { // 回頭客帶入的舊資料若是空的，也要補填
+        for (var h = 0; h < HEALTH_KEYS.length; h++) {
+          var k = HEALTH_KEYS[h];
+          if (!String(p[k] || '').trim()) return bad(f(k), who + '請填寫' + HEALTH_LABEL[k] + '（無請填「無」）');
+        }
+      }
     }
     return true;
   }
@@ -691,6 +711,7 @@
       photoConsent: p.photoConsent, photoReason: p.photoConsent === '不同意' ? p.photoReason : '',
       dietary: p.dietary, medical: p.medical, medAllergy: p.medAllergy, otherAllergy: p.otherAllergy, exerciseType: p.exerciseType, exerciseFreq: p.exerciseFreq, experience: p.experience };
     if (CFG.NO_CLIMBING_GEAR) Object.assign(o, { height: '', weight: '', shoeSize: '', ownShoes: false, ownHarness: false, ownHelmet: false }); // 回頭客帶入的舊尺寸也不送出
+    HEALTH_KEYS.forEach(function (k) { o[k] = needsHealth() ? String(o[k] || '').trim() : ''; }); // 社群日不收集，回頭客帶入的舊資料也不送出
     if (!p.customerId || p.changeIns) {
       Object.assign(o, { name: p.name.trim(), gender: p.gender, birthday: p.birthday, idType: p.idType, idNo: p.idNo.trim().toUpperCase(),
         nationality: p.idType === 'TW' ? '中華民國（台灣）' : p.nationality.trim(), passport: p.idType === 'TW' ? null : p.passport,
