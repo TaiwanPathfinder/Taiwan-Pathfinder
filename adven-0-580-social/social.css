@@ -45,3 +45,35 @@
     .soTable td{border:0;padding:1px 4px}
     .soTable td:nth-child(3){color:#666;font-size:14px}
 }
+/* 主視覺左側：標籤、引言、亮點、價格、按鈕，統一靠左 */
+.soHero{gap:34px}
+.soHero .adventureHeadText{width:39%;margin-right:0;text-align:left}
+.soHero .adventureHeadText h1{font-size:32px;line-height:1.25;text-align:left;color:#2b2119;margin:0}
+.soHero .adventureHeadText p{margin-left:0;margin-right:0}
+.soHero ul{list-style:none;margin:0;padding:0}
+.soHero .soBadges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.soBadges li{background:#fffaf0;border:1px solid #e3b98a;border-radius:999px;padding:5px 12px;font-size:13px;line-height:1.4;font-weight:bold;color:#8f2d09}
+.soHero .adventureHeadText .soLead{font-size:16px;line-height:1.7;color:#4a3a2b;margin-top:12px;text-wrap:pretty}
+.soHero .soPoints{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.soPoints li{position:relative;padding-left:24px;font-size:15px;line-height:1.6;color:#3a2e23}
+.soPoints li:before{content:"";position:absolute;left:4px;top:.42em;width:6px;height:11px;border:solid #b3390c;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.soHeroPrice{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:20px}
+.soHero .adventureHeadText #tpfHeroPrice{font-size:32px;line-height:1.15;font-weight:900;color:#2b2119;margin:0}
+.soHeroPrice del{font-size:15px;color:#7d7265;text-decoration:line-through}
+.soHero .adventureHeadText p.tpfHeroPriceNote{font-size:13px;line-height:1.5;text-align:left;margin:4px 0 0}
+.soHeroCta{display:inline-block;margin-top:16px;padding:14px 46px;border-radius:999px;background:#b3390c;color:#fff;font-size:18px;line-height:1.2;font-weight:bold;text-align:center;text-decoration:none;box-shadow:0 4px 12px #b3390c4d;transition:background .2s,box-shadow .2s,transform .2s}
+.soHeroCta:hover{background:#942e08;color:#fff;box-shadow:0 6px 16px #b3390c66;transform:translateY(-2px)}
+.soHeroCta:focus-visible{outline:3px solid #2b2119;outline-offset:3px}
+.soHero .thumbnails{scrollbar-width:none;-ms-overflow-style:none}
+.soHero .thumbnails::-webkit-scrollbar{display:none}
+@media (max-width:992px){
+    .soHero{gap:24px}
+    .soHero .adventureHeadText{width:88%}
+}
+@media (max-width:767px){
+    .soHero .adventureHeadText h1{font-size:27px}
+    .soHero .adventureHeadText #tpfHeroPrice{font-size:28px}
+    .soHeroPrice{column-gap:9px}
+    .soHeroPrice del{font-size:14px}
+    .soHeroCta{display:block;padding:15px 20px}
+}
