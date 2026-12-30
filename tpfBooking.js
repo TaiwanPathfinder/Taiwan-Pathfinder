@@ -103,7 +103,10 @@
     get: function (q, retried) {
       var u = new URL(CFG.API_URL);
       Object.keys(q).forEach(function (k) { u.searchParams.set(k, q[k]); });
-      return fetch(u).then(function (r) { return r.json(); }).catch(function (err) {
+      // 查價最多等 10 秒：Google 偶爾會卡住，逾時就中斷並走下面的自動重試；其他動作不設限
+      var ac = q.action === 'quote' && window.AbortController ? new AbortController() : null;
+      var tm = ac && setTimeout(function () { ac.abort(); }, 10000);
+      return fetch(u, ac ? { signal: ac.signal } : {}).then(function (r) { return r.json(); }).then(function (r) { clearTimeout(tm); return r; }, function (e) { clearTimeout(tm); throw e; }).catch(function (err) {
         if (retried) throw err; // Apps Script 偶爾回應失敗：1.5 秒後自動重試一次
         return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return api.get(q, true); });
       });
