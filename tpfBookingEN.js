@@ -303,22 +303,35 @@
   function localQuote() {
     var t = F.s && F.s.priceTable && F.s.priceTable[F.count - 1];
     if (!t || F.code) return null;
+    if (t.payOnly && F.payMethod && t.payOnly !== F.payMethod) return null; // 這個價格限另一種付款方式：交給後端重算
     var sh = F.meet === 'shuttle' ? (F.s.shuttle || 0) : 0;
     return { ok: true, base: F.s.basePrice, perPerson: t.perPerson, autoLabel: t.autoLabel, code: '', codeOk: null, codeMsg: '', floorApplied: !!t.floorApplied,
       shuttlePer: sh, count: F.count, total: (t.perPerson + sh) * F.count, local: true };
   }
-  function requote() {
+  /* 試算中：按鈕停用並顯示「計算中」，避免重複按 */
+  function quoting(on) {
+    var b = $('#tpfCodeApply'), m = $('#tpfCodeMsg');
+    if (b) { b.disabled = on; b.textContent = on ? 'Checking…' : 'Apply'; }
+    if (on && m && F.code) { m.className = 'tpfHint'; m.innerHTML = '<span class="tpfSpin" aria-hidden="true"></span>Checking…'; }
+  }
+  /* wait：人數、集合方式可能連續點，等 250ms 再送；套用優惠碼、換付款方式立刻送 */
+  function requote(wait) {
     clearTimeout(qTimer);
     var lq = localQuote();
-    if (lq) { ++qSeq; F.quote = lq; renderSum(); if (F.step === 3) renderPriceBox(); return; }
+    if (lq) { ++qSeq; F.quote = lq; quoting(false); renderSum(); if (F.step === 3) renderPriceBox(); return; }
+    quoting(true);
     var seq = ++qSeq, want = F.count; // 只採用最後一次試算的結果，避免舊回應蓋掉新金額
-    qTimer = setTimeout(function () {
-      api.get({ action: 'quote', lang: CFG.LANG, session: F.s.id, count: F.count, meet: F.meet, code: F.code }).then(function (r) {
+    var send = function () {
+      api.get({ action: 'quote', lang: CFG.LANG, session: F.s.id, count: F.count, meet: F.meet, code: F.code, payMethod: F.payMethod }).then(function (r) {
         if (seq !== qSeq || want !== F.count) return;
+        quoting(false);
         if (r.ok) { F.quote = r; renderSum(); if (F.step === 3) renderPriceBox(); }
-      });
-    }, 250);
+        else quoteFail(r.error);
+      }).catch(function () { if (seq === qSeq) { quoting(false); quoteFail(''); } });
+    };
+    if (wait) qTimer = setTimeout(send, 250); else send();
   }
+  function quoteFail(msg) { var m = F.step === 3 && F.code && $('#tpfCodeMsg'); if (m) { m.textContent = msg || 'Could not update the price — please tap “Apply” to try again'; m.className = 'tpfHint err'; } }
   function renderSum() {
     var q = F.quote;
     if (F.mode === 'book' && q && !F.done && q.count != null && Number(q.count) !== F.count) { $('#tpfSum').innerHTML = '<small>Calculating…</small>'; return; }
@@ -781,7 +794,7 @@
       var em = F.email, pm = (F.done && F.done.payMethod === 'PayPal') ? 'PayPal' : 'Bank transfer';
       openPayReport(t.getAttribute('data-tpf-paynow')); F.email = em; F.method = pm; render(); return;
     }
-    if (t.hasAttribute('data-tpf-cnt')) { F.count = Math.max(1, Math.min(F.s.maxPerBooking, F.count + Number(t.getAttribute('data-tpf-cnt')))); render(); requote(); return; }
+    if (t.hasAttribute('data-tpf-cnt')) { F.count = Math.max(1, Math.min(F.s.maxPerBooking, F.count + Number(t.getAttribute('data-tpf-cnt')))); render(); requote(true); return; }
     if (t.id === 'tpfBack') { F.step--; render(); return; }
     if (t.id === 'tpfNext') {
       if (F.busy) return;
@@ -825,8 +838,8 @@
   }
   function onChange(e) {
     var t = e.target;
-    if (t.name === 'tpfMeet') { F.meet = t.value; render(); requote(); return; }
-    if (t.name === 'tpfPayM') { F.payMethod = t.value; F.message = $('#tpfMsg').value; F.agree = $('#tpfAgree').checked; F.save = $('#tpfSave').checked; render(); return; }
+    if (t.name === 'tpfMeet') { F.meet = t.value; render(); requote(true); return; }
+    if (t.name === 'tpfPayM') { F.payMethod = t.value; F.code = $('#tpfCodeIn').value.trim().toUpperCase(); F.message = $('#tpfMsg').value; F.agree = $('#tpfAgree').checked; F.save = $('#tpfSave').checked; render(); requote(); return; } // 付款方式會影響優惠碼：重新試算
     if (t.name === 'tpfPayR') { F.method = t.value; render(); return; }
     if (t.id === 'tpfAgree') { F.agree = t.checked; return; }
     if (t.id === 'tpfSave') { F.save = t.checked; return; }
