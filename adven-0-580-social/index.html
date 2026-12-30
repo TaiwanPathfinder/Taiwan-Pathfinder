@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="/longdongTest.css?v=2">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/tpfBooking.css?v=0331c">
-    <link rel="stylesheet" href="/adven-0-580-social/social.css?v=3">
+    <link rel="stylesheet" href="/adven-0-580-social/social.css?v=4">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDR9E7XZP0"></script>
     <script>
@@ -30,7 +30,7 @@
     </script>
 </head>
 
-<body>
+<body class="so0580">
     <div class="Wrap">
         <div class="StickyTop">
         <div class="Header">
@@ -93,22 +93,22 @@
             <div class="adventureHeadGallery">
                 <div class="main-image">
                     <img width="1280" height="960" id="current" src="/adventurepics/0-580-social/0580s-1.jpg" alt="A group of friends at the Hill of No Return">
-                    <button class="arrow left" onclick="prevImage()">&#10094;</button>
-                    <button class="arrow right" onclick="nextImage()">&#10095;</button>
+                    <button type="button" class="arrow left" aria-label="Previous photo" onclick="prevImage()">&#10094;</button>
+                    <button type="button" class="arrow right" aria-label="Next photo" onclick="nextImage()">&#10095;</button>
                 </div>
                 <div class="thumbnails" id="thumbnailContainer">
-                    <img loading="lazy" width="1280" height="960" src="/adventurepics/0-580-social/0580s-1.jpg" alt="A group of friends at the Hill of No Return" onclick="changeImage(0)">
-                    <img loading="lazy" width="964" height="1280" src="/adventurepics/0-580-social/0580s-10.jpg" alt="Mountains and sea through a heart-shaped rock window" onclick="changeImage(1)">
-                    <img loading="lazy" width="1108" height="1477" src="/adventurepics/0-580-social/0580s-9.jpg" alt="Friends posing together between the mountains and the sea" onclick="changeImage(2)">
-                    <img loading="lazy" width="1280" height="960" src="/adventurepics/0-580-social/0580s-11.jpg" alt="Group photo at the Golden Waterfall" onclick="changeImage(3)">
-                    <img loading="lazy" width="1280" height="964" src="/adventurepics/0-580-social/0580s-2.jpg" alt="Mountain and ocean views along the way" onclick="changeImage(4)">
-                    <img loading="lazy" width="1280" height="964" src="/adventurepics/0-580-social/0580s-12.jpg" alt="Sunlit ridges and the sea" onclick="changeImage(5)">
-                    <img loading="lazy" width="964" height="1280" src="/adventurepics/0-580-social/0580s-3.jpg" alt="A heart-shaped tunnel exit along the way" onclick="changeImage(6)">
-                    <img loading="lazy" width="900" height="1200" src="/adventurepics/0-580-social/0580s-13.jpg" alt="Friends peeking out on a leafy trail" onclick="changeImage(7)">
-                    <img loading="lazy" width="1600" height="1201" src="/adventurepics/0-580-social/0580s-14.jpg" alt="Resting by old wooden posts along the trail" onclick="changeImage(8)">
-                    <img loading="lazy" width="1280" height="964" src="/adventurepics/0-580-social/0580s-6.jpg" alt="Mining ruins overlooking the Pacific" onclick="changeImage(9)">
-                    <img loading="lazy" width="964" height="1280" src="/adventurepics/0-580-social/0580s-7.jpg" alt="Orange rock of the Hill of No Return above the sea" onclick="changeImage(10)">
-                    <img loading="lazy" width="1280" height="964" src="/adventurepics/0-580-social/0580s-8.jpg" alt="Tofu pudding together after the hike in Jinguashi" onclick="changeImage(11)">
+                    <img loading="lazy" width="320" height="240" src="/adventurepics/0-580-social/thumb/0580s-1.jpg" alt="A group of friends at the Hill of No Return" onclick="changeImage(0)">
+                    <img loading="lazy" width="240" height="319" src="/adventurepics/0-580-social/thumb/0580s-10.jpg" alt="Mountains and sea through a heart-shaped rock window" onclick="changeImage(1)">
+                    <img loading="lazy" width="240" height="320" src="/adventurepics/0-580-social/thumb/0580s-9.jpg" alt="Friends posing together between the mountains and the sea" onclick="changeImage(2)">
+                    <img loading="lazy" width="320" height="240" src="/adventurepics/0-580-social/thumb/0580s-11.jpg" alt="Group photo at the Golden Waterfall" onclick="changeImage(3)">
+                    <img loading="lazy" width="319" height="240" src="/adventurepics/0-580-social/thumb/0580s-2.jpg" alt="Mountain and ocean views along the way" onclick="changeImage(4)">
+                    <img loading="lazy" width="319" height="240" src="/adventurepics/0-580-social/thumb/0580s-12.jpg" alt="Sunlit ridges and the sea" onclick="changeImage(5)">
+                    <img loading="lazy" width="240" height="319" src="/adventurepics/0-580-social/thumb/0580s-3.jpg" alt="A heart-shaped tunnel exit along the way" onclick="changeImage(6)">
+                    <img loading="lazy" width="240" height="320" src="/adventurepics/0-580-social/thumb/0580s-13.jpg" alt="Friends peeking out on a leafy trail" onclick="changeImage(7)">
+                    <img loading="lazy" width="320" height="240" src="/adventurepics/0-580-social/thumb/0580s-14.jpg" alt="Resting by old wooden posts along the trail" onclick="changeImage(8)">
+                    <img loading="lazy" width="319" height="240" src="/adventurepics/0-580-social/thumb/0580s-6.jpg" alt="Mining ruins overlooking the Pacific" onclick="changeImage(9)">
+                    <img loading="lazy" width="240" height="319" src="/adventurepics/0-580-social/thumb/0580s-7.jpg" alt="Orange rock of the Hill of No Return above the sea" onclick="changeImage(10)">
+                    <img loading="lazy" width="319" height="240" src="/adventurepics/0-580-social/thumb/0580s-8.jpg" alt="Tofu pudding together after the hike in Jinguashi" onclick="changeImage(11)">
                 </div>
             </div>
         </div>
@@ -116,9 +116,11 @@
         <div class="adventureIntroduction">
             <div class="advenIntroText">
                 <h2>Introduction</h2>
-                <p class="advenIntroTextp">This is a mountain-and-sea hiking day for people who love the outdoors, want to meet like-minded friends, and enjoy practicing Chinese and English naturally. Come on your own, bring a friend, or join with international friends, and get to know new people as you walk and talk.</p>
+                <p class="advenIntroTextp">This is a mountain-and-sea hiking day for people who love the outdoors, want to meet like-minded friends, and enjoy practicing Chinese and English naturally.</p>
+                <p class="advenIntroTextp">Come on your own, bring a friend, or join with international friends, and get to know new people as you walk and talk.</p>
                 <p class="advenIntroTextp">Bring one food you love and a postcard: a snack you brought back from a trip, the biscuits you always have too many of at home, a treat you've loved since childhood, or a hidden gem you recently discovered.</p>
-                <p class="advenIntroTextp">We'll meet at Ruifang Station and head to the Shuinandong trailhead together, then walk from sea level up into the hills of Jinguashi, past old mining and cableway remains with beautiful mountain and ocean views. Along the way we'll share food, share stories, and finish by exchanging postcards, and hopefully leave with a few new friends.</p>
+                <p class="advenIntroTextp">We'll meet at Ruifang Station and head to the Shuinandong trailhead together, then walk from sea level up into the hills of Jinguashi, past old mining and cableway remains with beautiful mountain and ocean views.</p>
+                <p class="advenIntroTextp">Along the way we'll share food, share stories, and finish by exchanging postcards, and hopefully leave with a few new friends.</p>
                 <p class="advenIntroTextp">Give yourself a different kind of Sunday this Valentine's Day.</p>
 
                 <h2>Highlights</h2>
@@ -189,25 +191,93 @@
 
         <!-- 分頁籤 -->
         <div class="adventureDetail" id="ldTabs">
-            <div class="tab-buttons">
-                <button class="active" onclick="showTab(0)">Meeting Point</button>
-                <button onclick="showTab(1)">What's Included</button>
-                <button onclick="showTab(2)">Safety Policy</button>
-                <button onclick="showTab(3)">Itinerary</button>
-                <button onclick="showTab(4)">Pre-Trip Notice</button>
-                <button onclick="showTab(5)">Cancellation Policy</button>
+            <div class="tab-buttons" role="tablist" aria-label="Event information">
+                <button type="button" role="tab" id="soTab0" aria-controls="soPanel0" aria-selected="true" class="active" onclick="showTab(0)">Itinerary</button>
+                <button type="button" role="tab" id="soTab1" aria-controls="soPanel1" aria-selected="false" tabindex="-1" onclick="showTab(1)">What's Included</button>
+                <button type="button" role="tab" id="soTab2" aria-controls="soPanel2" aria-selected="false" tabindex="-1" onclick="showTab(2)">Safety Policy</button>
+                <button type="button" role="tab" id="soTab3" aria-controls="soPanel3" aria-selected="false" tabindex="-1" onclick="showTab(3)">Pre-Trip Notice</button>
+                <button type="button" role="tab" id="soTab4" aria-controls="soPanel4" aria-selected="false" tabindex="-1" onclick="showTab(4)">Cancellation Policy</button>
             </div>
 
-            <!-- 1. 集合地點 -->
-            <div class="tab-content active">
-                <div class="ldMeetGrid">
-                    <div class="ldMeetCard"><h3>Meeting point</h3><p>08:20 at Ruifang Station</p></div>
-                    <div class="ldMeetCard"><h3>Transportation</h3><p>Transportation from Ruifang to Shuinandong: we'll take local public transit first (about NT$15 per person); if it's full or not running, we'll share a taxi instead (about NT$100 per person). This cost is not included in the event price and is paid or split on site.</p></div>
-                </div>
+            <!-- 1. 時程表 -->
+            <div class="tab-content active" role="tabpanel" id="soPanel0" aria-labelledby="soTab0" tabindex="0">
+                <div class="ldSubHeading">Schedule (times may change depending on the route and transit times)</div>
+                <ol class="soTl">
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 00-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Meet at Ruifang Station</h3>
+                            <p class="soStopTags"><span>08:20</span> <span>Meeting point</span></p>
+                            <p>Meet at Ruifang Station, pick up your food story card and name tag</p>
+                        </div>
+                    </li>
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 20c.3-2 1.7-3.5 4-3.8"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Icebreaker</h3>
+                            <p class="soStopTags"><span>Meet new friends</span></p>
+                            <p>Meet your guides and new friends, and ease into a day of hiking and language exchange between the mountains and the sea</p>
+                        </div>
+                    </li>
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 11h14M8 17v3M16 17v3"/><path d="M8.5 14h.01M15.5 14h.01"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Head to the Shuinandong trailhead</h3>
+                            <p class="soStopTags"><span>Around 09:30</span> <span>Transportation / hiking</span></p>
+                            <p>Head to Shuinandong together and start hiking around 09:30</p>
+                            <p><strong>Transportation from Ruifang to Shuinandong: </strong>we'll take local public transit first (about NT$15 per person); if it's full or not running, we'll share a taxi instead (about NT$100 per person). This cost is not included in the event price and is paid or split on site.</p>
+                        </div>
+                    </li>
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Hill of No Return</h3>
+                            <p class="soStopTags"><span>Language exchange</span></p>
+                            <p>Short paired introductions, with a few rounds to meet different people</p>
+                            <div class="soStopPics">
+                                <img loading="lazy" width="1280" height="960" src="/adventurepics/0-580-social/0580s-1.jpg" alt="A group of friends at the Hill of No Return">
+                                <img loading="lazy" width="964" height="1280" src="/adventurepics/0-580-social/0580s-7.jpg" alt="Orange rock of the Hill of No Return above the sea">
+                                <img loading="lazy" width="1280" height="964" src="/adventurepics/0-580-social/0580s-2.jpg" alt="Mountain and ocean views along the way">
+                            </div>
+                        </div>
+                    </li>
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 01-16 0z"/><path d="M8 20h8"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Platform below the cableway</h3>
+                            <p class="soStopTags"><span>Food sharing</span></p>
+                            <p>Everyone introduces what they brought, then we share and chat</p>
+                        </div>
+                    </li>
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Chat and take photos along the way</h3>
+                            <p class="soStopTags"><span>Language exchange</span> <span>Photos</span></p>
+                            <p>Chat in changing small groups and take photos along the way</p>
+                        </div>
+                    </li>
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M12 9v6M15 9h3v3h-3zM6 10h3M6 13h3"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Exchange and write postcards</h3>
+                            <p class="soStopTags"><span>Near the end</span></p>
+                            <p>Find a quiet spot toward Jinguashi to exchange and write postcards</p>
+                        </div>
+                    </li>
+                    <li class="soStop">
+                        <span class="soNode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg></span>
+                        <div class="soStopBody">
+                            <h3>Finish in Jinguashi</h3>
+                            <p class="soStopTags"><span>Finish</span></p>
+                            <p>Optional tofu pudding together (pay for your own)</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
 
             <!-- 2. 價格包含 -->
-            <div class="tab-content">
+            <div class="tab-content" role="tabpanel" id="soPanel1" aria-labelledby="soTab1" tabindex="0">
                 <div class="ldIncludesList">
                     <h4>Included</h4>
                     <ul>
@@ -220,7 +290,7 @@
                 <div class="soExc"><div class="ldIncludesList">
                     <h4>Not included</h4>
                     <ul>
-                        <li>Transportation from Ruifang to Shuinandong: we'll take local public transit first (about NT$15 per person); if it's full or not running, we'll share a taxi instead (about NT$100 per person). This cost is not included in the event price and is paid or split on site.</li>
+                        <li>Transportation from Ruifang to Shuinandong: local public transit (about NT$15 per person) or a shared taxi (about NT$100 per person), paid or split on site</li>
                         <li>The food you bring to share</li>
                         <li>Personal expenses such as tofu pudding in Jinguashi</li>
                     </ul>
@@ -228,7 +298,7 @@
             </div>
 
             <!-- 3. 安全保證 -->
-            <div class="tab-content">
+            <div class="tab-content" role="tabpanel" id="soPanel2" aria-labelledby="soTab2" tabindex="0">
                 <div class="ldSafetyGrid">
                     <div class="ldSafetyItem"><div class="ldSafetyIcon">✓</div><div class="ldSafetyText"><p>2 bilingual (Chinese–English) guides</p></div></div>
                     <div class="ldSafetyItem"><div class="ldSafetyIcon">✓</div><div class="ldSafetyText"><p>Activity insurance</p></div></div>
@@ -237,23 +307,8 @@
                 </div>
             </div>
 
-            <!-- 4. 時程表 -->
-            <div class="tab-content">
-                <div class="ldSubHeading">Schedule (times may change depending on the route and transit times)</div>
-                <div class="ldTimeline">
-                    <div class="ldTimelineRow"><div class="ldTimelineTime">08:20</div><div class="ldTimelineDesc">Meet at Ruifang Station, pick up your food story card and name tag</div></div>
-                    <div class="ldTimelineRow"><div class="ldTimelineDesc">Icebreaker: meet your guides and new friends, and ease into a day of hiking and language exchange between the mountains and the sea</div></div>
-                    <div class="ldTimelineRow"><div class="ldTimelineDesc">Head to Shuinandong together and start hiking around 09:30</div></div>
-                    <div class="ldTimelineRow"><div class="ldTimelineDesc">Hill of No Return: short paired introductions, with a few rounds to meet different people</div></div>
-                    <div class="ldTimelineRow"><div class="ldTimelineDesc">Platform below the cableway: food sharing, everyone introduces what they brought, then we share and chat</div></div>
-                    <div class="ldTimelineRow"><div class="ldTimelineDesc">Chat in changing small groups and take photos along the way</div></div>
-                    <div class="ldTimelineRow"><div class="ldTimelineDesc">Near the end: find a quiet spot toward Jinguashi to exchange and write postcards</div></div>
-                    <div class="ldTimelineRow"><div class="ldTimelineDesc">Finish in Jinguashi, with optional tofu pudding together (pay for your own)</div></div>
-                </div>
-            </div>
-
-            <!-- 5. 行前須知 -->
-            <div class="tab-content">
+            <!-- 4. 行前須知 -->
+            <div class="tab-content" role="tabpanel" id="soPanel3" aria-labelledby="soTab3" tabindex="0">
                 <div class="ldSubHeading">Things to know</div>
                 <div class="ldNotesList">
                     <p>The pace is relaxed, but you should be comfortable walking on mountain trails for 3–4 hours.</p>
@@ -266,8 +321,8 @@
                 </div>
             </div>
 
-            <!-- 6. 退費政策 -->
-            <div class="tab-content soLink">
+            <!-- 5. 退費政策 -->
+            <div class="tab-content soLink" role="tabpanel" id="soPanel4" aria-labelledby="soTab4" tabindex="0">
                 <div class="ldSubHeading">Minimum group size</div>
                 <div class="ldNotesList">
                     <p>A minimum of 16 participants is required. If the minimum is not reached and the event does not run, you may choose a free reschedule, or a refund minus a 5% administrative fee.</p>
@@ -294,46 +349,46 @@
                 <h2>FAQ</h2>
                 <div class="ldFaqList">
                     <div class="ldFaqItem">
-                        <button type="button" class="ldFaqQuestion" onclick="toggleFaq(this)">
+                        <button type="button" class="ldFaqQuestion" aria-expanded="false" aria-controls="soFaq1" onclick="toggleFaq(this)">
                             <span>How do I get back to Taipei or Ruifang from Jinguashi after the hike?</span>
-                            <span class="ldFaqArrow">＋</span>
+                            <span class="ldFaqArrow" aria-hidden="true">＋</span>
                         </button>
-                        <div class="ldFaqAnswer"><p>From near the finish point in Jinguashi, you can take local public transit back to Ruifang Station and change to a train, or take a direct public route to Taipei (such as 1062 or 965). Our guides will point you to the right stop, and people often travel back together.</p></div>
+                        <div class="ldFaqAnswer" id="soFaq1"><p>From near the finish point in Jinguashi, you can take local public transit back to Ruifang Station and change to a train, or take a direct public route to Taipei (such as 1062 or 965). Our guides will point you to the right stop, and people often travel back together.</p></div>
                     </div>
                     <div class="ldFaqItem">
-                        <button type="button" class="ldFaqQuestion" onclick="toggleFaq(this)">
+                        <button type="button" class="ldFaqQuestion" aria-expanded="false" aria-controls="soFaq2" onclick="toggleFaq(this)">
                             <span>Is there somewhere to leave luggage? Are there restrooms along the way?</span>
-                            <span class="ldFaqArrow">＋</span>
+                            <span class="ldFaqArrow" aria-hidden="true">＋</span>
                         </button>
-                        <div class="ldFaqAnswer"><p>Ruifang Station has paid lockers, and we recommend hiking with just a small daypack. There are restrooms at Ruifang Station, the Shuinandong trailhead and the finish point in Jinguashi, but none along the trail, so we'll remind everyone to go before we start.</p></div>
+                        <div class="ldFaqAnswer" id="soFaq2"><p>Ruifang Station has paid lockers, and we recommend hiking with just a small daypack. There are restrooms at Ruifang Station, the Shuinandong trailhead and the finish point in Jinguashi, but none along the trail, so we'll remind everyone to go before we start.</p></div>
                     </div>
                     <div class="ldFaqItem">
-                        <button type="button" class="ldFaqQuestion" onclick="toggleFaq(this)">
+                        <button type="button" class="ldFaqQuestion" aria-expanded="false" aria-controls="soFaq3" onclick="toggleFaq(this)">
                             <span>I don't hike much. Do I need hiking boots, and what should I bring?</span>
-                            <span class="ldFaqArrow">＋</span>
+                            <span class="ldFaqArrow" aria-hidden="true">＋</span>
                         </button>
-                        <div class="ldFaqAnswer"><p>You don't need heavy gear, but the route includes steps and dirt-and-gravel trails, so please wear sports or hiking shoes with good grip (no flat canvas shoes or slippers). We suggest bringing 1–1.5 L of water, a windproof jacket, rain gear, sun protection and a few snacks for yourself.</p></div>
+                        <div class="ldFaqAnswer" id="soFaq3"><p>You don't need heavy gear, but the route includes steps and dirt-and-gravel trails, so please wear sports or hiking shoes with good grip (no flat canvas shoes or slippers). We suggest bringing 1–1.5 L of water, a windproof jacket, rain gear, sun protection and a few snacks for yourself.</p></div>
                     </div>
                     <div class="ldFaqItem">
-                        <button type="button" class="ldFaqQuestion" onclick="toggleFaq(this)">
+                        <button type="button" class="ldFaqQuestion" aria-expanded="false" aria-controls="soFaq4" onclick="toggleFaq(this)">
                             <span>Will the hike go ahead if it rains? When will I know if it is cancelled?</span>
-                            <span class="ldFaqArrow">＋</span>
+                            <span class="ldFaqArrow" aria-hidden="true">＋</span>
                         </button>
-                        <div class="ldFaqAnswer"><p>In light drizzle, we'll go ahead or adjust the route depending on trail safety on the day, so please be sure to bring rain gear. If bad weather would affect safety or the experience, we'll let you know by email and LINE no later than 3 days before departure that the event is cancelled or rescheduled.</p></div>
+                        <div class="ldFaqAnswer" id="soFaq4"><p>In light drizzle, we'll go ahead or adjust the route depending on trail safety on the day, so please be sure to bring rain gear. If bad weather would affect safety or the experience, we'll let you know by email and LINE no later than 3 days before departure that the event is cancelled or rescheduled.</p></div>
                     </div>
                     <div class="ldFaqItem">
-                        <button type="button" class="ldFaqQuestion" onclick="toggleFaq(this)">
+                        <button type="button" class="ldFaqQuestion" aria-expanded="false" aria-controls="soFaq5" onclick="toggleFaq(this)">
                             <span>What if I'm vegetarian, or have food allergies or dietary restrictions?</span>
-                            <span class="ldFaqArrow">＋</span>
+                            <span class="ldFaqArrow" aria-hidden="true">＋</span>
                         </button>
-                        <div class="ldFaqAnswer"><p>After you register, we'll ask everyone what food they plan to bring and what allergens it contains, and items on the sharing table will be clearly labeled, so you can choose what suits you. We also suggest bringing enough snacks and water for your own needs.</p></div>
+                        <div class="ldFaqAnswer" id="soFaq5"><p>After you register, we'll ask everyone what food they plan to bring and what allergens it contains, and items on the sharing table will be clearly labeled, so you can choose what suits you. We also suggest bringing enough snacks and water for your own needs.</p></div>
                     </div>
                     <div class="ldFaqItem">
-                        <button type="button" class="ldFaqQuestion" onclick="toggleFaq(this)">
+                        <button type="button" class="ldFaqQuestion" aria-expanded="false" aria-controls="soFaq6" onclick="toggleFaq(this)">
                             <span>Something came up after I booked. Can I transfer my spot to a friend?</span>
-                            <span class="ldFaqArrow">＋</span>
+                            <span class="ldFaqArrow" aria-hidden="true">＋</span>
                         </button>
-                        <div class="ldFaqAnswer"><p>Yes. Please contact us on our official LINE (<a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a>) no later than 3 days before departure so we can update the insurance and participant details. If you need to cancel for a refund, our cancellation policy applies.</p></div>
+                        <div class="ldFaqAnswer" id="soFaq6"><p>Yes. Please contact us on our official LINE (<a href="https://lin.ee/D1jlWHsF" target="_blank" rel="noopener">@254yakyj</a>) no later than 3 days before departure so we can update the insurance and participant details. If you need to cancel for a refund, our cancellation policy applies.</p></div>
                     </div>
                 </div>
             </div>
@@ -452,11 +507,13 @@
 <script>
   // Tab switching
   function showTab(index) {
-    const buttons = document.querySelectorAll(".tab-buttons button");
-    const contents = document.querySelectorAll(".tab-content");
+    const buttons = document.querySelectorAll("#ldTabs .tab-buttons button");
+    const contents = document.querySelectorAll("#ldTabs .tab-content");
 
     buttons.forEach((btn, i) => {
       btn.classList.toggle("active", i === index);
+            btn.setAttribute("aria-selected", i === index);
+            btn.tabIndex = i === index ? 0 : -1;
     });
 
     contents.forEach((content, i) => {
@@ -464,12 +521,23 @@
     });
   }
 
+    // 鍵盤操作：左右方向鍵、Home、End
+    document.querySelector("#ldTabs .tab-buttons").addEventListener("keydown", function (e) {
+        const tabs = Array.from(this.querySelectorAll("button"));
+        const now = tabs.indexOf(document.activeElement);
+        const to = { ArrowRight: (now + 1) % tabs.length, ArrowLeft: (now - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+        if (now < 0 || to === undefined) return;
+        e.preventDefault();
+        showTab(to);
+        tabs[to].focus();
+    });
 </script>
 <script>
   // 常見問題：點標題展開／收合
   function toggleFaq(btn) {
     const open = btn.closest(".ldFaqItem").classList.toggle("open");
-    btn.querySelector(".ldFaqArrow").textContent = open ? "－" : "＋";
+    btn.setAttribute("aria-expanded", open);
+        btn.querySelector(".ldFaqArrow").textContent = open ? "－" : "＋";
   }
 </script>
 <script>
@@ -490,8 +558,8 @@
     NO_CLIMBING_GEAR: true, // 健行活動：不問鞋號／身高／體重
     COUNT_NOTE: "Max 2 people per booking. For groups of 3 or more, simply book in pairs (e.g., 3 people = one booking of 2 + one of 1; 4 people = two bookings of 2) and note your friends' names in the remarks."
   };
-  // 報名視窗的「退費政策」：切到第 6 個分頁
-  window.openRefundTab = function () { showTab(5); };
+  // 報名視窗的「退費政策」：切到第 5 個分頁
+  window.openRefundTab = function () { showTab(4); };
 </script>
 <script src="/tpfBookingEN.js?v=0333"></script>
 <script src="/marquee.js" defer></script>

@@ -77,3 +77,150 @@
     .soHeroPrice del{font-size:14px}
     .soHeroCta{display:block;padding:15px 20px}
 }
+
+/* =========================================================
+   手機閱讀體驗改版：全部限定 body.so0580（只有中英文 0–580 社交頁有這個 class）
+   ========================================================= */
+body.so0580{--tpf-sub:#665c52;--tpf-cta:#b3390c;--tpf-cta-dark:#8a2b08}
+body.so0580,.so0580 .Wrap,.so0580 .Footer,.so0580 .tab-buttons button,.so0580 .ldFaqQuestion,.so0580 #tpfBooking,.so0580 .tpfModal,.so0580 .tpfSticky,.so0580 .tpfBtn,.so0580 .tpfI{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+
+/* 內文字級與顏色 */
+.so0580 .advenIntroText .advenIntroTextp,.so0580 .ldHighlightCard p,.so0580 .soWhoCard p,.so0580 .soInfo,.so0580 .soInfo dd,.so0580 .soPrice .soNote,.so0580 .ldIncludesList li,.so0580 .ldSafetyText p,.so0580 .ldNotesList p,.so0580 .soRefundLink,.so0580 .ldFaqAnswer p{font-size:16px;line-height:1.7;color:#333;overflow-wrap:break-word}
+.so0580 .soTable{font-size:16px}
+.so0580 .soTable th{font-size:14px;line-height:1.5;color:#665c52}
+.so0580 .soPrice .soClose{color:#b3390c}
+.so0580 .soBadges li{font-size:14px;line-height:1.5}
+.so0580 .soHero .adventureHeadText p.tpfHeroPriceNote{font-size:14px}
+.so0580 .soHeroPrice del{color:#5f5549}
+.so0580 .ldSafetyIcon{background-color:#b3390c}
+.so0580 .ldFaqQuestion{font-size:16px;line-height:1.5}
+.so0580 .infoa,.so0580 .infop{font-size:14px;line-height:1.6}
+
+/* 避免最後一個字單獨換行；去掉卡片內多出的段落下邊距 */
+.so0580 .Wrap p,.so0580 .Wrap li,.so0580 .soInfo dd,.so0580 .ldFaqQuestion span{text-wrap:pretty}
+.so0580 .ldSubHeading{text-wrap:balance}
+.so0580 .ldHighlightCard p,.so0580 .ldSafetyText p,.so0580 .ldFaqAnswer p,.so0580 .ldNotesList p{margin-bottom:0}
+
+/* 時程表：左側直線＋圓形圖示，右側站名／標籤／描述 */
+.so0580 .soTl{list-style:none;max-width:720px;margin:16px auto 0;padding:0}
+.so0580 .soStop{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;padding-bottom:24px}
+.so0580 .soStop:not(:last-child):before{content:"";position:absolute;left:14px;top:15px;bottom:-15px;width:2px;background:#b3390c;opacity:.45}
+.so0580 .soStop:last-child{padding-bottom:4px}
+.so0580 .soNode{position:relative;width:30px;height:30px;border-radius:50%;background:#b3390c;color:#fff;display:flex;align-items:center;justify-content:center}
+.so0580 .soNode svg{width:18px;height:18px;display:block}
+.so0580 .soStopBody{min-width:0}
+.so0580 .soStopBody h3{font-size:18px;line-height:30px;font-weight:bold;color:#2b2119;margin:0}
+.so0580 .soStopBody p{font-size:16px;line-height:1.7;color:#333;margin:6px 0 0;overflow-wrap:break-word}
+.so0580 .soStopBody .soStopTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.so0580 .soStopTags span{font-size:14px;line-height:1.5;font-weight:bold;color:#8f2d09;background:#fffaf0;border-radius:999px;padding:1px 10px}
+.so0580 .soStopPics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:2/1;margin-top:12px;border-radius:12px;overflow:hidden}
+.so0580 .soStopPics img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+.so0580 .soStopPics img:first-child{grid-row:1/3}
+
+/* 分頁列、FAQ、箭頭：點擊範圍與鍵盤焦點 */
+.so0580 .tab-buttons button{min-height:44px;line-height:1.35}
+.so0580 .tab-buttons button:focus-visible,.so0580 .tab-content:focus-visible,.so0580 .arrow:focus-visible{outline:3px solid #2b2119;outline-offset:2px}
+.so0580 .ldFaqQuestion{min-height:48px}
+.so0580 .ldFaqQuestion:focus-visible{outline:3px solid #2b2119;outline-offset:-3px}
+.so0580 .soFaq .ldFaqAnswer{display:none;max-height:none}
+.so0580 .soFaq .ldFaqItem.open .ldFaqAnswer{display:block;max-height:none}
+.so0580 .arrow{width:44px;height:44px;padding:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center}
+
+/* 報名元件（只改外觀） */
+.so0580 .tpfBtn{min-height:44px}
+.so0580 .tpfLead,.so0580 .tpfHelp{font-size:16px;line-height:1.7;color:#333}
+.so0580 .tpfHelp a{display:inline-flex;align-items:center;min-height:44px}
+.so0580 .tpfDate .yr,.so0580 .tpfMeet,.so0580 .tpfTag,.so0580 .tpfPrice .now small,.so0580 .tpfPrice .was,.so0580 .tpfPrice .note{font-size:14px;line-height:1.55}
+.so0580 .tpfPrice .was,.so0580 .tpfPrice .note,.so0580 .tpfTag.muted{color:#5f5549}
+.so0580 .tpfTag.ok{color:#23663f}
+.so0580 .tpfTag.warn{color:#8a4b00}
+.so0580 .tpfSticky .p small{font-size:14px;line-height:1.5}
+.so0580 .tpfX{width:44px;height:44px}
+.so0580 .tpfStepper button{width:44px;height:44px}
+.so0580 .tpfHead h3{text-wrap:balance;line-height:1.35}
+.so0580 .tpfHead .s,.so0580 .tpfStepNames,.so0580 .tpfFoot .sum small,.so0580 .tpfH small,.so0580 .tpfHint,.so0580 .tpfOpt .d,.so0580 .tpfL,.so0580 .tpfBadge,.so0580 .tpfSec,.so0580 details.tpfMore summary,.so0580 .tpfRefundBox,.so0580 .tpfFieldErr{font-size:14px;line-height:1.55}
+.so0580 .tpfStepNames{color:#665c52}
+.so0580 .tpfL small{font-size:14px}
+.so0580 .tpfFoot .sum small{white-space:normal}
+.so0580 .tpfRefundBox a{color:#b3390c}
+.so0580 .ldFaqAnswer a,.so0580 .soRefundLink a{padding:12px 0}
+
+/* 錨點與焦點：避開頂部固定列與底部價格列 */
+.so0580 #booking-form,.so0580 #ldTabs,.so0580 #price,.so0580 #faq{scroll-margin-top:130px;scroll-margin-bottom:90px}
+.so0580 .Wrap a,.so0580 .Wrap button,.so0580 .Wrap .tab-content{scroll-margin-top:130px;scroll-margin-bottom:90px}
+
+@media (max-width:767px){
+    /* 外層與內層間距 */
+    .so0580 .adventureHead,.so0580 .adventureIntroduction,.so0580 .adventureDetail{margin-left:8px;margin-right:8px;padding:20px 12px 24px}
+    .so0580 .adventureDetail{margin-bottom:12px}
+    .so0580 .advenIntroText{border-radius:18px;padding:4px 0 10px}
+    .so0580 .advenIntroText h2{margin:18px 14px 12px}
+    .so0580 .advenIntroText .advenIntroTextp{margin:0 14px 12px}
+    .so0580 h2{font-size:25px;line-height:1.3}
+
+    /* 主視覺 */
+    .so0580 .soHero{gap:18px}
+    .so0580 .soHero .adventureHeadText{width:100%;padding:0 4px}
+    .so0580 .soHero .adventureHeadText .soLead{font-size:17px;line-height:1.7}
+    .so0580 .soPoints li{font-size:16px;line-height:1.7}
+    .so0580 .soHero .adventureHeadGallery{padding:0}
+    .so0580 .soHero .main-image{flex:none}
+    .so0580 .soHero .main-image img{aspect-ratio:4/3;height:auto;object-fit:contain;background:#2b2119;display:block}
+
+    /* 活動亮點、適合對象、活動資訊 */
+    .so0580 .ldHighlightCardGrid{gap:10px;margin:0 10px}
+    .so0580 .ldHighlightCard{flex-direction:row;align-items:flex-start;gap:12px;padding:12px}
+    .so0580 .ldHighlightCard .ldIcon{flex:none;margin-top:1px}
+    .so0580 .ldHighlightCard p{min-width:0}
+    .so0580 .soWho{margin:22px 10px 8px;padding:4px 10px 12px}
+    .so0580 .soWhoCard{padding:10px 12px;gap:12px}
+    .so0580 .soWhoCard p{line-height:1.5}
+    .so0580:lang(zh) .soWhoCard p{text-wrap:balance}
+    .so0580 .soWhoIcon{flex-basis:40px;height:40px}
+    .so0580 .soInfo{margin:0 14px 14px}
+    .so0580 .soInfo div{padding:10px 0}
+
+    /* 價格表：方案與價格同一列，說明在下一列 */
+    .so0580 .soPrice{padding:14px 14px 18px}
+    .so0580 .soTable tr{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:14px;padding:10px 0}
+    .so0580 .soTable td{padding:0;line-height:1.6}
+    .so0580 .soTable td:nth-child(2){text-align:right}
+    .so0580 .soTable td:nth-child(3){grid-column:1/-1;color:#5f5549;font-size:15px}
+
+    /* 分頁：全部看得到，不需左右滑 */
+    .so0580 #ldTabs .tab-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;overflow:visible}
+    .so0580:lang(en) #ldTabs .tab-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .so0580 #ldTabs .tab-buttons button{white-space:normal;min-width:0;padding:8px 6px;font-size:16px}
+    .so0580:lang(en) #ldTabs .tab-buttons button:last-child{grid-column:1/-1}
+    .so0580 #ldTabs .tab-content{margin:14px 0 0;padding:12px}
+    .so0580 #ldTabs #soPanel0{padding:12px 6px}
+    .so0580 #ldTabs .ldMeetCard{flex:0 0 auto;width:100%;height:auto;min-height:0}
+    .so0580 #ldTabs .ldMeetGrid{gap:10px}
+    .so0580 #ldTabs .ldIncludesList{padding:2px 0}
+    .so0580 #ldTabs .ldIncludesList ul{padding-left:0;margin-bottom:0}
+    .so0580 #ldTabs .ldIncludesList li{padding-left:20px;text-indent:-20px;margin-bottom:4px}
+    .so0580 #ldTabs .ldSafetyGrid{gap:12px}
+    .so0580 #ldTabs .ldSafetyItem{padding:2px 0;gap:12px}
+    .so0580 .soStop{column-gap:10px;padding-bottom:20px}
+
+    /* FAQ */
+    .so0580 .ldFaqList{margin-top:14px}
+    .so0580 .ldFaqQuestion{padding:12px 14px}
+    .so0580 .ldFaqAnswer p{padding:0 14px 14px}
+
+    /* 報名區與彈窗 */
+    .so0580 .bookingFormInner{margin-top:0}
+    .so0580 .tpfHead{padding:12px 14px}
+    .so0580 .tpfHead h3{font-size:16px}
+    .so0580:lang(zh) .tpfHead h3{word-break:keep-all;overflow-wrap:break-word;text-wrap:wrap}
+    .so0580 .tpfBody{padding-left:14px;padding-right:14px}
+
+    /* 頁首選單與頁尾 */
+    .so0580 .smartphoneheader .dropdown-toggle{min-height:44px;min-width:44px}
+    .so0580 .infoleft,.so0580 .inforight{width:100%;padding:10px 24px}
+    .so0580 .infolefta{padding-top:8px}
+    .so0580 .infoa,.so0580 .infop a{display:inline-flex;align-items:center;min-height:44px}
+    .so0580 .Footer .icon{gap:12px}
+    .so0580 .Footer .icon a{display:flex;align-items:center;justify-content:center;width:48px;height:48px}
+    .so0580 .Footer .icon a img{margin:0}
+}
