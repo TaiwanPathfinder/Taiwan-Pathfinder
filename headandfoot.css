@@ -63,7 +63,7 @@ img {
     --color-lightgreen: #a2ab3a;
     --color-darkgreen: #404909;
     --color-brown: #aeaea7c4;
-    --font: Microsoft Sans Serif;
+    --font: "Microsoft Sans Serif", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     --shadow-color: rgb(140, 234, 140);
 }
 h2{
